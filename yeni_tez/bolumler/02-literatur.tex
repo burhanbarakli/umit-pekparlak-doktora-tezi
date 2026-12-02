@@ -51,11 +51,20 @@ Geleneksel şebeke bağlantılı bir EDS'de batarya ile DA bara arasında çift 
 
 Ortak eleman kullanımının en olgun örneği elektrikli araçlardaki tümleşik şarj cihazlarıdır. \citet{Haghbin2013}, araç şebekeden şarj edilirken çekiş sürücüsü elemanlarının boşta kaldığını ve aynı elemanların yerleşik şarj devresinde kullanılabildiğini belirtmiştir. Aynı çalışmada yalıtımlı ve yalıtımsız tümleşik şarj çözümleri sınıflandırılmış, ayrıca bölünmüş fazlı sürekli mıknatıslı motor sargılarını kullanan, çift yönlü ve birim güç faktörlü, yalıtımlı bir üç fazlı şarj cihazı önerilmiştir. \citet{Yilmaz2013} ise şarj cihazı topolojilerini yerleşik ve harici, tek ve çift yönlü olarak ayırmış, şarj güç seviyelerini ve altyapı gereksinimlerini karşılaştırmıştır. Her iki çalışma da eviricinin yarı iletkenlerinin şarj kipinde yeniden görevlendirilmesini kabul görmüş bir tasarım ilkesi olarak ortaya koymaktadır. Ne var ki önerilen çözümler araç çekiş sürücüsü ve motor sargısı üzerine kuruludur. Sabit bir EDS'de T-tipi şebeke eviricisinin yarı iletkenlerinin Vienna PFC ve batarya yönetimi işlevlerine yeniden görevlendirilmesi ise tümleşik şarj ilkesinin farklı bir güç katına aktarılması anlamına gelmektedir.
 
+\eaduz{15}{Geleneksel yapı ile tezde önerilen GT-tipi yapının güç elektroniği katları Şekil~\ref{fig:eds-klasik-gt} üzerinde karşılaştırılmıştır. Geleneksel yapıda şebeke arayüzü, batarya ile DA bara arasındaki çift yönlü DA/DA dönüştürücü ve hücre dengeleme devresi üç ayrı kattır. GT-tipi yapıda ise deşarjda evirici, şarjda Vienna PFC ve yarım köprü olarak çalışan katlar aynı T-tipi faz kollarını paylaşmaktadır. Batarya grupları deşarjda doğrudan bölünmüş DA baraya bağlanmakta, şarjda ise çok sekonderli BYS transformatörü ve batarya başına doğrultucu--alçaltıcı kolları üzerinden beslenmektedir. Batarya başına akım ve gerilim düzenlemesi şarj sırasında dengeleme işlevini de üstlendiğinden, ayrı çift yönlü DA/DA dönüştürücüye, ayrı PFC katına ve ayrı dengeleme devresine gerek kalmamaktadır. Yapıya eklenen kip değişim röleleri, PFC diyotları, transformatör ve şarj kolları ile çalışma kipleri Bölüm~\ref{chap:gttipi} içinde ayrıntılı olarak verilmiştir.}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{sekiller/b2_eds_klasik_gt}}
+  \caption{\eaduz{15}{Şebeke bağlantılı EDS'de güç elektroniği katları: (a) ayrı dönüştürücülü geleneksel yapı, (b) tezde önerilen GT-tipi yapı. Turuncu bloklar aynı T-tipi yarı iletkenlerin yeniden görevlendirildiği katları, yeşil bloklar GT-tipi yapıya eklenen elemanları göstermektedir.}}
+  \label{fig:eds-klasik-gt}
+\end{figure}
+
 \begin{table}[H]
   \centering
-  \caption{Enerji depolama sistemi bileşenlerinin toplam sistem maliyetindeki tipik pay aralıkları \citep{Ramasamy2023,Lazard2024}.}
+  \caption{Enerji depolama sistemi bileşenlerinin toplam sistem maliyetindeki tipik pay aralıkları \citep{Ramasamy2023,Lazard2024}.\eaetiket{17}}
   \label{tab:eds-maliyet-dagilimi}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.67\textwidth} c}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
     \toprule
     \textbf{Sistem bileşeni} & \textbf{Maliyet payı (\%)} \\
     \midrule
@@ -68,7 +77,7 @@ Ortak eleman kullanımının en olgun örneği elektrikli araçlardaki tümleşi
     Yardımcı güç kaynakları ve haberleşme & 1--3 \\
     Mekanik yapı ve kablolama & 5--10 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 Tablo~\ref{tab:eds-maliyet-dagilimi} içindeki her satır, farklı proje, güç ve tedarik koşullarından türetilen tipik bir aralığı göstermektedir. Aralıklar tek bir tasarımı temsil etmediğinden yüzde sütunu doğrudan toplanmamalıdır.
@@ -136,6 +145,7 @@ Nitel sınıflar topoloji, hücre sayısı ve dengeleme akımıyla değişebildi
 Öte yandan yeniden yapılandırılabilir sistemlerin sağladığı esneklik, beraberinde yeni tasarım ödünleşimleri getirmektedir. Anahtar sayısı yükseldikçe iletim kaybı, sürücü karmaşıklığı, yanlış anahtarlama riski ve güvenli kip geçişi gereksinimi büyümektedir. Huang ve arkadaşlarının modüler yeniden yapılandırılabilir EDS çalışması, üç anahtarlı modül yapısıyla farklı bağlantıları ve arıza yalıtımını desteklerken işlev sayısı ile devre karmaşıklığı arasındaki ödünleşimi de açıkça göstermiştir \citep{Huang2024}. Bütünleştirme, bu nedenle eleman sayısının yanında her çalışma kipindeki akım yolu, eleman zorlanması, geçiş sırası, kayıp ve doğrulama düzeyiyle birlikte değerlendirilmektedir.
 
 \section{Üç Seviyeli T-Tipi Dönüştürücünün Kuramsal Temeli}
+\label{sec:t-tipi-kuramsal}
 
 EDS mimarisindeki güç dönüşüm katının verimi ve akım kalitesi, seçilen dönüştürücü topolojisine doğrudan bağlıdır. Gerilim kaynaklı iki seviyeli evirici, faz çıkışını DA baranın pozitif ve negatif uçları arasında anahtarlamaktadır. İki seviyeli yapıda yüksek anahtarlama frekansı akım dalgalanmasını ve filtre gereksinimini azaltırken anahtarlama kayıplarını artırmaktadır. Çok seviyeli dönüştürücüler ise çıkış gerilimini daha küçük basamaklarla oluşturarak yarı iletken gerilim zorlanmasını, $dv/dt$ değerini ve filtreleme gereksinimini azaltmayı amaçlamaktadır \citep{Mohan2003,Holmes2003}. Üç seviyeli yapılardan nötr nokta kenetlemeli (Neutral Point Clamped, NPC) dönüştürücü sıfır seviyesini kenetleme diyotlarıyla üretirken, T-tipi yapı nötr noktayı çift yönlü kontrollü bir anahtar kolu üzerinden faz çıkışına bağlamaktadır.
 
@@ -201,9 +211,9 @@ Diyot benzetimi ile sürekli iletim kipindeki endüktör akımları Şekil~\ref{
 \end{figure}
 
 
-\section{Fotovoltaik Çalışma Profili, Kısmi Yükte Verim ve Harmonik Bozulma}
+\section{\eaduz{3}{Eviricinin Kısmi Yük Çalışma Profili, Verim ve Harmonik Bozulma}}
 
-Fotovoltaik üretimin ışınım ve sıcaklığa bağlı değişimi, şebeke eviricisinin geniş bir güç aralığında çalışmasına neden olmaktadır. Değişimin boyutunu göstermek üzere günlük profil, aylık ışınım dizisi ve iki diziden türetilen 144 çalışma noktasının güç dağılımı Şekil~\ref{fig:fv-calisma-profilleri} üzerinde verilmiştir. Günlük profil, gün doğumu ile batımı arasında (05:00--19:00) yarım sinüs biçiminde idealleştirilmiş normalize bir üretim profilidir. Aylık ışınım dizisi ise belirli bir konum için hesaplanmamış temsilî değerlerden oluşmaktadır. Diziler, düşük güç bölgesinin işletmedeki ağırlığını nitel olarak göstermek amacıyla kullanılmıştır.
+\eaduz{4}{Hafif yükte ortaya çıkan kayıp ve akım bozulması mekanizmalarının pratik önemi, eviricinin kısmi yükte ne kadar süre çalıştığına bağlıdır. Şebeke bağlantılı bir evirici, bağlı olduğu kaynağın ya da depolama biriminin güç talebine göre anma gücünün altında uzun süreler çalışabilmektedir. Kısmi yük çalışmasının yaygınlığı, güç değişimi iyi tanımlanmış ve enerji depolama sistemleriyle sık birlikte kullanılan fotovoltaik üretim örneği üzerinden ele alınmaktadır.} Fotovoltaik üretimin ışınım ve sıcaklığa bağlı değişimi, şebeke eviricisinin geniş bir güç aralığında çalışmasına neden olmaktadır. Değişimin boyutunu göstermek üzere günlük profil, aylık ışınım dizisi ve iki diziden türetilen 144 çalışma noktasının güç dağılımı Şekil~\ref{fig:fv-calisma-profilleri} üzerinde verilmiştir. Günlük profil, gün doğumu ile batımı arasında (05:00--19:00) yarım sinüs biçiminde idealleştirilmiş normalize bir üretim profilidir. Aylık ışınım dizisi ise belirli bir konum için hesaplanmamış temsilî değerlerden oluşmaktadır. Diziler, düşük güç bölgesinin işletmedeki ağırlığını nitel olarak göstermek amacıyla kullanılmıştır.
 
 \begin{figure}[H]
   \centering
@@ -304,7 +314,8 @@ FV profili (Şekil~\ref{fig:fv-calisma-profilleri}, Tablo~\ref{tab:fv-guc-dagili
 
 Düşük güçte sürücü, kontrol, anahtarlama ve manyetik elemanların güce zayıf bağlı kayıplarının toplam çıkışa oranı büyümektedir. Şebeke akımının küçük olması, ölü zamanın ve anahtarlama elemanlarının doğrusal olmayan davranışının temel bileşene göre etkisini de artırmaktadır. Saha ve laboratuvar ölçümleri, FV eviricilerde akım dalga biçimi bozulmasının güç seviyesi ve şebeke gerilim kalitesiyle değiştiğini göstermiştir \citep{Kjaer2005,Chicco2009}. Harmonik sınırları bağlantı gücü ve standart kapsamına göre tanımlansa da yalnızca toplam THD değerine bakılması, hangi harmonik bileşenin hangi fiziksel mekanizmadan kaynaklandığını açıklamamaktadır \citep{IEC61000}.
 
-\section{Şebeke Akım Kontrolü ve İleri Besleme Yaklaşımları}
+\section{\eaduz{5}{Eviricide Şebeke Akımı Denetimi ve İleri Besleme Yaklaşımları}}
+\label{sec:akim-denetimi-ff}
 
 Düşük güç mekanizması tek başına devre düzeyinde çözülemez, çünkü ters akımı kesen her müdahale, akım çevriminin gördüğü denetlenen sistemi de değiştirmektedir. Akım çevriminin temel elemanı olan akım denetleyicisi, şebekeye bağlı bir eviricide referans akım ile ölçülen akım arasındaki hatadan modülasyon gerilimi üretmektedir. Denetleyici yapısı olarak senkron referans çerçevesi, durağan eksen PI kontrolü ve oransal-rezonans (Proportional-Resonant, PR) kontrolü yaygın seçenekler arasındadır. PR denetleyici, temel frekansta yüksek kazanç sağlayarak sinüzoidal referansın kalıcı durum hatasını azaltabilir. Seçili harmoniklerde ek rezonans kolları da kullanılabilir \citep{Teodorescu2006PR,Teodorescu2011}. Akım denetiminin yanında faz kilitlemeli döngü (Phase-Locked Loop, PLL) veya eşdeğer bir eşzamanlama yapısı şebeke faz ve frekans bilgisini üretmekte, tek fazlı sistemlerde ise ortogonal işaret üretimi ve dijital gecikmeler de tasarımın parçası olmaktadır \citep{Blaabjerg2006,Zhou2018}.
 

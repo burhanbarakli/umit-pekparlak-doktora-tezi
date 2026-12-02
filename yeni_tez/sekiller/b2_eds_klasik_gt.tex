@@ -1,0 +1,49 @@
+% Şebeke bağlantılı EDS güç elektroniği katları: (a) geleneksel ayrı dönüştürücülü yapı, (b) GT-tipi yapı.
+% Kesim 2.1, K-45 (Emre Avcı notu #15). Bölüm 7 Şekil fig:gt-sentez-mimarisi ve Tablo tab:gt-mimari-karsilastirma ile tutarlı.
+\begin{tikzpicture}[
+  node distance=6mm and 7mm,
+  blk/.style={draw,rounded corners=1.3pt,align=center,minimum height=11mm,minimum width=20mm,font=\small},
+  klasik/.style={blk,fill=gray!14},
+  ortak/.style={blk,fill=orange!14},
+  ek/.style={blk,fill=green!10},
+  pasif/.style={blk,fill=blue!5},
+  batt/.style={blk,fill=green!4},
+  flow/.style={{Latex[length=1.7mm]}-{Latex[length=1.7mm]},line width=0.8pt},
+  tek/.style={-{Latex[length=1.7mm]},line width=0.8pt},
+  lbl/.style={font=\scriptsize}
+]
+  % ---------------- (a) geleneksel
+  \node[pasif] (ga) {Şebeke};
+  \node[klasik,right=of ga] (inva) {Evirici /\\[0.4mm]doğrultucu\\[0.4mm](AA/DA)};
+  \node[pasif,right=of inva,minimum width=15mm] (dca) {DA\\[0.4mm]bara};
+  \node[klasik,right=of dca] (dcdc) {Çift yönlü\\[0.4mm]DA/DA};
+  \node[batt,right=of dcdc] (ba) {Batarya\\[0.4mm]dizisi};
+  \node[klasik,below=6mm of ba] (dng) {Hücre\\[0.4mm]dengeleme\\[0.4mm]devresi};
+  \draw[flow] (ga) -- (inva);
+  \draw[flow] (inva) -- (dca);
+  \draw[flow] (dca) -- (dcdc);
+  \draw[flow] (dcdc) -- (ba);
+  \draw[flow] (dng) -- (ba);
+  \node[lbl,anchor=west,font=\small\bfseries] at ($(ga.west)+(0,1.25)$) {(a) Geleneksel yapı: üç ayrı güç elektroniği katı};
+
+  % ---------------- (b) GT-tipi
+  \node[pasif,below=30mm of ga] (gb) {Şebeke\\[0.4mm]LCL filtre};
+  \node[ortak,right=of gb,minimum width=27mm] (tt) {T-tipi faz kolları\\[0.4mm]evirici (deşarj)\\[0.4mm]Vienna PFC (şarj)};
+  \node[pasif,right=of tt,minimum width=15mm] (dcb) {Bölünmüş\\[0.4mm]DA bara};
+  \node[batt,right=13mm of dcb] (bb) {Batarya\\[0.4mm]grupları};
+  \node[ortak,below=7mm of dcb,minimum width=24mm] (hb) {$Q_1$--$Q_2$ yarım köprü\\[0.4mm](aynı faz kolları)};
+  \node[ek,right=of hb] (tr) {Çok sekonderli\\[0.4mm]BYS transformatörü};
+  \node[ek,right=of tr] (bk) {Batarya başına\\[0.4mm]doğrultucu--alçaltıcı};
+  \draw[flow] (gb) -- (tt);
+  \draw[flow] (tt) -- (dcb);
+  \draw[tek] (bb) -- node[above,lbl] {deşarj} (dcb);
+  \draw[tek] (dcb) -- (hb);
+  \draw[tek] (hb) -- (tr);
+  \draw[tek] (tr) -- (bk);
+  \draw[tek] (bk) |- node[pos=0.25,right,lbl] {şarj} ([yshift=-3mm]bb.east) ;
+  \node[lbl,anchor=west,font=\small\bfseries] at ($(gb.west)+(0,1.25)$) {(b) GT-tipi yapı: ortak T-tipi yarı iletkenler};
+
+  % gerek duyulmayan katlar
+  \node[draw,dashed,rounded corners=1.3pt,align=left,font=\scriptsize,anchor=north west,inner sep=2mm] at ($(gb.south west)+(0,-0.9)$)
+    {Gerek duyulmayan ayrı katlar:\\ çift yönlü DA/DA dönüştürücü,\\ ayrı PFC ya da şarj doğrultucusu,\\ ayrı hücre dengeleme devresi};
+\end{tikzpicture}

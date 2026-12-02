@@ -2,9 +2,11 @@
 \label{chap:sistem}
 \input{sekiller/t_tipi_vektor_cizimler}
 
-Literatür incelemesi, T-tipi dönüştürücünün yüksek verim ve güç yoğunluğu bakımından güçlü bir seçenek olduğunu göstermiştir. Aynı inceleme, hafif yükteki ters akımın, nötr kol kullanımının ve şebeke akımı harmoniklerinin aynı sistem sınırı içinde ele alınması gerektiğini de ortaya koymuştur. Tezde incelenen yapı, bölünmüş doğru akım (DA) bara, T-tipi güç katı, LCL çıkış filtresi, şebeke bağlantısı, ölçüm zinciri ve sayısal denetim biriminden oluşmaktadır. Bölümde önerilen yöntemlerin uygulanacağı fiziksel sistem ve ortak anahtarlama gösterimi tanımlanmakta, sonraki analizlerin dayanacağı matematiksel model kurulmakta ve benzetim modelinin devre şemasına ve kapı mantığına göre doğrulanması verilmektedir.
+Literatür incelemesi, T-tipi dönüştürücünün yüksek verim ve güç yoğunluğu bakımından güçlü bir seçenek olduğunu göstermiştir. Aynı inceleme, hafif yükteki ters akımın, nötr kol kullanımının ve şebeke akımı harmoniklerinin aynı sistem sınırı içinde ele alınması gerektiğini de ortaya koymuştur. Tezde incelenen yapı, bölünmüş doğru akım (DA) bara, T-tipi güç katı, LCL çıkış filtresi, şebeke bağlantısı, ölçüm zinciri ve sayısal denetim biriminden oluşmaktadır. Bölümde önerilen yöntemlerin uygulanacağı fiziksel sistem ve ortak anahtarlama gösterimi tanımlanmakta ve sonraki analizlerin dayanacağı matematiksel model kurulmaktadır. \eaduz{11}{Bölümün sonunda benzetim modeli, devre şemasına ve modülasyon komutundan $Q_1$--$Q_4$ anahtarlarının kapı işaretlerini üreten kurallara, yani kapı mantığına (gate logic) göre doğrulanmaktadır.}
 
 İncelenen sistemin kapsamı iki düzeyde ayrılmaktadır. Laboratuvar prototipi, nötr hattı DA bara orta noktasına bağlı üç fazlı, dört telli bir güç katıdır. Benzetim modelleri ile laboratuvar deneyleri ise prototipin tek faz kolunu kapsamaktadır. Şebeke dönüş akımı DA bara orta noktasına girmektedir. Bütün güç, akım ve verim değerleri faz başına verilmiştir. Deney düzeneği bir varyak üzerinden üniversite kampüsünün fazlar arası \SI{400}{\volt} AA şebekesine bağlanmış, deneyler varyak çıkışındaki faz--nötr gerilim yaklaşık \SI{120}{\volt}'a ayarlanarak ve yaklaşık \SI{2.3}{\ampere} faz akımında yürütülmüştür.
+
+\eaduz{19}{Dört telli bağlantı, DA bara orta noktasının akım ve gerilim davranışını da belirlemektedir. Filtre kapasitörlerinin ortak ucu şebeke nötrü üzerinden aynı orta noktaya bağlıdır (Şekil~\ref{fig:t-tipi-faz-kolu}). Dengeli üç fazlı çalışmada fazların temel bileşen akımları orta noktada birbirini götürmekte, orta noktaya üçlü harmonikler ve fazlar arası dengesizlikten gelen akım kalmaktadır. İki bara kondansatörünün gerilimleri donanımda sürekli izlenmekte ve gerilim farkı eşiği aştığında PWM çıkışları kesilmektedir (Bölüm~\ref{chap:deney}). Faz başına benzetim modelinde ise orta nokta gerilim salınımı, bara kapasitansının seçimiyle sınırlandırılmıştır (Alt Bölüm~\ref{sec:s4-kapali-cevrim}).}
 
 Model, ideal anahtarlama durumlarını açıklayan devre düzeyini, LCL filtre ile denetim çevrimini açıklayan ortalama değer düzeyinden ayırmaktadır. Topolojiye ilişkin iddialar çok seviyeli dönüştürücü ve hafif yük literatürüyle sınanmıştır \citep{Mohan2003,Holmes2003,Schweizer2013,Wang2020,Chen2010}. İdeal devre düzeyinde yer almayan yarı iletken gerilim düşümleri, ters toparlanma, ölü zaman ve modülasyon doygunluğu anahtarlamalı benzetim katmanında modellenmekte, örnekleme gecikmesi ise kararlılık analizinde ayrıca hesaba katılmaktadır.
 
@@ -187,7 +189,7 @@ Modülasyon, pozitif yarım periyotta $P$ ile $O$, negatif yarım periyotta ise 
   Şekil~\ref{fig:t-tipi-akim-yollari}(a), faz kolunun işlevsel güç topolojisidir. Giriş/EMI ağının güç devresindeki yeri Şekil~\ref{fig:gelen-tam-topoloji} üzerinde, yarı iletken parça kodları ve pasif eleman değerleri ise Tablo~\ref{tab:sistem-parametreleri} içinde verilmiştir.
 \end{samepage}
 
-\section{Düşük Güç Eşdeğer Modeli}
+\section{\eaduz{7}{T-Tipi Faz Kolunun Düşük Güçte Senkron Alçaltıcı Eşdeğeri}}
 \label{sec:dusuk-guc-esdeger}
 
 Pozitif ve negatif yarım periyotlar ayrı ayrı ele alındığında faz kolu, anahtarlanan gerilim kaynağı ile filtre endüktansı bakımından senkron alçaltıcı dönüştürücüye eşdeğer bir davranış göstermektedir \citep{Mohan2003,Erickson2001}. İki yarım periyodun eşdeğerleri Şekil~\ref{fig:senkron-buck-esdeger} altında bir araya getirilmiştir.
@@ -333,7 +335,7 @@ ile hesaplanmaktadır. Antirezonansta evirici geriliminden $L_1$ akımına giden
 \end{equation}
 olmaktadır \citep{Zhang2014PR,Lu2016}. Eşitlik~\eqref{eq:lcl-yuksek-frekans} uyarınca LCL filtre, aynı toplam endüktanslı L filtreye göre $(\omega_r/\omega)^2$ katı ek zayıflatma sağlamakta, karşılığında rezonans tepesi kapalı çevrim tasarımının parçası olmaktadır. Tablo~\ref{tab:sistem-parametreleri} tasarım değerleriyle hesaplanan ideal büyüklükler $f_r\approx\SI{2.9}{\kilo\hertz}$ ve $f_{\mathrm{ar}}\approx\SI{1.78}{\kilo\hertz}$'dir. Anahtarlama frekansındaki ek zayıflatma $(f_r/f_s)^2\approx\num{0.084}$, yani yaklaşık \SI{21.5}{\decibel}'dir. Kararlılık analizi kayıpları, EMC süzgecini, ölçüm süzgecini ve denetim gecikmesini içeren fiziksel modelle yapılmıştır (Alt Bölüm~\ref{sec:kararlilik-bode}).
 
-\subsection{Şebeke tarafı endüktansı $L_2$}
+\subsection{\eaduz{9}{Şebeke tarafı endüktansı $L_2$'nin tanımı ve etkisi}}
 \label{sec:l2-tanimi}
 
 LCL filtrenin şebeke tarafı endüktansı ayrı bir filtre bobini değildir. $L_2=\SI{1000}{\micro\henry}$, şebeke empedansı ile deney düzeneğindeki varyak kaçak endüktansının toplam eşdeğeridir ve deney sonuçları esas alınarak kestirilmiştir (Tablo~\ref{tab:sistem-parametreleri}). Tam topoloji şemasındaki \SI{600}{\micro\henry} etiketleri ise üç fazın $L_1$ bobinleridir. Donanımdaki fiziksel süzgeç, EMC süzgeciyle birlikte $L_1$--$C_f$ yapısındadır.
@@ -420,7 +422,7 @@ Eşitlik~\eqref{eq:s4-denetim-yapisi} içinde $\theta$ şebekeye kilitli boyutsu
 
 Sin\textsuperscript{3} ileri besleme terimi $u_{\mathrm{ff}}$ hatadan üretilmediği ve geri besleme yolunda bulunmadığı için doğrusal modelde $1+L(s)=0$ karakteristik denklemini (Eşitlik~\eqref{eq:sin3-acik-cevrim}) değiştirmemektedir (Alt Bölüm~\ref{sec:kararlilik-bode}). Sin\textsuperscript{3} teriminin etkisi, düşük güç THD değerinin yanında akım izleme hatası, kararlılık marjı, doyum ve anma akımındaki üçüncü harmonik katkısı üzerinden incelenmiştir.
 
-\subsection{Benzetim modelinde denetim ve kapı mantığı}
+\subsection{\eaduz{10}{Benzetim modelinde denetim ve kapı işareti üretimi}}
 \label{sec:denetim-modelden}
 
 Denetim ve kapı mantığının tanımı, deney senaryolarını yeniden üretmek için hazırlanan Simulink modellerine dayanmaktadır. Modelde \SI{1}{\micro\second} adımla örneklenen görev oranı komutu $u$, yarım periyotlara ayrılarak $d=|u|$ biçiminde \SI{10}{\kilo\hertz} ve 0--1 aralıklı testere dişi taşıyıcı $c_{\mathrm{tr}}(t)$ ile karşılaştırılmaktadır. Karşılaştırmada $V_{\mathrm{dc}}$ normalizasyonu yoktur. Taşıyıcı karşılaştırması, tümleyen nötr komutlar ve ölü zaman birlikte

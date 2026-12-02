@@ -106,6 +106,19 @@
   \fi
 }
 
+% EMRE AVCI DÜZELTMESİ: jüri üyesi Doç. Dr. Emre Avcı'nın 02.12.2026 notları üzerine Kasım
+% sürümünden (git etiketi hocalara-gonderilen-2026-11-24) sonra yapılan değişiklikler (K-43).
+% \eaduz{n}{metin}: metin yeşil yazılır, sonuna "EA-n" etiketi gelir (n = Avcı'nın notlu
+% PDF'indeki not numarası, tez-tamamlama/35a_...txt). \eaetiket{n}: yalnız etiket (metin
+% değişmeden yapılan dizgi düzeltmeleri için). Teslimden önce \eaisaretlerifalse yapılır:
+% metin siyah kalır, etiketler kalkar.
+\definecolor{eayesil}{rgb}{0,0.50,0.10}
+\newif\ifeaisaretleri \eaisaretleritrue
+\DeclareRobustCommand{\eaetiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{eayesil}{\,\textsf{\scriptsize EA-#1}}}\fi}
+\DeclareRobustCommand{\eaduz}[2]{\ifeaisaretleri{\color{eayesil}#2}\eaetiket{#1}\else#2\fi}
+\AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
+  \pdfstringdefDisableCommands{\def\eaduz#1#2{#2}\def\eaetiket#1{}}\fi}
+
 % EKSİK ÇALIŞMA bari (tez-latex-v2 kurali; su an metinde kullanilmiyor).
 \newcommand{\eksikistek}[2]{%
   \par\medskip

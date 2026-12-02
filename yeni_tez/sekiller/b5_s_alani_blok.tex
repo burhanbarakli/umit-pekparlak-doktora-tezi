@@ -1,0 +1,48 @@
+% S4 akım çevriminin doyum dışındaki s-alanı blok şeması (Kesim 5.7.1, K-43, Emre Avcı Word notu).
+% Eşitlik eq:s4-denetim-yapisi ve eq:sin3-kapali-cevrim-girisleri ile aynı gösterim.
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  block/.style={draw,rounded corners=1.3pt,align=center,minimum height=9mm,minimum width=14mm,fill=blue!5},
+  special/.style={draw,rounded corners=1.3pt,align=center,minimum height=9mm,minimum width=18mm,fill=orange!12},
+  sum/.style={circle,draw,minimum size=6mm,inner sep=0pt},
+  flow/.style={-{Latex[length=1.8mm]},line width=0.8pt},
+  lbl/.style={font=\scriptsize}
+]
+  \coordinate (in) at (0,0);
+  \node[sum] (s1) at (1.6,0) {$\Sigma$};
+  \node[block,right=of s1] (ci) {$C_i(s)$};
+  \node[sum,right=of ci] (s2) {$\Sigma$};
+  \node[block,right=of s2] (kp) {$K_{\mathrm{pwm}}e^{-sT_d}$};
+  \node[block,right=of kp] (g) {$G(s)$};
+  \node[sum,right=of g] (s3) {$\Sigma$};
+  \coordinate (out) at ($(s3)+(1.9,0)$);
+  \node[block,above=6mm of s3] (gg) {$G_g(s)$};
+  \coordinate (vg) at ($(gg.north)+(0,0.55)$);
+  \node[special,below=9mm of s2] (ff) {$K_{14}\sin(\theta+\varphi_4)$\\[0.6mm]$+\,K_{34}\sin^3(\theta+\varphi_4)$};
+  \coordinate (th) at ($(ff.west)+(-0.7,0)$);
+  \node[block,below=24mm of kp,xshift=6mm] (hm) {$H_m(s)$};
+
+  \draw[flow] (in) -- node[above,lbl] {$I_{\mathrm{ref}}(s)$} (s1);
+  \draw[flow] (s1) -- node[above,lbl] {$E(s)$} (ci);
+  \draw[flow] (ci) -- node[above,lbl] {$U_{\mathrm{fb}}(s)$} (s2);
+  \draw[flow] (s2) -- node[above,lbl] {$U(s)$} (kp);
+  \draw[flow] (kp) -- node[above,lbl] {$V_{\mathrm{inv}}(s)$} (g);
+  \draw[flow] (g) -- (s3);
+  \draw[flow] (s3) -- node[above,lbl] {$I_{L1}(s)$} (out);
+  \draw[flow] (vg) node[above,lbl] {$V_g(s)$} -- (gg);
+  \draw[flow] (gg) -- (s3);
+  \draw[flow] (th) -- node[above,lbl] {$\theta$} (ff);
+  \draw[flow] (ff) -- node[right,lbl] {$U_{\mathrm{ff}}(s)$} (s2);
+  \coordinate (tap) at ($(s3)!0.55!(out)$);
+  \fill (tap) circle (1.2pt);
+  \draw[flow] (tap) |- (hm);
+  \draw[flow] (hm) -| (s1);
+
+  \node[lbl] at ($(s1)+(-0.24,0.30)$) {$+$};
+  \node[lbl] at ($(s1)+(-0.30,-0.26)$) {$-$};
+  \node[lbl] at ($(s2)+(-0.24,0.30)$) {$+$};
+  \node[lbl] at ($(s2)+(0.30,-0.26)$) {$+$};
+  \node[lbl] at ($(s3)+(-0.24,0.30)$) {$+$};
+  \node[lbl] at ($(s3)+(0.30,0.26)$) {$+$};
+  \node[lbl,font=\scriptsize\itshape,below=0.5mm of ff] {çevrim dışı giriş};
+\end{tikzpicture}
