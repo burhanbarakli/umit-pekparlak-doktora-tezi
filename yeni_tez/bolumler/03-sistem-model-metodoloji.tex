@@ -11,6 +11,7 @@ Literatür incelemesi, T-tipi dönüştürücünün yüksek verim ve güç yoğu
 Model, ideal anahtarlama durumlarını açıklayan devre düzeyini, LCL filtre ile denetim çevrimini açıklayan ortalama değer düzeyinden ayırmaktadır. Topolojiye ilişkin iddialar çok seviyeli dönüştürücü ve hafif yük literatürüyle sınanmıştır \citep{Mohan2003,Holmes2003,Schweizer2013,Wang2020,Chen2010}. İdeal devre düzeyinde yer almayan yarı iletken gerilim düşümleri, ters toparlanma, ölü zaman ve modülasyon doygunluğu anahtarlamalı benzetim katmanında modellenmekte, örnekleme gecikmesi ise kararlılık analizinde ayrıca hesaba katılmaktadır.
 
 \section{Sistemin Genel Mimarisi ve İnceleme Sınırı}
+\label{sec:sistem-genel}
 
 Enerji, ölçüm ve denetim yolları Şekil~\ref{fig:genel-sistem-mimarisi} üzerinde aynı çerçevede verilmiştir. Deşarj yönünde enerjinin kaynağı batarya veya ayarlanabilir DA kaynaktır. Kaynaktan gelen enerji, bölünmüş DA bara üzerinden T-tipi güç katına aktarılmakta ve anahtarlanan faz gerilimleri LCL filtre aracılığıyla şebeke akımına dönüştürülmektedir. Denetim tarafında ise akım ve gerilim ölçümleri sayısal denetim birimine taşınmakta, üretilen modülasyon komutları kapı sürücüleri üzerinden güç katına uygulanmaktadır. Şekilde denetim yoluna eklenmiş olarak gösterilen Sin\textsuperscript{3} kompanzasyonunun hedefi, nötr anahtar susturma yönteminin düşük güçte oluşturduğu üçüncü harmonik bileşendir.
 
@@ -208,7 +209,7 @@ Pozitif ve negatif yarım periyotlar ayrı ayrı ele alındığında faz kolu, a
   \end{subfigure}
 
   \vspace{3mm}
-  \caption{T-tipi faz kolunun yarım periyotlara göre senkron-buck eşdeğerleri.}
+  \caption{T-tipi faz kolunun yarım periyotlara göre senkron alçaltıcı eşdeğerleri.}
   \label{fig:senkron-buck-esdeger}
 \end{figure}
 
@@ -653,6 +654,6 @@ Benzetimde $L_1$ doğrusal endüktans olarak modellenmiştir. Kalibre edilmiş S
 
 \section{Değerlendirme}
 
-Sistem mimarisinde güç, ölçüm ve denetim yolları ayrılmış, prototipin üç fazlı yapısı ile benzetim ve deneyin tek faz kolu kapsamı da ayrı tanımlanmıştır. T-tipi faz kolunun üç gerilim seviyesi ve dört temel akım yolu ortak bir gösterimde toplanmıştır. Düşük güç bölgesindeki sınır akımı ve çalışma kipleri senkron-buck eşdeğeriyle açıklanmakta, LCL filtre ise durum denklemleri ve ideal aktarım fonksiyonuyla modellenmektedir.
+Sistem mimarisinde güç, ölçüm ve denetim yolları ayrılmış, prototipin üç fazlı yapısı ile benzetim ve deneyin tek faz kolu kapsamı da ayrı tanımlanmıştır. T-tipi faz kolunun üç gerilim seviyesi ve dört temel akım yolu ortak bir gösterimde toplanmıştır. Düşük güç bölgesindeki sınır akımı ve çalışma kipleri senkron alçaltıcı eşdeğeriyle açıklanmakta, LCL filtre ise durum denklemleri ve ideal aktarım fonksiyonuyla modellenmektedir.
 
 Devre, yarı iletken, modülasyon ve denetim parametreleri değer, birim, kaynak ve tür bilgisiyle Tablo~\ref{tab:sistem-parametreleri} içinde verilmiştir. Verim, güç, reaktif güç ve THD tek faz ölçüm noktasına göre tanımlanmıştır. Benzetim modeli tam topoloji şemasına ve kapı mantığına göre doğrulanmıştır. Düşük akımda süreksiz iletim, köprünün yumuşak bir kaynak gibi davranmasına yol açmaktadır.

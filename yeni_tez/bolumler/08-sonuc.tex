@@ -25,14 +25,14 @@ Giriş bölümünde tanımlanan dört araştırma sorusunun yanıtlanma düzeyi 
   \endhead
   \bottomrule
   \endfoot
-  AS1 & Mekanizma düzeyinde yanıtlanmıştır. & Bölüm~\ref{chap:sistem}'teki anahtarlama durumları, akım yolları ve senkron-buck eşdeğeri; Bölüm~\ref{chap:anahtarlama}'teki DCM ve ters akım incelemesi. \\ \addlinespace
+  AS1 & Mekanizma düzeyinde yanıtlanmıştır. & Bölüm~\ref{chap:sistem}'teki anahtarlama durumları, akım yolları ve senkron alçaltıcı eşdeğeri; Bölüm~\ref{chap:anahtarlama}'teki DCM ve ters akım incelemesi. \\ \addlinespace
   AS2 & Düşük güçte (yaklaşık \SI{2.3}{\ampere}) deney ve benzetimle yanıtlanmıştır. Orta akımda susturmalı köprünün süreksiz iletim bölgesi S4 benzetimiyle gösterilmiştir. & Tablo~\ref{tab:deney-dusuk-guc-ozeti} ve \ref{tab:kalibrasyon-karsilastirma}, orta akım için Tablo~\ref{tab:s4-tarama}. \\ \addlinespace
   AS3 & Harmonik etkisi düşük güçte deney ve benzetimle, kararlılık ve anma akımında kapalı çevrim izleme analitik model ve benzetimle yanıtlanmıştır. & Şekil~\ref{fig:sin3-yeniden-tarama}, Tablo~\ref{tab:s4-tarama}, \ref{tab:kararlilik-marjlar}, \ref{tab:kararlilik-olcum} ve \ref{tab:kalibrasyon-karsilastirma}. \\ \addlinespace
   AS4 & Mimari ve güvenli çalışma koşulları düzeyinde yanıtlanmıştır. & Bölüm~\ref{chap:gttipi}'deki işlev paylaşım yolları, şarj zinciri benzetim kayıtları, çalışma kipi ve doğrulama tabloları; evirici kipinde Bölüm~\ref{chap:deney} deneyleri. \\
 \end{longtable}
 \endgroup
 
-\textbf{AS1 -- Ters akım mekanizması.} T-tipi faz kolunda sıfır gerilim durumunu oluşturan nötr anahtarın, endüktör akımı sıfıra ulaştıktan sonra iletimde tutulması senkron-buck benzeri çift yönlü bir akım yolu oluşturmaktadır. Akım referansla aynı yönde yararlı güç taşımak yerine ters yönde büyüyebildiği için RMS akım ve iletim kaybı artmaktadır. Klasik anahtarlamada akımın her anahtarlama periyodunda sıfırı kesmesi, ölü zamanın akıma bağlı bir gerilim hatası üretmesine yol açmaktadır (Alt Bölüm~\ref{sec:kalibrasyon}).
+\textbf{AS1 -- Ters akım mekanizması.} T-tipi faz kolunda sıfır gerilim durumunu oluşturan nötr anahtarın, endüktör akımı sıfıra ulaştıktan sonra iletimde tutulması senkron alçaltıcı benzeri çift yönlü bir akım yolu oluşturmaktadır. Akım referansla aynı yönde yararlı güç taşımak yerine ters yönde büyüyebildiği için RMS akım ve iletim kaybı artmaktadır. Klasik anahtarlamada akımın her anahtarlama periyodunda sıfırı kesmesi, ölü zamanın akıma bağlı bir gerilim hatası üretmesine yol açmaktadır (Alt Bölüm~\ref{sec:kalibrasyon}).
 
 \textbf{AS2 -- Nötr anahtar susturmanın verim--harmonik ödünleşimi.} Ters akım, anlık akımın mutlak değeri akım dalgalanmasının yarısı olan sınır akımının altında kaldığında oluşmaktadır. Sınır akımı en çok yaklaşık \SI{4.5}{\ampere}'dir. Susturmanın etkili olduğu çalışma aralığı da sınır akımıyla belirlenmektedir. Yaklaşık \SI{2.3}{\ampere} faz akımında susturma, klasik anahtarlamaya göre verimi deneyde \%92,5'ten \%94,2'ye (1,7 puan) yükseltmiştir. Deneyin aktif ve reaktif gücüne kalibre edilmiş benzetimde verim \%91,15'ten \%93,93'e (2,78 puan) yükselmiştir (Tablo~\ref{tab:kalibrasyon-karsilastirma}). Verim sıralaması iki kaynakta aynıdır. Benzetimdeki fazla artış S1 verimindeki $-1{,}35$ puanlık sapmadan gelmektedir. Harmonik bedel iki kaynakta da açıktır: şebeke akımı THD'si deneyde \%15'ten \%47'ye, benzetimde \%39,5'ten \%56,7'ye çıkmıştır. S4 benzetiminde \SI{10}{\ampere}'de susturmalı köprü çevrimin büyük kısmında süreksiz iletimdedir ve THD \%19,6--22,6 düzeyindedir (Tablo~\ref{tab:s4-tarama}).
 
@@ -64,7 +64,7 @@ Giriş bölümünde tanımlanan dört araştırma sorusunun yanıtlanma düzeyi 
   \bottomrule
   \endfoot
     1. Nötr anahtar susturma &
-    Kip ve akım yolu analizi ile senkron-buck eşdeğeri, deneyin aktif ve reaktif gücüne kalibre edilmiş anahtarlamalı benzetim, deney özet kayıtları &
+    Kip ve akım yolu analizi ile senkron alçaltıcı eşdeğeri, deneyin aktif ve reaktif gücüne kalibre edilmiş anahtarlamalı benzetim, deney özet kayıtları &
     Klasik anahtarlamaya (S1) göre susturma (S2) verimi deneyde \%92,5'ten \%94,2'ye yükseltmektedir. Bedeli süreksiz iletim ve üçüncü harmoniktir: akım THD'si deneyde \%15'ten \%47'ye çıkmaktadır. &
     Alt Bölüm~\ref{sec:s1-s2-kalibre}, Bölüm~\ref{chap:deney}, Tablo~\ref{tab:s4-tarama} ve \ref{tab:kalibrasyon-karsilastirma}. \\
     \addlinespace

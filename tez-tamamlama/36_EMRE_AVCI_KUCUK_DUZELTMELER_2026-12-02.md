@@ -54,6 +54,10 @@ Denetimi …", blok şemasında (s) etiketleri. Ayrıntı: K-44.
 | 23 | Bölüm 4.5 | Susturmanın güç aralığı paragrafı |
 | 25 | Kesim 5.6.1, Şekil 5.5 | Sönümleme paragrafı, altyazıya denetleyici ve geri besleme notu |
 
-## Bu turda yapılmayanlar
+## Beşinci tur (03.12.2026)
 
-- **İsteğe bağlı:** 2,3 A'de K34 açık/kapalı koşusu.
+- **2,3 A K34 = 0 enjeksiyon koşusu** (`tez-matlab-simulink/review/2026-12-03_S4_2p3A_K34_ENJEKSIYON.md`): Kesim 5.7.4 süreksiz iletim paragrafına K34 açık/kapalı etkin kazanç, çevrim kazancı ve izleme farkı (+%2,3 ↔ −%44,7) eklendi (EA-W).
+- **Terminoloji temizliği** (Avcı'dan bağımsız, renksiz): "senkron-buck" → "senkron alçaltıcı" (Özet, Bölüm 3, 4, 8), 2.4'te "PI/PR kontrolü" → "denetimi" ve Sin³'ün "ölçülen şebeke işaretinden" değil "şebekeye kilitli θ açısından" üretildiği, iki şekil altyazısında "gerçekleme (A)" → "analog eşdeğer".
+- **Belgeler:** `34_JURI_ONERILERINE_YANIT_2026-12-03` (numaralar tez.aux'tan, Avcı turu işlendi), `38_EMRE_AVCI_DEGISIKLIK_OZETI` (Avcı'ya değişiklik özeti, numaralar tez.aux'tan).
+
+Avcı notlarından açık iş kalmadı.

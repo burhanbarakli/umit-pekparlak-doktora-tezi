@@ -1,0 +1,184 @@
+%% Jüri önerilerine yanıt (tezin 03.12.2026 sürümünün sayfa ve numaralarıyla)
+%% Bölüm, alt bölüm, şekil, tablo, eşitlik ve sayfa numaraları xr-hyper ile ../yeni_tez/tez.aux dosyasından okunur:
+%% önce tez derlenir (yeni_tez\derle.cmd), sonra: lualatex 34_JURI_ONERILERINE_YANIT_2026-12-03.tex (iki kez)
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[locale=DE]{siunitx}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[T-]{../yeni_tez/tez}
+\providecommand{\eaduz}[2]{#2}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\Sin}{Sin\textsuperscript{3}}
+\newtcolorbox{juri}[1]{colback=gray!7,colframe=gray!55,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title={Öneri #1}}
+\newcommand{\yer}[1]{\par\smallskip{\small\textbf{Tezdeki yeri:} #1}\par}
+% Tezin aux dosyasına bağlı atıf makroları (38_EMRE_AVCI_DEGISIKLIK_OZETI.tex ile aynı)
+\newcommand{\B}[1]{Bölüm~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\AB}[1]{Alt Bölüm~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Sk}[1]{Şekil~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Tb}[1]{Tablo~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Es}[1]{Eşitlik~(\ref{T-#1})}
+% Aralık biçimleri: ilk ve son öğe
+\newcommand{\ABr}[2]{Alt Bölüm~\ref{T-#1}--\ref{T-#2} (s.~\pageref{T-#1}--\pageref{T-#2})}
+\newcommand{\Skr}[2]{Şekil~\ref{T-#1}--\ref{T-#2} (s.~\pageref{T-#1}--\pageref{T-#2})}
+\newcommand{\Tbr}[2]{Tablo~\ref{T-#1} ve~\ref{T-#2} (s.~\pageref{T-#1}--\pageref{T-#2})}
+% Yalnız numara
+\newcommand{\Bn}[1]{Bölüm~\ref{T-#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Tez İzleme Jürisi Önerilerine Yanıtlar}\\[4pt]
+Ümit PEKPARLAK --- Doktora Tezi\\[2pt]
+{\small Sayfa ve numaralar tezin 03.12.2026 tarihli sürümüne (213 sayfa) göredir.}
+\end{center}
+
+Jürinin on bir önerisinin her biri tezin yeniden yapılandırılmasında ayrı bir iş kalemi olarak ele alınmıştır. Aşağıda her önerinin metni, öneriye karşılık yapılan çalışma ve tezdeki yeri sırasıyla verilmektedir. Benzetim sonuçları ile deney sonuçları tez boyunca ayrı tutulmuş, benzetim modelleri deney verisine kalibre edilmiştir. Tezin 24.11.2026 sürümünden sonra jüri üyesi Doç. Dr. Emre AVCI'nın notları doğrultusunda yapılan değişiklikler, ilgili önerinin altında ayrıca belirtilmiştir.
+
+\begin{juri}{1 --- Başlık}
+Tez başlığı değiştirilerek daha anlaşılır ve içeriği daha iyi ifade eder bir başlık önerilmeli.
+\end{juri}
+Tezin ilk başlığı, ``Enerji Depolama Sistemleri için geliştirilmiş T-tipi topoloji ile yeni nesil şarj-deşarj mimarisi ve ileri beslemeli kontrol stratejisi'' biçimindeydi. ``İleri beslemeli kontrol stratejisi'' ifadesi tezin ikincil katkısını ana konu gibi gösterdiğinden başlıktan çıkarılmış, tezin 24.11.2026 sürümünde üç katkıyı ayrı ayrı adlandıran ``Enerji Depolama Sistemleri İçin Geliştirilmiş T-Tipi Dönüştürücü Mimarisi ve Düşük Güç Performansını İyileştiren Anahtarlama ve \Sin{} Tabanlı Kompanzasyon Yöntemleri'' başlığı kullanılmıştır. Söz konusu sürüm üzerine Doç. Dr. Emre AVCI'nın önerisiyle başlık kısaltılmış, şebeke bağlantısı ve verim iddiası başlığa alınmıştır. Güncel başlık şöyledir:
+
+\begin{itemize}[nosep]
+  \item \textit{Şebeke Bağlantılı Enerji Depolama Sistemleri İçin Yüksek Verimli Yeni Bir T-Tipi Dönüştürücü Yapısı ve Düşük Güç Performansının İyileştirilmesi}
+  \item \textit{A New High-Efficiency T-Type Converter Structure for Grid-Connected Energy Storage Systems and Improvement of Low-Power Performance}
+\end{itemize}
+Başlıktaki ``yeni bir T-tipi dönüştürücü yapısı'' GT-tipi mimariye (katkı~3), ``düşük güç performansının iyileştirilmesi'' nötr anahtar susturma yöntemine (katkı~1) ve \Sin{} ileri besleme kompanzasyonuna (katkı~2) karşılık gelmektedir. ``Yüksek verimli'' nitelemesi, T-tipi topolojinin verim üstünlüğüne ve nötr anahtar susturmanın düşük güçte sağladığı verim artışına dayanmaktadır. Başlık ile katkılar arasındaki eşleme, giriş bölümünün özgün katkılar kesiminde açıkça yazılmıştır.
+\yer{Kapak, onay sayfası, Özet ve Summary · \AB{sec:giris-katkilar} ``Özgün Katkılar''.}
+
+\begin{juri}{2 --- Genelden özele akış}
+Tezin genel olarak bölüm ve akış sırasının düzenlenerek ters üçgen dediğimiz genelden özele doğru bir akış/anlatıma uygun hale getirilmeli. (literatür, sonrasında analiz, sonrasında simülasyon ve uygulama çalışmaları verilerek tekrar simülasyon ve uygulama sonuçlarına dönmek ve sonra tekrar analizler vermek akışı çok bozuyor.)
+\end{juri}
+Tez baştan yeniden düzenlenmiş, bölümler tek yönlü bir zincire dizilmiştir. Analiz, benzetim ve deney artık iç içe geçmemekte, her bölüm bir öncekinin sonucuyla açılmaktadır:
+
+\smallskip
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X r@{}}
+\toprule
+Bölüm & İçerik & Sayfa \\
+\midrule
+\ref{T-chap:giris} & Giriş: problem, araştırma soruları, üç katkı, tez akışı (Şekil~\ref{T-fig:tez-akisi}) & \pageref{T-chap:giris} \\
+\ref{T-chap:literatur} & Literatür, kuramsal temel ve araştırma boşluğu & \pageref{T-chap:literatur} \\
+\ref{T-chap:sistem} & Sistem mimarisi, model ve metodoloji (parametreler, doğrulama yöntemi) & \pageref{T-chap:sistem} \\
+\ref{T-chap:anahtarlama} & Şebeke bağlantılı T-tipi eviricide düşük güç analizi (ters akım mekanizması) ve nötr anahtar susturma yöntemi & \pageref{T-chap:anahtarlama} \\
+\ref{T-chap:sin3} & \Sin{} ileri besleme kompanzasyonu, kapalı çevrim ve kararlılık analizi & \pageref{T-chap:sin3} \\
+\ref{T-chap:deney} & Deneysel doğrulama ve benzetim modelinin deneye kalibrasyonu & \pageref{T-chap:deney} \\
+\ref{T-chap:gttipi} & GT-tipi yeniden yapılandırılabilir enerji depolama mimarisi & \pageref{T-chap:gttipi} \\
+\ref{T-chap:sonuc} & Sonuçlar ve gelecek çalışmalar & \pageref{T-chap:sonuc} \\
+\bottomrule
+\end{tabularx}
+\smallskip
+
+Analiz ve benzetimin hangi sırayla ve hangi ölçütle yürütüldüğü \Bn{chap:sistem} içinde tek yerde tanımlanmıştır. \Bn{chap:anahtarlama}--\ref{T-chap:deney} aynı sırayı izlemektedir.
+\yer{İçindekiler · \Sk{fig:tez-akisi} tez akışı · \AB{sec:giris-duzen} ``Tezin Düzeni'' · Alt Bölüm~\ref{T-sec:dogrulama-metodolojisi} doğrulama metodolojisi ve Tablo~\ref{T-tab:dogrulama-matrisi} (s.~\pageref{T-tab:dogrulama-matrisi}) · \Tb{tab:model-katmanlari} model katmanları.}
+
+\begin{juri}{3 --- T-tipi katkının öne çıkarılması}
+Tez kabaca incelendiğinde odağı sin3 ile yapılmış FF tekniği gibi duruyor. Oysaki tezde T-tipi topoloji ile ilgili önemli bir gelişmede vardır. Buna göre içerik ve/veya içerik sıralaması düzenlenmeli.
+\end{juri}
+Tezin üç katkısı giriş bölümünün (\Bn{chap:giris}) başında ilan edilmekte ve üçünün de ortak tabanının T-tipi topoloji olduğu vurgulanmaktadır:
+\begin{enumerate}[nosep]
+  \item T-tipi faz kolunda düşük güçte ters akım dolaşımını kesen nötr anahtar susturma yöntemi,
+  \item susturmanın üçüncü harmonik bedelini azaltan \Sin{} tabanlı ileri besleme kompanzasyonu,
+  \item aynı T-tipi yarı iletkenleri evirici, Vienna PFC ve aktif batarya yönetimi işlevlerinde yeniden görevlendiren GT-tipi mimari.
+\end{enumerate}
+İlk iki katkı faz kolu ölçeğinde, üçüncüsü sistem ölçeğindedir. \Sin{} terimi tezde artık bir ``kontrol stratejisi'' olarak değil, susturma yöntemini tamamlayan bir ileri besleme bileşeni olarak konumlandırılmıştır. T-tipi anahtarlama yöntemine ayrı bir bölüm (\Bn{chap:anahtarlama}, ``Şebeke Bağlantılı T-Tipi Eviricide Düşük Güç Analizi ve Nötr Anahtar Susturma Yöntemi''), GT-tipi mimariye ayrı bir bölüm (\Bn{chap:gttipi}) ayrılmıştır. Doç. Dr. Emre AVCI'nın notu üzerine Bölüm~\ref{T-chap:anahtarlama} başlığı, incelenen evirici türünü ve şebeke bağlantısını da içerecek biçimde genişletilmiştir. Katkıların her biri sonuç bölümünde (\Bn{chap:sonuc}) yöntem ve kanıt düzeyiyle birlikte ayrıca değerlendirilmektedir.
+\yer{\ABr{sec:giris-amac}{sec:giris-katkilar} · \B{chap:anahtarlama} · \B{chap:gttipi} · \Tb{tab:arastirma-sorusu-kanit} araştırma sorusu--kanıt matrisi · \Tb{tab:katki-yontem-kanit} katkı--yöntem--kanıt · Alt Bölüm~8.2 (s.~149).}
+
+\begin{juri}{4 --- Blok diyagramlar}
+Tez konusu sistemin genel bir blok diyagramı olmalı. Gerekir ise bazı bölümlerde de ekstra blok diyagramları eklenmeli.
+\end{juri}
+Sistemin genel blok diyagramı ile bölüm düzeyindeki diyagramlar vektörel olarak (TikZ) yeniden çizilmiştir:
+\begin{itemize}[nosep]
+  \item \Sk{fig:tez-akisi}: problem--yöntem--katkı akışı
+  \item \Sk{fig:eds-klasik-gt}: şebeke bağlantılı EDS'de güç elektroniği katları, ayrı dönüştürücülü geleneksel yapı ile GT-tipi yapının karşılaştırması
+  \item \Sk{fig:genel-sistem-mimarisi}: sistemin genel mimarisi, güç ve işaret akışı
+  \item \Sk{fig:faz-basina-lcl-modeli}: faz başına LCL filtre ve şebeke modeli
+  \item \Sk{fig:denetim-modulasyon-blok}: denetim ve modülasyon blok diyagramı
+  \item \Sk{fig:s4-s-alani-blok}: S4 akım çevriminin s-alanı blok şeması
+  \item \Sk{fig:deney-olcum-zinciri}: deney düzeneği ölçüm zinciri
+  \item \Sk{fig:gt-sentez-mimarisi}: GT-tipi mimarinin sentez diyagramı
+  \item \Sk{fig:gt-durum-makinesi}: GT-tipi kip geçişi durum makinesi
+\end{itemize}
+Listedeki Şekil~\ref{T-fig:eds-klasik-gt} ve Şekil~\ref{T-fig:s4-s-alani-blok}, 24.11.2026 sürümünden sonra Doç. Dr. Emre AVCI'nın notları üzerine eklenmiştir. Şekil~\ref{T-fig:eds-klasik-gt}, GT-tipi yapının gereksinim duymadığı ayrı katları (çift yönlü DA/DA dönüştürücü, ayrı PFC, ayrı hücre dengeleme devresi) gösterir ve GT-tipi mimarinin klasik mimariyle karşılaştırıldığı kesimden de atıf almaktadır. Şekil~\ref{T-fig:s4-s-alani-blok}, \Sin{} teriminin akım çevrimine dışarıdan eklenen bir giriş olduğunu blok düzeyinde göstermektedir (Öneri~7).
+\yer{Yukarıdaki şekiller · \AB{sec:gt-karsilastirma}.}
+
+\begin{juri}{5 --- Şekil çözünürlüğü}
+Bazı şekillerde çözünürlükler düşük ve yazıları anlaşılır değil. Bunlar güncellenebilir. matlab scope arka planı beyaz yapmak ve puntolarını büyütmek gibi küçük değişiklikler atlanmamalı.
+\end{juri}
+\Bn{chap:anahtarlama} ve~\ref{T-chap:sin3} içindeki benzetim kayıtları, kalibre edilmiş modellerin yeniden koşturulmasıyla elde edilen verilerden yeniden çizilmiştir. MATLAB grafikleri beyaz zeminde, okunur puntoyla ve vektör PDF olarak üretilmiştir. Dalga biçimleri, akım izleme ve tarama şekilleri ile Bode, Nyquist ve basamak yanıtı şekillerinin tamamı aynı biçimdedir. Devre ve blok şemaları vektörel olarak (TikZ) yeniden çizilmiştir. Düşük çözünürlüklü eski Simulink scope ekranları tezden çıkarılmıştır. Raster olarak kalan görseller deney düzeneği fotoğrafları, osiloskop ve güç analizörü ekranları, donanım şemaları ve \Bn{chap:gttipi} içindeki GT-tipi şarj yönü benzetim çıktılarıdır. Raster görseller ilgili bölümde kaynak notuyla verilmiştir.
+\yer{\Skr{fig:s2-kapi-isaretleri}{fig:s1-s2-kalibre-dalga} · \Skr{fig:harmonik-mekanizma}{fig:kararlilik-basamak} · Şekil~\ref{T-fig:genel-sistem-mimarisi}, \ref{T-fig:faz-basina-lcl-modeli}, \ref{T-fig:denetim-modulasyon-blok} (s.~\pageref{T-fig:genel-sistem-mimarisi}--\pageref{T-fig:denetim-modulasyon-blok}).}
+
+\begin{juri}{6 --- T-tipi çalışma modları}
+T-tipi yapının tezde nasıl kullanıldığını anlamak zor. Şekiller dağınık halde ve renksiz olduğu için çalışma modlarının anlaşılması güç olmuş.
+\end{juri}
+Dağınık ve renksiz mod şekilleri, aynı devre tabanı üzerinde çizilen renkli ve lejantlı şekillerle değiştirilmiştir. Her şekilde iletimdeki anahtarlar, akım yolu ve akım yönü aynı renk diliyle gösterilmektedir. Anahtar adlandırması tez boyunca tek biçime getirilmiştir ($Q_1$--$Q_3$ ve $Q_2$--$Q_4$ tümleyen çiftler).
+\begin{itemize}[nosep]
+  \item Şekil~\ref{T-fig:t-tipi-uc-seviye} ve Tablo~\ref{T-tab:t-tipi-durumlar}: üç gerilim durumu ve kapı durumları (s.~\pageref{T-fig:t-tipi-uc-seviye})
+  \item \Sk{fig:t-tipi-akim-yollari}: aynı devre tabanında dört temel akım yolu
+  \item \Sk{fig:senkron-buck-esdeger}: faz kolunun senkron buck eşdeğeri
+  \item Tablo~\ref{T-tab:model-kapi-mantigi} ve Şekil~\ref{T-fig:s2-kapi-isaretleri}: benzetim modelinden okunan kapı mantığı ve kapı işaretleri (s.~\pageref{T-tab:model-kapi-mantigi}--\pageref{T-fig:s2-kapi-isaretleri})
+  \item Tablo~\ref{T-tab:gt-eleman-gorevleri}, Şekil~\ref{T-fig:gt-evirici-lcl}--\ref{T-fig:gt-pfc-modu}: GT-tipi yapıda evirici, iki seviyeli yarım köprü ve Vienna PFC kipleri (s.~\pageref{T-tab:gt-eleman-gorevleri}--\pageref{T-fig:gt-pfc-modu})
+\end{itemize}
+\yer{Alt Bölüm~3.2 (s.~34) · Alt Bölüm~4.3 (s.~57) ve \AB{sec:model-kapi-mantigi} · \ABr{sec:gt-yapi}{sec:gt-modlar}.}
+
+\begin{juri}{7 --- \Sin{} için kararlılık analizi}
+Sin3 ile yapılan FF tekniğinin stabilite analizi yapılmalı. Bunun için closed-loop modeli çıkartılarak (herhangi bir kontrolcü için) bode diyagramları verilmeli.
+\end{juri}
+Akım geri beslemeli kapalı çevrim modeli (Senaryo~4) kurulmuş ve kararlılık üç katmanda incelenmiştir. Analitik katman, Doç. Dr. Emre AVCI'nın değerlendirmesi üzerine 24.11.2026 sürümünden sonra denetlenen sistemin aktarım fonksiyonundan başlayarak yeniden kurulmuştur:
+\begin{enumerate}[nosep]
+  \item \textbf{Analitik katman:} Denetlenen sistem $G(s)$, evirici kutup geriliminden $L_1$ akımına ortalama aktarım olarak, ideal LCL aktarımının kayıplı karşılığı biçiminde sayısal değerleriyle yazılmıştır. Çevrimin s-alanı blok şemasında \Sin{} terimi $U_{\mathrm{ff}}$, şebekeye kilitli $\theta$ açısından üretilen ve çevrimin dışından eklenen bir giriş olarak görünmektedir. Kapalı çevrim akımı $I_{L1}=T_{\mathrm{ref}}I_{\mathrm{ref}}+T_{\mathrm{ff}}U_{\mathrm{ff}}+Y_gV_g$ biçimindedir. İleri besleme kullanılmadığında yalnız $T_{\mathrm{ff}}U_{\mathrm{ff}}$ terimi düşmekte, üç aktarımın ortak paydası $1+L(s)$ değişmemektedir. Karakteristik denklem $1+L(s)=0$, \Sin{} teriminin $K_{14}$ ve $K_{34}$ kazançlarını içermemektedir. Sonuç denetleyiciden bağımsızdır, dolayısıyla herhangi bir $C(s)$ için geçerlidir.
+  \item \textbf{Frekans alanı:} P, PI ve PIR denetleyicileri için çevrim kazancı $L$, duyarlılık $S$ ve tamamlayıcı duyarlılık $T$ Bode eğrileri, Nyquist eğrisi ve kapalı çevrim kutupları verilmiştir. Eğriler \Sin{} terimi açıkken ve kapalıyken aynıdır. PI denetimli \SI{25}{A} çalışmada kritik faz marjı \SI{3.4}{kHz}'de 54°, kazanç marjı +35~dB, gecikme marjı \SI{44}{\micro s}, duyarlılık tepesi 2,4~dB'dir. Çevrim 0--5~mH ek şebeke endüktansında kararlı kalmaktadır. İleri beslemenin akıma etkisini taşıyan $T_{\mathrm{ff}}$ aktarımının Bode eğrisi ayrıca verilmiştir. Üçüncü harmonik etkisi $T_{\mathrm{ff}}$ eğrisinde \SI{150}{\hertz}'te görülmektedir: geri beslemesiz yolda \SI{42.9}{\decibel} olan kazanç, PI ile kapalı çevrimde \SI{30.3}{\decibel}'e inmektedir. Üçüncü harmonik bileşeni $L$, $S$ ve $T$ eğrilerinde görünmemektedir, çünkü $K_{34}$ söz konusu fonksiyonların hiçbirinde yer almamaktadır.
+  \item \textbf{Zaman alanı:} Anahtarlamalı modelde çevrim kazancı enjeksiyonla ölçülmüş, basamak yanıtları terim açıkken ve kapalıyken karşılaştırılmıştır. İki durum arasındaki farklar ölçüm belirsizliği düzeyinde kalmaktadır.
+\end{enumerate}
+İleri besleme kazançlarının doyuma etkisi ayrıca sayısal olarak incelenmiştir. Ortalama modelde \SI{25}{A} kararlı durumda $K_{34}$, kalibre edilmiş değerinin 0--3 katı arasında değiştirildiğinde PI çevriminde $|u|_{\max}$ 0,819--0,829 aralığında, $K_{14}$ ve $K_{34}$ birlikte ölçeklendiğinde 0,810--0,837 aralığında kalmakta, modülasyon doyuma girmemektedir. Kazanç seçimi kararlılığı ve doyumu değil, temel bileşen genlik hatasını ve üçüncü harmonik akımını etkilemektedir.
+\yer{\AB{sec:kararlilik-bode}: \AB{sec:kararlilik-aktarim} ile \Es{eq:g-indirgenmis}, \Sk{fig:s4-s-alani-blok}, \Es{eq:sin3-kapali-cevrim-girisleri}, \Sk{fig:kararlilik-tff} · \Tb{tab:kararlilik-marjlar} marjlar · \Sk{fig:kararlilik-l-bode} $L$ Bode · \Sk{fig:kararlilik-s-t} $S$ ve $T$ · \Sk{fig:kararlilik-nyquist} Nyquist · Tablo~\ref{T-tab:kararlilik-lg} ve Şekil~\ref{T-fig:kararlilik-lg} şebeke endüktansı duyarlılığı (s.~\pageref{T-tab:kararlilik-lg}--\pageref{T-fig:kararlilik-lg}) · Tablo~\ref{T-tab:kararlilik-olcum} ve Şekil~\ref{T-fig:kararlilik-olcum} ölçülen $L$ (s.~\pageref{T-tab:kararlilik-olcum}--\pageref{T-fig:kararlilik-olcum}) · Tablo~\ref{T-tab:kararlilik-basamak} ve Şekil~\ref{T-fig:kararlilik-basamak} basamak yanıtı (s.~\pageref{T-tab:kararlilik-basamak}--\pageref{T-fig:kararlilik-basamak}) · \AB{sec:kararlilik-model} varsayımlar, ileri besleme kazançları ve doyum.}
+
+\begin{juri}{8 --- Nominal güçte kapalı çevrim}
+Önerilen FF tekniğinin düşük güçlerde etkili olduğu öne sürülmüş, fakat closed-loop olarak sistemin nominal gücünde de çalıştırıldığı gösterilmeli.
+\end{juri}
+Deneye kalibre edilen Senaryo~3 modeline akım geri beslemesi eklenerek Senaryo~4 kapalı çevrim modeli kurulmuştur. Model, aynı denetim yapısıyla düşük (\SI{2.3}{A}), orta (\SI{10}{A}) ve anma (\SI{25}{A}) faz akımında P, PI ve PIR denetleyicileriyle koşturulmuştur. Anma akımında PI ve PIR denetleyicileri referansı sırasıyla $-$\%2,1 ve $-$\%1,0 genlik hatasıyla, doyuma girmeden ve \%8,5--9,2 THD ile izlemektedir. P denetleyicisinde hata $-$\%11,4'tür. \SI{10}{A}'den \SI{25}{A}'e referans basamağında aşım \%0,17, yerleşme süresi \SI{0.43}{ms}'dir. Anma akımı sonuçları benzetimle elde edilmiştir. Donanımda anma gücünde deney yapılmamıştır (Öneri~10).
+\yer{\AB{sec:s4-kapali-cevrim}: \Tb{tab:s4-tarama} tarama sonuçları, \Sk{fig:s4-akim-izleme-25a} \SI{25}{A} akım izleme, \Sk{fig:s4-tarama-ozet} tarama özeti, Tablo~\ref{T-tab:s4-basamak} ve Şekil~\ref{T-fig:s4-basamak} basamak yanıtı (s.~\pageref{T-tab:s4-basamak}) · \Tb{tab:deney-juri-durum} güç bölgelerine göre inceleme yöntemi.}
+
+\begin{juri}{9 --- Elektriksel parametre tablosu}
+Bağlanılan şebeke gerilimi, sistem nominal gücü, LCL parametreler gibi sistemin önemli elektriksel parametreleri bir tablo ile verilmeli.
+\end{juri}
+Şebeke, anma gücü, DA bara, anahtarlama ve örnekleme, LCL filtre, yarı iletken, ölçüm, modülasyon, denetleyici ve çözücü parametreleri tek bir tabloda toplanmıştır. Her satırda değer, birim, kaynak ve tür (ölçülen, veri sayfası, tasarım, kalibre edilen, benzetim seçimi, düzeltilen) yer almaktadır. Şebeke tarafı endüktansının tanımı ayrı bir alt bölümde verilmiştir.
+\yer{Alt Bölüm~3.6 (s.~43) ve \Tb{tab:sistem-parametreleri} · \AB{sec:l2-tanimi} $L_2$ tanımı.}
+
+\begin{juri}{10 --- Deneysel testler}
+Tezin son kısmı için deneysel testlerin yapılarak sonuçların eklenmesi gerekir.
+\end{juri}
+Deşarj (evirici) yönündeki deneysel sonuçlar ayrı bir bölümde toplanmıştır. \Bn{chap:deney}, deney düzeneğini, kontrol ve ölçüm donanımını, üç anahtarlama yönteminin deney kayıtlarını ve deney özet tablosunu içermektedir. Yaklaşık \SI{2.3}{A} faz akımında susturma, verimi \%92,5'ten \%94,2'ye çıkarmış ve şebeke akımı THD'sini \%15'ten \%47'ye yükseltmiştir. \Sin{} terimi THD'yi \%14'e indirmiş, verim \%94,5'e ulaşmıştır. Benzetim modelleri yalnız iki serbest değişkenle (modülasyon genliği ve referans fazı) deneydeki aktif ve reaktif güce kalibre edilmiştir. Kalibre edilmiş S3 modeli, kalibrasyon hedefi olmayan AA akımını \%1,4, verimi 0,25 puan içinde, akım THD'sini ise \%14,8 olarak yeniden üretmektedir.
+
+Tezin deney düzeneği GT-tipi olarak kurulmuştur ve deneyler evirici kipinde yapılmıştır. Şarj zinciri (PFC, DA bara, transformatör ve batarya katı) benzetimle gösterilmiştir. Şarj kipi deneyinin yapılamamasının gerekçesi tezde açıkça yazılmıştır. T-tipi evirici kipinde PWM çıkışları $Q_1$--$Q_3$ ve $Q_2$--$Q_4$ tümleyen çiftleri olarak, şarj kipinde ise $Q_1$--$Q_2$ ve $Q_3$--$Q_4$ çiftleri olarak sürülmektedir. Donanımın üç fazında toplam 12 IGBT bulunmakta, IGBT'ler mikrodenetleyiciye T-tipi eviriciye göre düzenlenen PWM bağlantılarıyla bağlı bulunmaktadır. Deneylerde aynı bağlantılarla tek faz kolu sürülmüştür. Şarj kipinde ise 12 IGBT'nin PWM bağlantıları değiştirilmeden eşzamanlı PFC ve iki seviyeli evirici olarak birlikte çalışması gerekmektedir. Aynı fiziksel PWM bağlantılarının kipe göre farklı tümleyen eşleşmeleri sağlaması yerleşik topolojilerde karşılaşılan bir gereksinim değildir. Mevcut denetim kartının PWM yapılandırması eşleşme değişikliğini doğrudan gerçekleştirmemektedir. Şarj kipinin deneysel gerçeklenmesi için gereken yazılım düzenlemeleri ve yardımcı donanım eklentileri gelecek çalışmalarda tanımlanmıştır. Anma gücündeki sonuçlar benzetimle verilmiş, deneyler güvenli laboratuvar koşulunda şebeke gerilimi varyakla yaklaşık \SI{120}{V}'a düşürülerek yapılmıştır.
+\yer{\B{chap:deney}: Alt Bölüm~6.2 mikrodenetleyici ADC ve PWM yapısı (s.~108), \Tb{tab:deney-dusuk-guc-ozeti} deney özeti, \Tb{tab:deney-juri-durum} güç bölgelerine göre inceleme yöntemi, Alt Bölüm~\ref{T-sec:kalibrasyon} ve Tablo~\ref{T-tab:kalibrasyon-karsilastirma} kalibrasyon (s.~\pageref{T-sec:kalibrasyon}--\pageref{T-tab:kalibrasyon-karsilastirma}) · \AB{sec:gt-benzetim} şarj yönü benzetim kayıtları · \AB{sec:sonuc-kosullar} sonuçların elde edildiği koşullar · \AB{sec:gelecek-calismalar} gelecek çalışmalar.}
+
+\begin{juri}{11 --- Akademik temel}
+Genel olarak tez içeriğinin ve anlatımının akademik bir temele oturtulması gerekir. Bunun için yukarıdaki önerileri daha iyi anlamak adına ulusal tez merkezinden doktora tezleri incelenebilir.
+\end{juri}
+Literatür bölümü, kaynak özetlerinden karşılaştırmalı bir senteze dönüştürülmüştür. \Bn{chap:literatur}, enerji depolama mimarilerini, T-tipi dönüştürücünün kuramsal temelini, kısmi yükte verim ve harmonik konusunu, şebeke akım denetimini ve ileri besleme yaklaşımlarını ele almakta, dört kümede tanımlanan araştırma boşluğuyla kapanmaktadır. Konuyla ilgili doktora tezleri (Kerekes 2009, Hartmann 2011, Dong 2012) karşılaştırma tablosuna eklenmiş, harmonik aktarım fonksiyonu çerçevesi için Wereley (1991) doktora tezine başvurulmuştur. Tezin yapısı da söz konusu örnekler gözetilerek kurulmuştur. Tezde 60 kaynağa atıf yapılmaktadır. Tez, araştırma sorusu, katkı, yöntem ve kanıt zinciri üzerine kurulmuş, her bulgunun deney mi benzetim mi olduğu belirtilmiştir.
+\yer{\B{chap:literatur} · \Tb{tab:literatur-karsilastirma} literatür karşılaştırması · Alt Bölüm~2.6 araştırma boşluğu (s.~28) · \AB{sec:giris-amac} araştırma soruları · \Tbr{tab:arastirma-sorusu-kanit}{tab:katki-yontem-kanit}.}
+
+\end{document}
+
+%% ---------------------------------------------------------------------------
+%% Elle yazılan numaralar (tezde \label bulunmayan yerler, tez.pdf/tez.toc 03.12.2026'dan okundu).
+%% Tez yeniden numaralanırsa aşağıdakiler elle denetlenmelidir:
+%%   Öneri 3  : Alt Bölüm 8.2 "Özgün Katkıların Değerlendirilmesi" (s. 149)
+%%   Öneri 6  : Alt Bölüm 3.2 "T-Tipi Faz Kolu ve Anahtarlama Durumları" (s. 34)
+%%   Öneri 6  : Alt Bölüm 4.3 "Önerilen Anahtarlama Yöntemi" (s. 57)
+%%   Öneri 9  : Alt Bölüm 3.6 "Elektriksel ve Denetim Parametreleri" (s. 43)
+%%   Öneri 10 : Alt Bölüm 6.2 "Kontrol Kartı, Tampon Kartı ve Kapı Sürücüsü" (s. 108)
+%%   Öneri 11 : Alt Bölüm 2.6 "Araştırma Boşluğu" (s. 28)
+%%   Üst bilgi: toplam sayfa sayısı 213, sürüm tarihi 03.12.2026
+%%   Öneri 11 : kaynak sayısı 60 (tez.bbl, \begin{thebibliography}{60})
+%% ---------------------------------------------------------------------------

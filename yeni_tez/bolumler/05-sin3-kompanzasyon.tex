@@ -280,6 +280,7 @@ Senaryo~1--3 açık çevrim modülasyonla, deney donanımının yaklaşık \SI{2
 \end{figure}
 
 \subsection{Model ve denetleyici yapısı}
+\label{sec:s4-model-denetleyici}
 
 S4 modülasyon komutu $u$, ileri besleme terimi $u_{\mathrm{ff}}$ ile geri besleme terimi $u_{\mathrm{fb}}$'nin doyumlu toplamıdır. Denetim yapısı Eşitlik~\eqref{eq:s4-denetim-yapisi} ile verilmiştir. S4'te geri beslenen akım $i_{L1}$, akım referansı $i_{\mathrm{ref}}=\sqrt2\,I_{\mathrm{ref}}\sin\theta$, $\theta$ şebekeye kilitli açı (ideal PLL) ve $H_m(s)$ tek kutuplu ölçüm süzgecidir. İleri besleme kazançları $K_{14}$, $K_{34}$ ve faz $\varphi_4$, kalibre edilmiş S3 değerleridir. Akım denetleyicisi $C_i(s)$ üç seçenekle, aynı alt sistemde kazanç seçimiyle gerçeklenmiştir:
 \begin{equation}
@@ -535,7 +536,7 @@ Analog eşdeğerde anma noktasındaki PI çevriminin kritik faz marjı, \SI{3.4}
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{sekiller/b5/kararlilik_L_bode_K34.pdf}
-  \caption{S4 akım çevriminin açık çevrim kazancı $L(j\omega)$, P, PI ve PIR denetleyicileri, gerçekleme (A), \SI{25}{\ampere}.}
+  \caption{S4 akım çevriminin açık çevrim kazancı $L(j\omega)$, P, PI ve PIR denetleyicileri, analog eşdeğer, \SI{25}{\ampere}.}
   \label{fig:kararlilik-l-bode}
 \end{figure}
 
@@ -582,7 +583,7 @@ Kararlılık sonucu, ortalama Simulink/Simscape modelinin Simulink Control Desig
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{sekiller/b5/kararlilik_Lg_taramasi.pdf}
-  \caption{Ek şebeke endüktansı $L_g=0$--\SI{5}{\milli\henry} için S4 PI çevriminin $L(j\omega)$ eğrileri, gerçekleme (A).}
+  \caption{Ek şebeke endüktansı $L_g=0$--\SI{5}{\milli\henry} için S4 PI çevriminin $L(j\omega)$ eğrileri, analog eşdeğer.}
   \label{fig:kararlilik-lg}
 \end{figure}
 
@@ -661,7 +662,7 @@ Ortalama model, anma akımında sürekli iletim bölgesinde kritik frekans aral�
 
 Harmonikler arası bağlaşımın genel çerçevesi harmonik aktarım fonksiyonudur (HTF) \citep{Wereley1991,Liao2022}. Bağlaşımın büyüklüğü, anma akımında $K_{34}$ açık ve kapalıyken yapılan benzetimlerle değerlendirilmiştir: iki benzetim arasındaki $L_1$ akımı farkı anahtarlamalı modelde \SI{4.44}{\ampere} ve \SI{2.32}{\ampere} RMS'tir (temel ve üçüncü harmonik). Çapraz harmonik terimi içermeyen ortalama model ise aynı farkı \SI{4.51}{\ampere} ve \SI{2.23}{\ampere} olarak öngörmektedir. Sonuç olarak HTF'deki köşegen dışı terimlerin, yani harmonikler arası bağlaşımın katkısı temel bileşende en çok \%1,5, üçüncü harmonikte en çok \%3,8 düzeyindedir.
 
-\eaduz{W}{\textbf{Süreksiz iletimde çalışma noktası.} Düşük akımda süreksiz iletim, köprünün etkin küçük işaret kazancını düşürmekte ve fazını öne almaktadır. \SI{2.3}{\ampere}'de ölçülen etkin kazanç tasarım değerinin 0,14--0,71 katıdır ve çevrimin kararlı kaldığı $\lambda=0{,}05$--50 aralığının içindedir. Aynı noktada ölçülen faz öndeliği de marjları artırmaktadır (Alt Bölüm~\ref{sec:kararlilik-zaman}). \SI{2.3}{\ampere}'de P ve PI kapalı çevrim benzetimleri, Sin\textsuperscript{3} terimi etkinken kararlı duruma yerleşmektedir (Tablo~\ref{tab:s4-tarama}). Sin\textsuperscript{3} teriminin düşük akımdaki işlevi olan süreksiz iletim bozulmasının karşılanması ise bir harmonik bağlaşım olayıdır. Temel bileşen modülasyonu süreksiz iletimde üçüncü harmonik akım üretmekte, Sin\textsuperscript{3} terimi de aynı frekansta karşı bir bileşen eklemektedir. Bağlaşım iki frekans arasında gerçekleştiğinden mekanizma, tek frekanslı Bode eğrileri yerine Alt Bölüm~\ref{sec:harmonik-mekanizma} içindeki parçalı DCM modeliyle incelenmiştir.}
+\eaduz{W}{\textbf{Süreksiz iletimde çalışma noktası.} Düşük akımda süreksiz iletim, köprünün etkin küçük işaret kazancını düşürmekte ve fazını öne almaktadır. \SI{2.3}{\ampere}'de anahtarlamalı modelde enjeksiyonla ölçülen etkin kazanç, tasarım değerinin $K_{34}$ açıkken 0,14--0,71, $K_{34}=0$ iken 0,12--0,64 katıdır. İki aralık da çevrimin kararlı kaldığı $\lambda=0{,}05$--50 aralığının içindedir. Çevrim kazancı iki durumda da 212--\SI{1037}{\hertz} aralığında $-7$ ile \SI{-11}{\decibel} arasında kalmakta ve fazı $-49^{\circ}$'den önde bulunmaktadır (Alt Bölüm~\ref{sec:kararlilik-zaman}). Kararlılık sonucu düşük akımda da $K_{34}$'ten bağımsızdır. Sin\textsuperscript{3} terimi ise düşük akımdaki izleme başarımını belirgin biçimde artırmaktadır. Aynı benzetim süresinde PI çevrimi $K_{34}$ açıkken referansı $+$\%2,3 genlik hatasıyla izlemekte, $K_{34}=0$ iken $L_1$ temel akımı \SI{1.27}{\ampere}'de kalmakta ($-$\%44,7) ve $L_1$ akımının THD'si \%10,2'den \%39,1'e çıkmaktadır. İki durumda da modülasyon doyuma girmemektedir. Sınırlayıcı etken, süreksiz iletimde düşen etkin köprü kazancıdır. Sin\textsuperscript{3} teriminin düşük akımdaki işlevi olan süreksiz iletim bozulmasının karşılanması ise bir harmonik bağlaşım olayıdır. Temel bileşen modülasyonu süreksiz iletimde üçüncü harmonik akım üretmekte, Sin\textsuperscript{3} terimi de aynı frekansta karşı bir bileşen eklemektedir. Bağlaşım iki frekans arasında gerçekleştiğinden mekanizma, tek frekanslı Bode eğrileri yerine Alt Bölüm~\ref{sec:harmonik-mekanizma} içindeki parçalı DCM modeliyle incelenmiştir.}
 
 \eaduz{W}{\textbf{Ölçülen şebeke gerilimi ileri beslemesiyle karşılaştırma.} Literatürde ölçülen anlık şebeke geriliminin ileri beslendiği yapılarda şebeke empedansı, evirici akımını ölçülen gerilime bağlamaktadır. İleri besleme yolu böylece çevrimin parçası olmakta ve zayıf şebekede kararlılığı ve akım harmoniklerini etkileyebilmektedir \citep{Lu2016,Xu2017,Wang2024}. Sin\textsuperscript{3} terimi ise şebekeye kilitli $\theta$ açısının bir işlevidir ve anlık şebeke gerilimi içermemektedir. Sin\textsuperscript{3} teriminde anlık gerilim yolu bulunmadığından, söz konusu yapılardaki empedans bağlaşımı oluşmamaktadır.}
 

@@ -23,6 +23,7 @@ for c in "$@"; do
     PI10_K34_A)   cmd="run_enjeksiyon_kararlilik_20261028('$c', 'PI', 10, 0.11, struct($base, 'tonlar', $A))";;
     PI10_K34_B)   cmd="run_enjeksiyon_kararlilik_20261028('$c', 'PI', 10, 0.11, struct($base, 'tonlar', $B))";;
     PI2p3_K34_A)  cmd="run_enjeksiyon_kararlilik_20261028('$c', 'PI', 2.3, 0.11, struct($base, 'tonlar', $A))";;
+    PI2p3_K340_A) cmd="run_enjeksiyon_kararlilik_20261028('$c', 'PI', 2.3, 0.11, struct($base, 'tonlar', $A, 'ust', struct('K34', 0)))";;  # 03.12.2026, Emre Avci notu (K-44)
     P25_K34_A)    cmd="run_enjeksiyon_kararlilik_20261028('$c', 'P', 25, 0.11, struct($base, 'tonlar', $A))";;
     PI_basamak_10_25A_K340) cmd="run_enjeksiyon_kararlilik_20261028('$c', 'PI', [10 25], 0.09, struct('model_kopya', '$MK', 'pencere', [0.07 0.09], 'A', 0, 't_step', 0.055, 'ust', struct('K34', 0)))";;
     *) echo "bilinmeyen kosu $c"; continue;;
