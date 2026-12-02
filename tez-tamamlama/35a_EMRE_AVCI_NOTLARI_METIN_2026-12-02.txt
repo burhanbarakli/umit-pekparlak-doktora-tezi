@@ -1,0 +1,95 @@
+PDF: 205 sayfa
+--- #1 | PDF s.1 | tür=Text | yazar=avci
+NOT: başlık uygun değil bence. düşük güç bataryanın mı ? sin3 bataryadamı ? gibi farklı anlamlar çıkabilir. başlıkta çok fazla detay vermek uygun başlığı bulmayı zorlaştırır. ayrıca şebeke bağlantılı enerji depolama sistemleri içinmi yoksa tüm enerji depolama sistemleri için mi ? Önerim: Şebeke bağlantılı enerji depolama sistemleri için yüksek verimli yeni bir T-tipi dönüşcü yapısı ve ve düşük güç performansın iyileştirilmesi.
+--- #2 | PDF s.1 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: ENERJİ DEPOLAMA SİSTEMLERİ İÇİN GELİŞTİRİLMİŞ T-TİPİ DÖNÜŞTÜRÜCÜ MİMARİSİ VE DÜŞÜK GÜÇ Sin3 PERFORMANSINI İYİLEŞTİREN ANAHTARLAMA VE TABANLI KOMPANZASYON YÖNTEMLERİ
+--- #3 | PDF s.11 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: 2.3. Fotovoltaik Çalışma Profili
+--- #4 | PDF s.11 | tür=Text | yazar=avci
+NOT: konu fotovaltik mi ? neden fotovoltaik diye bir başlık var ? tezin bir uygulama alanı olabilir ama sadece tez oyle bir uygulama yok hemde sadece FV ile kısıtlamak mantıklı mı ? 
+ALTTAKİ METİN: 2.2. Üç S
+2.3. Foto
+2.4. Şebe
+--- #5 | PDF s.11 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: 2.4. Şebeke Akım Kontrolü ve İleri
+--- #6 | PDF s.11 | tür=Text | yazar=avci
+NOT: Evirici ifadesi hiç yok. hangi şebeke akımı ? 
+ALTTAKİ METİN: 2.3. Fo
+2.4. Şe
+2.5. Li
+2.6. Ar
+--- #7 | PDF s.11 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Düşük Güç Eşdeğer Modeli ...........................................................................
+--- #8 | PDF s.11 | tür=Text | yazar=avci
+NOT: neyin modeli ?
+ALTTAKİ METİN: 3.2. T-
+3.3. Dü
+3.4. LC
+--- #9 | PDF s.11 | tür=Text | yazar=avci
+NOT: L2 endüktansının etkisi gibi bir başlık mı olmalıydı. L2 endüktansı başlıgı tek başına anlamsız gibi. 
+ALTTAKİ METİN: 3.4. LC
+3.4.1
+3.5. De
+--- #10 | PDF s.11 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: kapı mantığı
+--- #11 | PDF s.11 | tür=Text | yazar=avci
+NOT: kapı mantıgı ne demek ? 
+ALTTAKİ METİN: onu ..........................
+antığı ......................
+.................................
+--- #12 | PDF s.11 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: 4. DÜŞÜK GÜÇ A
+--- #13 | PDF s.11 | tür=Text | yazar=avci
+NOT: Hangi güç düşük? bataryadan çekilen mi? Eviricinin şebeke baglantılı çalışma durumundaki düşü güç mü ? Evirici ve şebeke hiç kullanılmamış 
+ALTTAKİ METİN: 3.10. D
+4. DÜŞÜ
+4.1. T
+4.2. K
+--- #14 | PDF s.42 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Geleneksel şebeke bağlantılı bir EDS’de batarya ile DA bara arasında çift yönlü bir DA/DA dönüştürücü, DA bara ile şebeke arasında bir evirici/doğrultucu ve hücreler arasında ayrı bir dengeleme devresi bulunabilir
+--- #15 | PDF s.42 | tür=Text | yazar=avci
+NOT: Şu sistemin (klasik şebeke bağlantılı enerji depolama) blok diyagramı olsa güç elektriği devreleriyle ilgil. Sonra tezde ki durum sunulsa. Tezin hangi devrelere gereksinim duymadığı açık bir şekilde ortaya çıkacak. 
+ALTTAKİ METİN: Gelene
+DA/DA
+arasınd
+--- #16 | PDF s.43 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Tablo 2.1
+--- #17 | PDF s.43 | tür=Text | yazar=avci
+NOT: girinti kaymış. 
+ALTTAKİ METİN: Tablo 2
+--- #18 | PDF s.46 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: l 2.3. Üç seviyeli T-tipi eviricinin tek faz kolu ve çıkış filtresi
+--- #19 | PDF s.46 | tür=Text | yazar=avci
+NOT: gerçekte devre yapısında filtren kapasitelerinin nötr noktası DA bara ortasına çekildi mi? çekildi ise bara geriliminin dengelenmesine yönelik ekstra bir caba gerekir. 
+ALTTAKİ METİN: e çıkış filtresi.
+--- #20 | PDF s.47 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Nötr kolun ters akım oluşturma mekanizması ise senkron alçaltıcı dönüştürücünün hafif yük davranışı üzerinden açıklanabilir. Senkron alçaltıcı dönüştürücüde sürekli iletim kipinde (Continuous Conduction Mode, CCM) alt anahtar akım sıfırı geçtikten sonra iletimde tutulursa endüktör akımı negatif yönde büyümekte ve ters yöndeki akım, kaynak ile yük arasında yararlı güç üretmeyen bir enerji dolaşımı oluşturmaktadır. Diyot benzetimi veya süreksiz iletim kipinde (Discontinuous Conduction Mode, DCM) ise senkron anahtar akım sıfıra yaklaşırken kesime götürülerek negatif akım engellenmektedir [18, 19]. Chen ve arkadaşları da hafif yükte diyot benzetimi ile sürekli iletim kipini kayıp bileşenleri bakımından karşılaştırmış ve ters akımın engellenmesinin RMS akımı ve iletim kaybını azaltabildiğini, ancak sıfır akım anının ideal olmayan biçimde algılanmasının yeni kayıplar oluşturabildiğini ortaya koymuştur [20].
+--- #21 | PDF s.47 | tür=Text | yazar=avci
+NOT: Notr susturma anlatılmış. güzel.(MY1)
+ALTTAKİ METİN: iletim
+sonra
+--- #22 | PDF s.93 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: 4.5. Değerlendirme
+--- #23 | PDF s.93 | tür=Text | yazar=avci
+NOT: bölüm sonlarındaki bu "değerlendirme" bölümleri açıklayıcı olmuş. Fakat bu kısımda şöyle bir eksiklik var; Geliştirilen nötr susturmalı teknik düşük güçler için faydalı olacağı düşünülmüş diye bahsediliyor. Peki düşük güç dışındaki güçlere de aynı teknik devam ediyor mu ? Yoksa bir alt güç sınırı belirlenip o sınıra göre anahtarlama normal ve susturulan yöntem arasında geçiş mi yapılıyor?Bununla ilgili bir açıklama eklenebilir bu kısma. 
+ALTTAKİ METİN: dirme
+--- #24 | PDF s.107 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Sin3 S4 modelinin anahtarlama girişi: ileri beslemesi (𝐾1 𝐾14, 𝐾3 𝐾34), 𝐿1 akımı 𝐿1 geri beslemeli oransal denetleyici
+--- #25 | PDF s.107 | tür=Text | yazar=avci
+NOT: kontrol tekniğinde active damping vardı galiba. capacitor current feed back li. bur şekilde o güzükmüyor? 
+ALTTAKİ METİN: modelinin anahtarlam
+--- #26 | PDF s.114 | tür=Highlight | yazar=avci
+ALTTAKİ METİN: Sin3 Analitik incelemede teriminin karakteristik denklemin dışında kaldığı gösterilmiştir.
+--- #27 | PDF s.114 | tür=Text | yazar=avci
+NOT: nerede gödsterilmiştir ? bir denklem varsa ona atıf yapılabilir mesela. 
+ALTTAKİ METİN: e zaman
+nklemin
+nin açık
+
+Toplam not: 27
+
+===== WORD BELGESİ =====
+ ile yapılan FF tekniği için FF olduğundan sisteme frekans domeninde bir etkisinin olmadığı söylenmiş. Teknik şebeke geriliminden PLL ile açının eldesini içeriyor. Elde edilen açı sin fonksiyonundan geçirilip K14 ve K34 çarpanlarından sonra sisteme ekleniyor diye anladım (Şekil 5.5). Buradaki K14 ve K34 çarpanlarının sisteme bir etkisi olması lazım değil mi? yani K14 ve K34 değerlerini ne yaparsam yapayım sistem normalde stable ise stable kalmaya devam mı eder? (eğer etmez ise bu değerlerin değişimiyle ilgili bir bode sunmak gerekir). Ayrıca bu tekniğin maksadı sisteme 3. Harmonik eklemek/çıkartmak ise open loop veya closed loop bodelerde 3. Harmoniğe dair bir belirti olması gerekmez mi? 
+Literatürde FF teriminin ve sonrasındaki çarpanların etkisini açık şekilde yazan bir makalenin bilgilerini aşağıda paylaşıyorum. Orada da FF tekniği var ve etkisi gösterilebilmiş. Bu makaleyi referans alarak denklemleri ve denkelm sunuş biçimlerini düzeltebilirsek çok daha okunur olur. Bu hali literatüre göre çok farklı ve yazım dili biraz garip geldi bana, anlaması zor oldu (hatta bölümün sonuna kadar okuyamadım kusura bakma lütfen).
+Normalde bir makale yazacak olsak bu konuyla ilgili şöyle adımlar izlememiz lazımdı (bu adımlar IEEE journal kalitesindeki bir çok makalede aşağı yukarı böyledir); sistemin modeli çıkartılıp açık çevrim ve kapalı çevrim transfer fonksiyonu s domeninde açıkça gösterilir. Ardından eklenen FF terimiyle sistemin yeni transfer fonksiyonu gösterilir. Sonra bu 2 transfer fonksiyonunun bodesinin çizip bakın sunduğumuz tekniğin bodesinde xXx faydası/gelişmesi vardır deriz.  Tezde ise bölüm 5.7.1 i çok karmaşık bir yapıda başlıyor ve okuması güç. Evet bodeler var güzel ama denklemler açık değil ve çok dallanmış. 
+Kaynak: Adaptive Feedforward Algorithm Without Grid Impedance Estimation for Inverters to Suppress Grid Current Instabilities and Harmonics Due to Grid Impedance and Grid Voltage Distortion

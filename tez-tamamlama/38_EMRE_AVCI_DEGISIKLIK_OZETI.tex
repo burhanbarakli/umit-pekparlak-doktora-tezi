@@ -1,0 +1,140 @@
+%% Doç. Dr. Emre AVCI'nın notları doğrultusunda yapılan değişikliklerin özeti.
+%% Sayfa, bölüm, şekil ve eşitlik numaraları xr-hyper ile ../yeni_tez/tez.aux dosyasından okunur:
+%% önce tez derlenir (yeni_tez\derle.cmd), sonra: lualatex 38_EMRE_AVCI_DEGISIKLIK_OZETI.tex (iki kez)
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[locale=DE]{siunitx}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[T-]{../yeni_tez/tez}
+\providecommand{\eaduz}[2]{#2}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\Sin}{Sin\textsuperscript{3}}
+\newtcolorbox{notkutu}[1]{colback=gray!7,colframe=gray!55,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title={#1}}
+\newcommand{\yer}[1]{\par\smallskip{\small\textbf{Tezdeki yeri:} #1}\par\medskip}
+\newcommand{\B}[1]{Bölüm~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\AB}[1]{Alt Bölüm~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Sk}[1]{Şekil~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Tb}[1]{Tablo~\ref{T-#1} (s.~\pageref{T-#1})}
+\newcommand{\Es}[1]{Eşitlik~(\ref{T-#1})}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Notlarınız Doğrultusunda Yapılan Değişiklikler}\\[4pt]
+Ümit PEKPARLAK --- Doktora Tezi\\[2pt]
+{\small Doç. Dr. Emre AVCI'nın 24.11.2026 tarihli tez sürümüne düştüğü notlar ve Word belgesi üzerine}
+\end{center}
+
+Değerli hocam,
+
+tezin 24 Kasım 2026 sürümü üzerine düştüğünüz notlar ve Word belgenizdeki değerlendirmeler doğrultusunda tezde yapılan değişiklikler aşağıda özetlenmiştir. Değişiklikler tezin güncel sürümünde yeşil renkle ve PDF üzerindeki notlarınızın sırasını gösteren ``EA-$n$'' etiketiyle işaretlenmiştir. Word belgenize karşılık gelen değişiklikler ``EA-W'' etiketini taşımaktadır. Sayfa ve numaralar tezin güncel sürümüne göredir.
+
+\begin{notkutu}{Başlık}
+``Başlık uygun değil bence \ldots{} Önerim: Şebeke bağlantılı enerji depolama sistemleri için yüksek verimli yeni bir T-tipi dönüştürücü yapısı ve düşük güç performansının iyileştirilmesi.''
+\end{notkutu}
+Önerdiğiniz başlık benimsenmiştir:
+\begin{itemize}[nosep]
+  \item \textit{Şebeke Bağlantılı Enerji Depolama Sistemleri İçin Yüksek Verimli Yeni Bir T-Tipi Dönüştürücü Yapısı ve Düşük Güç Performansının İyileştirilmesi}
+  \item \textit{A New High-Efficiency T-Type Converter Structure for Grid-Connected Energy Storage Systems and Improvement of Low-Power Performance}
+\end{itemize}
+Başlığın tezin üç katkısıyla eşlemesi Bölüm~1'de yeni başlığa göre yeniden yazılmıştır: ``yeni T-tipi dönüştürücü yapısı'' GT-tipi mimariye, ``düşük güç performansının iyileştirilmesi'' nötr anahtar susturma ve \Sin{} kompanzasyonuna karşılık gelmektedir.
+\yer{Kapak, onay sayfası, Özet ve Summary · \AB{sec:giris-katkilar}.}
+
+\begin{notkutu}{Fotovoltaik başlığı}
+``Konu fotovoltaik mi? Neden fotovoltaik diye bir başlık var? \ldots{} Sadece FV ile kısıtlamak mantıklı mı?''
+\end{notkutu}
+Başlık ``Eviricinin Kısmi Yük Çalışma Profili, Verim ve Harmonik Bozulma'' olarak değiştirilmiştir. Alt bölümün girişine, kısmi yük çalışmasının eviricinin bağlı olduğu kaynaktan bağımsız bir işletme koşulu olduğu ve fotovoltaik üretimin yalnız güç değişimi iyi tanımlanmış bir örnek profil olarak kullanıldığı yazılmıştır.
+\yer{\AB{sec:kismi-yuk}.}
+
+\begin{notkutu}{Evirici ve şebeke ifadeleri, başlıkların nesnesi}
+``Evirici ifadesi hiç yok. Hangi şebeke akımı?'' · ``Neyin modeli?'' · ``L2 endüktansının etkisi gibi bir başlık mı olmalıydı?'' · ``Hangi güç düşük? \ldots{} Evirici ve şebeke hiç kullanılmamış.''
+\end{notkutu}
+Başlıklar nesneleriyle birlikte yeniden adlandırılmıştır:
+\begin{itemize}[nosep]
+  \item ``Eviricide Şebeke Akımı Denetimi ve İleri Besleme Yaklaşımları'' (\AB{sec:akim-denetimi-ff}),
+  \item ``T-Tipi Faz Kolunun Düşük Güçte Senkron Alçaltıcı Eşdeğeri'' (\AB{sec:dusuk-guc-esdeger}),
+  \item ``Şebeke tarafı endüktansı $L_2$'nin tanımı ve etkisi'' (\AB{sec:l2-tanimi}),
+  \item Bölüm~4: ``Şebeke Bağlantılı T-Tipi Eviricide Düşük Güç Analizi ve Nötr Anahtar Susturma Yöntemi'' (\B{chap:anahtarlama}).
+\end{itemize}
+Bölüm~4'ün girişine düşük güç bölgesinin tanımı eklenmiştir: şebeke bağlantılı eviricinin şebekeye aktardığı aktif gücün anma değerinin küçük bir kesrinde kaldığı ve ortalama endüktör akımının sınır akımının altına indiği çalışma aralığı.
+
+\begin{notkutu}{Kapı mantığı}
+``Kapı mantığı ne demek?''
+\end{notkutu}
+Terim, Bölüm~3'ün girişinde ilk geçtiği yerde tanımlanmıştır: modülasyon komutundan $Q_1$--$Q_4$ anahtarlarının kapı işaretlerini üreten kurallar (gate logic). İlgili başlıklar ``Benzetim modelinde denetim ve kapı işareti üretimi'' (\AB{sec:denetim-modelden}) ve ``Kapı işareti üretim kurallarının benzetim modelinde doğrulanması ve senaryo eşlemesi'' (\AB{sec:model-kapi-mantigi}) olarak değiştirilmiştir.
+
+\begin{notkutu}{Klasik şebeke bağlantılı EDS blok diyagramı}
+``Şu sistemin (klasik şebeke bağlantılı enerji depolama) blok diyagramı olsa \ldots{} Sonra tezdeki durum sunulsa. Tezin hangi devrelere gereksinim duymadığı açık bir şekilde ortaya çıkacak.''
+\end{notkutu}
+İki panelli yeni bir şekil eklenmiştir. Birinci panel ayrı evirici/doğrultucu, çift yönlü DA/DA dönüştürücü ve hücre dengeleme devresinden oluşan geleneksel yapıyı, ikinci panel aynı T-tipi faz kollarının evirici, Vienna PFC ve yarım köprü olarak paylaşıldığı GT-tipi yapıyı göstermektedir. Şekil üzerinde GT-tipi yapının gereksinim duymadığı ayrı katlar (çift yönlü DA/DA, ayrı PFC, ayrı dengeleme devresi) ayrıca belirtilmiştir. Bölüm~7'deki karşılaştırma kesimi şekle atıf yapmaktadır.
+\yer{\Sk{fig:eds-klasik-gt} · \AB{sec:gt-karsilastirma}.}
+
+\begin{notkutu}{Tablo 2.1}
+``Girinti kaymış.''
+\end{notkutu}
+Tablo metin genişliğine getirilmiş, başlığı ve kenarları metin bloğuyla aynı hizaya alınmıştır.
+\yer{\Tb{tab:eds-maliyet-dagilimi}.}
+
+\begin{notkutu}{Filtre kapasitörlerinin nötr bağlantısı}
+``Gerçekte devre yapısında filtre kapasitelerinin nötr noktası DA bara ortasına çekildi mi? Çekildi ise bara geriliminin dengelenmesine yönelik ekstra bir çaba gerekir.''
+\end{notkutu}
+Filtre kapasitörlerinin ortak ucu şebeke nötrü üzerinden DA bara orta noktasına bağlıdır. Bölüm~3'e dört telli bağlantının orta nokta davranışını anlatan bir paragraf eklenmiştir: dengeli çalışmada temel bileşen akımlarının orta noktada birbirini götürmesi, iki bara kondansatörü geriliminin donanımda sürekli izlenmesi ve eşik aşımında PWM çıkışlarının kesilmesi, benzetimde orta nokta salınımının bara kapasitansıyla sınırlandırılması.
+\yer{\AB{sec:sistem-genel} · \Sk{fig:t-tipi-faz-kolu}.}
+
+\begin{notkutu}{Nötr susturmanın güç aralığı}
+``Peki düşük güç dışındaki güçlere de aynı teknik devam ediyor mu? Yoksa bir alt güç sınırı belirlenip o sınıra göre \ldots{} geçiş mi yapılıyor?''
+\end{notkutu}
+Bölüm~4'ün değerlendirmesine bir paragraf eklenmiştir. Sürekli iletim bölgesinde susturulan nötr komut iletim yolunu değiştirmediğinden yöntem yüksek güçte de etkin bırakılabilmekte ve klasik anahtarlamayla aynı davranışı vermektedir. Akım arttıkça süreksiz iletim sıfır geçişleri çevresine çekilmekte ve harmonik bedel küçülmektedir (S4 benzetiminde THD \SI{10}{\ampere}'de \%20, \SI{25}{\ampere}'de \%8,5--9,2). İncelenen deney ve benzetimlerde susturma sürekli etkindir. Akım düzeyine bağlı eşikli geçiş Bölüm~8'de tasarım seçeneği olarak ele alınmaktadır.
+\yer{\AB{sec:anahtarlama-degerlendirme}.}
+
+\begin{notkutu}{Aktif sönümleme}
+``Kontrol tekniğinde active damping vardı galiba, capacitor current feedback'li. Bu şekilde o gözükmüyor?''
+\end{notkutu}
+S4 akım çevriminde aktif sönümleme kullanılmamakta, yalnız $L_1$ akımı geri beslenmektedir. Model ve denetleyici yapısını anlatan kesime gerekçesi eklenmiştir: analog eşdeğer çevrimde evirici tarafı akım geri beslemesi LCL rezonansını kendiliğinden sönümlemektedir (açık çevrimde $\zeta=0{,}0041$, kapalı çevrimde $\zeta\simeq0{,}18$, faz marjı $54^{\circ}$). Kondansatör akımı donanımda koruma devresi için algılanmaktadır ve sayısal gerçeklemede aktif sönümleme için kullanılabilecek bir ölçüm olanağı sunmaktadır. Şekil altyazısına P, PI ve PIR denetleyicilerinin kullanıldığı da eklenmiştir.
+\yer{\AB{sec:s4-model-denetleyici} · \Sk{fig:s4-anahtarlama-girisi}.}
+
+\begin{notkutu}{Karakteristik denkleme atıf}
+``Nerede gösterilmiştir? Bir denklem varsa ona atıf yapılabilir mesela.''
+\end{notkutu}
+Cümle, gösterimin yapıldığı \Es{eq:sin3-acik-cevrim}--\Es{eq:sin3-kapali-cevrim-girisleri} eşitliklerine atıf yapacak biçimde düzeltilmiştir.
+\yer{\AB{sec:kararlilik-bode}.}
+
+\begin{notkutu}{Word belgesi: \Sin{} ileri beslemesinin kapalı çevrim ve Bode sunumu}
+``K14 ve K34 değerlerini ne yaparsam yapayım sistem normalde stable ise stable kalmaya devam mı eder? \ldots{} open loop veya closed loop bodelerde 3. harmoniğe dair bir belirti olması gerekmez mi? \ldots{} sistemin modeli çıkartılıp açık çevrim ve kapalı çevrim transfer fonksiyonu s domeninde açıkça gösterilir. Ardından eklenen FF terimiyle sistemin yeni transfer fonksiyonu gösterilir.''
+\end{notkutu}
+Alt Bölüm~\ref{T-sec:kararlilik-aktarim}, önerdiğiniz sırayla yeniden kurulmuştur:
+\begin{enumerate}[nosep]
+  \item Denetlenen sistem $G(s)$, ideal LCL aktarımının kayıplı karşılığı olarak sayısal değerleriyle açıkça yazılmıştır (\Es{eq:g-indirgenmis}).
+  \item Çevrimin s-alanı blok şeması eklenmiştir. Şemada \Sin{} terimi, şebekeye kilitli açıdan üretilen ve çevrimin dışından eklenen bir giriş olarak görünmektedir (\Sk{fig:s4-s-alani-blok}).
+  \item Çevrim kazancı $L(s)$, duyarlılık $S(s)$ ve tamamlayıcı duyarlılık $T(s)$ verilmiştir.
+  \item Kapalı çevrim akımı $I_{L1}=T_{\mathrm{ref}}I_{\mathrm{ref}}+T_{\mathrm{ff}}U_{\mathrm{ff}}+Y_gV_g$ biçiminde yazılmıştır (\Es{eq:sin3-kapali-cevrim-girisleri}). İleri besleme kullanılmadığında yalnız $T_{\mathrm{ff}}U_{\mathrm{ff}}$ terimi düşmekte, ortak payda $1+L(s)$ ve dolayısıyla kararlılık değişmemektedir. Sonuç $K_{14}$ ve $K_{34}$'ün her ikisi için geçerlidir.
+  \item İleri beslemenin etkisini taşıyan $T_{\mathrm{ff}}$ aktarımının Bode eğrisi eklenmiştir (\Sk{fig:kararlilik-tff}). Üçüncü harmonik etkisi bu eğride \SI{150}{\hertz}'te görülmektedir: geri beslemesiz yolda \SI{42.9}{\decibel}, PI ile kapalı çevrimde \SI{30.3}{\decibel}. Üçüncü harmonik bileşeninin $L$, $S$ ve $T$ eğrilerinde görünmemesinin nedeni, $K_{34}$'ün söz konusu fonksiyonlarda yer almamasıdır.
+\end{enumerate}
+$K_{14}$ ve $K_{34}$'ün değiştirilmesinin etkisi ayrıca sayısal olarak incelenmiştir. Ortalama modelde $K_{34}$ kalibre edilmiş değerinin 0--3 katı arasında değiştirildiğinde \SI{25}{\ampere} kararlı durumda modülasyon doyuma girmemekte (PI çevriminde $|u|_{\max}=0{,}819$--$0{,}829$), kazanç seçimi yalnız genlik hatasını ve üçüncü harmonik akımını etkilemektedir.%
+ Düşük akımdaki etki anahtarlamalı modelde de ölçülmüştür. \SI{2.3}{\ampere}'de $K_{34}$ açık ve kapalı enjeksiyon ölçümlerinde çevrim kararlı kalmakta (etkin köprü kazancı tasarım değerinin 0,14--0,71 ve 0,12--0,64 katı), $K_{34}=0$ iken ise aynı benzetim süresinde PI çevrimi referansın ancak yarısına ulaşmaktadır ($-$\%44,7, $K_{34}$ açıkken $+$\%2,3). Sonuç, \Sin{} teriminin düşük akımda kararlılığı değiştirmeden izleme başarımını artırdığını göstermektedir.
+Önerdiğiniz makale \cite{Xu2017} kaynakçaya eklenmiş ve ölçülen şebeke gerilimi ileri beslemesiyle karşılaştırmada kullanılmıştır.
+\yer{\AB{sec:kararlilik-aktarim} · \AB{sec:kararlilik-model}.}
+
+\begin{notkutu}{Nötr susturma anlatımı}
+``Nötr susturma anlatılmış. Güzel.''
+\end{notkutu}
+Olumlu değerlendirmeniz için teşekkür ederiz. Bölüm sonlarındaki değerlendirme kesimleri, notlarınız doğrultusunda genişletilerek korunmuştur.
+
+\bigskip
+Saygılarımla,\\
+Ümit PEKPARLAK
+
+\begin{thebibliography}{9}
+\bibitem{Xu2017} J.~Xu, S.~Xie, Q.~Qian, B.~Zhang, ``Adaptive feedforward algorithm without grid impedance estimation for inverters to suppress grid current instabilities and harmonics due to grid impedance and grid voltage distortion,'' \textit{IEEE Trans. Ind. Electron.}, vol.~64, no.~9, pp.~7574--7586, 2017.
+\end{thebibliography}
+
+\end{document}
