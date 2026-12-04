@@ -129,7 +129,7 @@
 % \hkrenk{metin}: etiketsiz açık mavi (aynı paragrafta tekrar eden küçük yazım düzeltmeleri)
 \DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri{\color{hkmavi}#1}\else#1\fi}
 \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
-  \pdfstringdefDisableCommands{\def\hkduz#1#2{#2}\def\hketiket#1{}}\fi}
+  \pdfstringdefDisableCommands{\def\hkduz#1#2{#2}\def\hketiket#1{}\def\hkrenk#1{#1}}\fi}
 
 % EKSİK ÇALIŞMA bari (tez-latex-v2 kurali; su an metinde kullanilmiyor).
 \newcommand{\eksikistek}[2]{%

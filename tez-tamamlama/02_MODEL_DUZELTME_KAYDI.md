@@ -46,6 +46,7 @@ Her satır şu öğeleri içerir:
 | D-13 | 12.10 paketindeki üç model ve kopyaları · model CloseFcn | Paket | MathWorks Solar Power Inverter örneğinden kalma geri çağrı, model kapanınca taban çalışma alanından `C` (Cf) ve `L`'yi siliyor | doğrulandı — betik düzeltmesi bütün İP-5/İP-6 koşularında kullanıldı; koşu sonuçlarına etkisi yok, tezde yer almaz |
 | D-14 | 12.10 modelleri ve kopyaları · ölçüm blokları, PWM Generator, nötr kapı sürücüleri, çözücü ayarları | Parametre (izlenebilirlik) | `Freq = 50`, `Ts = 1/fsw/100`, `uHigh = 4`/`uLow = 3`, `LocalSolverSampleTime = 1e-7`, powergui `SampleTime = 50e-6`, `MinStep = auto` değişken yerine sayı olarak yazılmış; değerler m-dosyasıyla aynı ya da etkisiz | doğrulandı (29.10.2026) — değerler m-dosyasıyla aynı ya da etkisiz, sayısal etki yok; değişkene bağlama yapılmadı, tezde Kesim 3.8 izlenebilirlik notunda |
 | D-15 | D-11 hesabı · tez Bölüm 5 "DA bara önkoşulu", Summary, paket README | Analiz (hesap düzeltmesi) | D-11 orta nokta salınımını faz akımının tamamı kapasitörden geçiyor varsayımıyla hesaplamış (±120 V / 10 V). Doğrusu ray akımları farkı: 25 A, 2 × 470 µF ≈ ±86 V, 2 × 5,6 mF ≈ ±7 V | doğrulandı (19.11.2026) — PIR 25 A kaydı ±7,5 V, 470 µF PI kaydı ≈ ±85 V; D-11 düzeltmesi (5,6 mF) ve koşu sonuçları değişmez |
+| D-16 | `inverter_common_parameters.m` · `S34_tondly/toffdly/risetime/falltime`, D1–D2 `Vf/rF` | Parametre (sınıflandırma) | Nötr IGBT süreleri 200/50/100/1000 ns, veri sayfası 24/134/38/66 ns (50 A, 400 V, RG 3 Ω; dosyada yorum olarak duruyor). Ümit 06.10 belgesinde süreleri verimi deneye yaklaştırmak için ayarladığını yazıyor. Tablo 3.4 "Tasarım" diyordu. D1–D2 Vf/rF 150 °C değeri, model 25 °C | doğrulandı (04.12.2026) — model değişmedi. Tablo 3.4'te tür "Kalibre edilmiş", VS değeri yanında. Bölüm 3'e gerekçe (Halime Hoca İ3, K-46). D1–D2 evirici çalışmasında iletime girmediğinden etkisiz |
 
 ## Ayrıntılı kayıtlar
 
@@ -508,3 +509,25 @@ Her satır şu öğeleri içerir:
   başına P örnekleri ortalamasıdır (Drive paketindeki `dalga_son_periyotlar.csv`).
 - **Tezde:** Bölüm 5 "DA bara önkoşulu" paragrafı ve Summary düzeltildi (19.11.2026).
 - **Durum:** doğrulandı (19.11.2026)
+
+### D-16 — Nötr IGBT anahtarlama sürelerinin sınıflandırılması
+
+- **Sınıf:** Parametre (sınıflandırma)
+- **Bulan:** Halime Hoca'nın yorumları, İ3 (`yorumlar_tez_U_P.pdf`, 03.12.2026).
+- **Kanıt:**
+  - `incoming_real_data/models/2026-10-12_dort_senaryo_paketi/inverter_common_parameters.m`,
+    satır 163–166: `S34_tondly = 200e-9; %24e-9`, `S34_toffdly = 50e-9; %134e-9`,
+    `S34_risetime = 100e-9; %38e-9`, `S34_falltime = 1000e-9; %66e-9`. Yorumdaki ölçüm
+    koşulu: TJ = 25 °C, IC = 50 A, VCE = 400 V, VGE = 15 V, RG = 3 Ω.
+  - `parameters/tezdeki_duzeltmeler_2026-10-06.docx`: veri sayfası değerleri tdon 24, tr 38,
+    tdoff 134, tf 66 ns. Ümit, verimi en çok tdon, tr, tf ve tdoff'un etkilediğini ve
+    IGBT'lerin 430 V, 2–3 A'da kullanıldığını yazıyor.
+- **Değerlendirme:** süreler veri sayfası değeri değil, verime göre ayarlanmış değer. Tablo
+  3.4'teki "Tasarım" türü yanlıştı. td(off) veri sayfasından küçük, öteki üç süre büyük.
+- **Düzeltme:** model değişmedi. Tablo 3.4 satırı "Kalibre edilmiş", değerin yanında VS
+  değerleri ve ölçüm koşulu. "Kalibre edilmiş" tanımına "ya da verimine" eklendi. Bölüm 3'te
+  tablo sonrası paragrafa gerekçe: ölçüm koşulu 50 A, çalışma noktası 2–3 A, düşük akımda kapama
+  gerilim geçişinin uzaması. Aynı paragrafta D1–D2'nin 150 °C Vf/rF değerleri açıkça yazıldı.
+- **Etki:** sayısal etki yok. Veri sayfası süreleriyle S3 duyarlılık koşusu yapılmadı
+  (proje sahibi, 04.12.2026: "kalibre edilmiş diyelim").
+- **Durum:** doğrulandı (04.12.2026)

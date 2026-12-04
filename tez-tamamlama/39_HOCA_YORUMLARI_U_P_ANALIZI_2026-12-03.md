@@ -69,10 +69,17 @@ Düzeltmeler `\hkduz{kod}{metin}` ile **açık mavi** yazılır, etiket "HH-kod"
 | İ4 ölü zaman | Yapıldı (Kesim 3.x, yazmaç değeri ve S1 iç empedans tutarlılığı) |
 | Ş11 Lazard | Bekliyor: v17.0 (Haziran 2024) için doğrulanmış bağlantı yok. Lazard sitesindeki PDF Temmuz 2026 v19.0 |
 | N1 boşluk | Yapıldı (yüzer yerleşim, ayrıntı K-46). 215 → 207 sayfa |
-| İ3, İ5, Ş5, Ş8, Ş9, "puan" | Bekliyor |
+| İ3 | Yapıldı (04.12): Kalibre edilmiş, VS değeri yanında, gerekçe, D-16 |
+| İ5 kip/mod | Yapıldı (04.12): 123 yer "mod" |
+| "puan" | Yapıldı (04.12): 23 yer "yüzde puan" |
+| Ş8 DA/DC | Yapıldı (04.12): simgeler listesine dc/ac alt simge satırları |
+| Ş9 L3 | Yapıldı (04.12): `\texttt` şema etiketleri gövde yazı tipinde |
+| Ş5 | Kısmen (04.12): Şekil 5.1(e) renkleri yapıldı. Deney görüntüleri Drive'da yok, Şekil 3.9 yeniden çizimi bekliyor |
 
 **İ3 için ek bulgu:** Tablo 3.4 sonrasındaki metin "Faz gerilimi DA raylarını aşmadığından kararlı çalışmada D1–D2 iletime girmemektedir" diyor. D1–D2'nin 150 °C Vf/rF değerleri evirici kipindeki sonuçları etkilemiyor. Açık kalan asıl nokta S3–S4 tr/tf değerinin (100/1000 ns, VS 38/66 ns) gerekçesi.
 
 **N1 örneği:** Şekil 6.18'den sonra sayfa 120'nin yarısı boş kalıyor (Şekil 6.19 sığmadığı için `H` ile bir sonraki sayfaya itiliyor).
 
 **N1 uygulaması (03.12.2026):** N1 (proje sahibi, 03.12.2026: "metin akmaya devam etsin"): `tezpaketleri.sty` içinde `\ifyuzensekil` anahtarı. Şablonun `[H]` yerleşimi `[htbp]` gibi işleniyor, sığmayan şekil/tablo sonraki sayfanın başına geçiyor ve metin boşluğa akıyor (`textfloatsep`/`floatsep` 12bp, `flafter`). `\yuzensekilfalse` eski davranışa döner, `sauthesis.cls` değişmedi. Eski düzene göre elle konmuş üç sayfa sonu kaldırıldı (Tablo 2.5 içinde `\pagebreak`, Tablo 3.4 önünde `\newpage`, Tablo 3.4 içinde iki `\pagebreak`). Üç yatay şekil `\afterpage` ile erteleniyor, böylece dolu bir dikey sayfanın arkasından geliyorlar (Şekil 3.2–3.3 `\yataysayfa`, Tablo 3.1'in arkasında; S3 model çizimi, Tablo 3.x'in arkasında). Sonuç: 215 → 207 sayfa. Ana metinde 5 cm'den büyük boşluk bırakan sayfa yaklaşık 30'dan 0'a indi, kalanlar `openright` bölüm sonları. Denetim betikleri: scratchpad `bosluk.py` (sayfa altı boşluğu), `kayma.py` (nesnenin ilk anıldığı sayfadan uzaklığı). Kayma çoğunlukla 0–2 sayfa. Şekil 3.3–3.5'teki 3–5 sayfalık kayma, araya giren iki yatay sayfadan geliyor. Büyük değerler (Tablo 6.9, 6.11, 6.12) önceki bölümlerden yapılan ileri atıflar.
+
+**Üçüncü tur (04.12.2026):** **Uygulanan (üçüncü tur, 04.12.2026; proje sahibi: "İ3 kalibre edilmiş diyelim, diğerlerine önerilerinle devam et"):** İ3 Tablo 3.4 S3–S4 süreleri "Kalibre edilmiş", VS 24/134/38/66 ns ve ölçüm koşulu (50 A, 400 V, RG 3 Ω) yanında. Tablo sonrası paragrafa gerekçe ve D1–D2 150 °C notu. "Kalibre edilmiş" tanımına "ya da verimine". Model düzeltme kaydı D-16. S3 duyarlılık koşusu yapılmadı. İ5 "kip" → "mod" (123 yer, ekleriyle: kipinde → modunda, kipleri → modları…, kısaltmalar ve Özet dahil). Ş6 "puan" → "yüzde puan" (23 yer, Kesim 6'daki "yüzde puan (p)" tanımıyla tutarlı). Ş8 alt simgeler dc/ac kaldı, simgeler listesine iki satır: "Doğru/Alternatif akım (DA/AA) büyüklüğünü gösteren alt simge". Ş9 Bölüm 3'teki 9 \texttt{L1–L3, \_L1–\_L3} şema etiketi gövde yazı tipine alındı (farklı görünen yazı tipi daktilo yazı tipiydi). Ş5 Şekil 5.1(e) renkleri: benzetim açık gri kalın, analitik model koyu turuncu (`results/bolum5_sekiller_20261204_hh/`, metrikler 20261117 koşusuyla birebir aynı). Yüksek çözünürlüklü deney görüntüleri Drive'da bulunamadı. Şekil 3.9 (Simulink) yeniden çizimi yapılmadı. Kalan: Ş5 deney görüntüleri ve Şekil 3.9, Ş11 Lazard bağlantısı, isteğe bağlı İ1 duyarlılık koşusu. 

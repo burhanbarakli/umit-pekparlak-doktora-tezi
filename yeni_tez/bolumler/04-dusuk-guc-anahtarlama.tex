@@ -42,7 +42,7 @@ Klasik yöntemde tamamlayıcı sürme, nötr kolu iki yönlü iletken yaparak ak
     Akım sürekliliği & Sıfır geçişten sonra ters yönde sürdürülebilir. & Akım sıfırda doğal olarak kesilebilir. Süreksiz iletim oluşabilir. \\
     Beklenen kayıp etkisi & Ters akım nedeniyle RMS ve iletim kaybı artabilir. & Ters akım yolu azaltıldığı için iletim kaybı düşebilir. \\
     Beklenen harmonik etkisi & Akım sürekliliği THD açısından avantaj sağlayabilir. & Üçüncü harmonik ve THD belirgin biçimde artabilir. \\
-    Gerekli tamamlayıcı önlem & Özel düşük güç müdahalesi yoktur. & Sin\textsuperscript{3} kompanzasyonu, akım düzeyine bağlı uygulamada ise güvenli kip geçişi gerekmektedir. \\
+    Gerekli tamamlayıcı önlem & Özel düşük güç müdahalesi yoktur. & Sin\textsuperscript{3} kompanzasyonu, akım düzeyine bağlı uygulamada ise güvenli \hkrenk{mod} geçişi gerekmektedir. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -70,7 +70,7 @@ ile tanımlansın. Klasik nötr kapı komutları $g_{Q3,\mathrm{kl}}(t)$ ve $g_{
 \end{equation}
 biçimindedir. Eşitlik~\eqref{eq:susturma-etkinlestirme} ve Eşitlik~\eqref{eq:notr-susturma-kurali} uyarınca pozitif yarım periyotta faz tarafı nötr anahtar $Q_3$, negatif yarım periyotta orta nokta tarafı nötr anahtar $Q_4$ susturulmaktadır.
 
-İncelenen düşük güç çalışma noktasında susturma, benzetimde ve deneylerde senaryo boyunca sürekli etkindir. Susturma, yarım periyot işaretine bağlı sabit bir kapı maskesi biçiminde uygulanmaktadır. Karşılıklı anahtarların ölü zamanı korunduğundan hiçbir kapı çiftinde örtüşme oluşmamaktadır \citep{Zhang2014Deadtime}. Nötr yol kesildiğinde $L_1$ akımı sıfırda kendiliğinden sönmektedir. Susturmanın etkisi benzetimlerde ara seviye zaman oranı, DA ve AA güç farkı, THD ve $L_1$ akımındaki ters akım aralığıyla ölçülmüştür (Alt Bölüm~\ref{sec:s1-s2-kalibre}). Susturmanın akım eşiği ve histerezisle yalnız düşük akımda etkinleştirilmesi ise yöntemin akım düzeyine bağlı bir genişletmesidir. Eşikli kullanımda ölçüm gürültüsü, sensör ofseti, PWM gecikmesi ve akım denetleyicisinin düzeltmeleri sıfır geçiş çevresinde yanlış kip kararı üretebileceğinden akım işareti güven payıyla belirlenmelidir.
+İncelenen düşük güç çalışma noktasında susturma, benzetimde ve deneylerde senaryo boyunca sürekli etkindir. Susturma, yarım periyot işaretine bağlı sabit bir kapı maskesi biçiminde uygulanmaktadır. Karşılıklı anahtarların ölü zamanı korunduğundan hiçbir kapı çiftinde örtüşme oluşmamaktadır \citep{Zhang2014Deadtime}. Nötr yol kesildiğinde $L_1$ akımı sıfırda kendiliğinden sönmektedir. Susturmanın etkisi benzetimlerde ara seviye zaman oranı, DA ve AA güç farkı, THD ve $L_1$ akımındaki ters akım aralığıyla ölçülmüştür (Alt Bölüm~\ref{sec:s1-s2-kalibre}). Susturmanın akım eşiği ve histerezisle yalnız düşük akımda etkinleştirilmesi ise yöntemin akım düzeyine bağlı bir genişletmesidir. Eşikli kullanımda ölçüm gürültüsü, sensör ofseti, PWM gecikmesi ve akım denetleyicisinin düzeltmeleri sıfır geçiş çevresinde yanlış \hkrenk{mod} kararı üretebileceğinden akım işareti güven payıyla belirlenmelidir.
 
 Nötr anahtarın susturulması ters akım yolunu azaltırken endüktör akımını süreksiz iletime zorlamaktadır. Süreksiz iletimde görev oranı ile anahtarlama anındaki endüktör gerilim farkı birlikte değiştiğinden akım zarfı saf sinüs biçiminden ayrılmaktadır. Akımın sıfır çevresinde düzleşmesi ve iletim aralıklarının daralması da temel bileşene göre üçüncü harmonik payını büyütmektedir. Alternans ortasında ($\omega_0t=\pi/2$ ve $3\pi/2$ çevresinde) akım zarfındaki çökme, DA bara ile şebeke gerilimi arasındaki akım yükseltme payının azalmasından kaynaklanmaktadır. Sıfır geçişlerine yakın bölgelerdeki farklı yükselme hızı da üçüncü harmonik bileşeni beslemektedir. Harmonik bedelin azaltılması için Bölüm~\ref{chap:sin3} altında incelenen Sin\textsuperscript{3} ileri besleme kompanzasyonu, önerilen anahtarlamayı tamamlayan bir katman olarak kullanılmaktadır.
 
@@ -139,7 +139,7 @@ Deney senaryoları aynı düşük güç probleminin ardışık karşılaştırma
 
 S1 ile S2, deneyin aktif ve reaktif gücüne kalibre edilmiş benzetim modeliyle karşılaştırılmaktadır. Kalibrasyonun hedef büyüklükleri aktif ve reaktif güç olup şebeke akımı, verim, DA güç ve THD bağımsız doğrulama büyüklükleridir. Kalibrasyon yöntemi, kalibrasyon noktaları ve S3 dahil bütün deney ve benzetim değerleri Alt Bölüm~\ref{sec:kalibrasyon} içinde verilmiştir.
 
-Susturma, benzetimde verimi \%91,15'ten \%93,93'e, yani 2,78 puan artırmaktadır (Tablo~\ref{tab:kalibrasyon-karsilastirma}, S1 ve S2 sütunları). Deneyde ise artış \%92,5'ten \%94,2'ye, yani 1,7 puandır. Artışın büyüklüğü farklı olsa da verim sıralaması benzetim ile deneyde aynıdır.
+Susturma, benzetimde verimi \%91,15'ten \%93,93'e, yani 2,78 \hkrenk{yüzde} puan artırmaktadır (Tablo~\ref{tab:kalibrasyon-karsilastirma}, S1 ve S2 sütunları). Deneyde ise artış \%92,5'ten \%94,2'ye, yani 1,7 \hkrenk{yüzde} puandır. Artışın büyüklüğü farklı olsa da verim sıralaması benzetim ile deneyde aynıdır.
 
 Susturmanın bedeli ise harmonik bozulmadır. Şebeke (faz) akımı THD'si deneyde \%15'ten \%47'ye, benzetimde \%39,5'ten \%56,7'ye yükselmektedir. Artış iki kaynakta da aynı yönde olup her ikisinde de S2 en yüksek THD'li senaryodur.
 
