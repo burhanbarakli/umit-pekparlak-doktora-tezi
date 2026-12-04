@@ -131,14 +131,14 @@
     \def\emcduz#1{#1}\def\emcrenk#1{#1}\def\emcetiket{}}\fi}
 
 % HALİME HOCA DÜZELTMESİ: yorumlar_tez_U_P.pdf (03.12.2026) üzerine yapılan değişiklikler (K-46).
-% \hkduz{n}{metin}: metin açık mavi yazılır, sonuna "HH-n" etiketi gelir (n = maddenin kodu: İ1–İ5
+% \hkduz{n}{metin}: metin pembe yazılır (proje sahibi, 04.12.2026), sonuna "HH-n" etiketi gelir (n = maddenin kodu: İ1–İ5
 % içerik, Ş1–Ş11 şekilsel, tez-tamamlama/39_...md). \hketiket{n}: yalnız etiket. Teslimden önce
 % \eaisaretlerifalse ile birlikte kapanır (tek anahtar).
-\definecolor{hkmavi}{rgb}{0.05,0.55,0.90}
-\DeclareRobustCommand{\hketiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{hkmavi}{\,\textsf{\scriptsize HH-#1}}}\fi}
-\DeclareRobustCommand{\hkduz}[2]{\ifeaisaretleri{\color{hkmavi}#2}\hketiket{#1}\else#2\fi}
-% \hkrenk{metin}: etiketsiz açık mavi (aynı paragrafta tekrar eden küçük yazım düzeltmeleri)
-\DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri{\color{hkmavi}#1}\else#1\fi}
+\definecolor{hkpembe}{rgb}{0.86,0.08,0.52}
+\DeclareRobustCommand{\hketiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{hkpembe}{\,\textsf{\scriptsize HH-#1}}}\fi}
+\DeclareRobustCommand{\hkduz}[2]{\ifeaisaretleri{\color{hkpembe}#2}\hketiket{#1}\else#2\fi}
+% \hkrenk{metin}: etiketsiz pembe (aynı paragrafta tekrar eden küçük yazım düzeltmeleri)
+\DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri{\color{hkpembe}#1}\else#1\fi}
 \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
   \pdfstringdefDisableCommands{\def\hkduz#1#2{#2}\def\hketiket#1{}\def\hkrenk#1{#1}}\fi}
 
