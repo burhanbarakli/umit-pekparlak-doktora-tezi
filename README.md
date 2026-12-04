@@ -14,12 +14,12 @@ tamamlama planını ve karar kayıtlarını bir arada tutar.
 
 | | Belge | Not |
 |---|---|---|
-| 📕 | **[Son tez, teslim sürümü (PDF)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-11-01/tez_guncel_2026-11-01.pdf)** | 01.11.2026 · 222 sayfa · not kutuları kapalı |
-| 📘 | [Son tez, notlu sürüm (PDF)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-11-01/tez_guncel_2026-11-01_notlu.pdf) | 224 sayfa · mavi "ÜMİT ABİ İÇİN NOT" kutuları açık |
+| 📕 | **[Güncel tez, EMC işaretli PDF](yeni_tez/tez_guncel_2026-12-04.pdf)** | 04.12.2026 · 229 sayfa · mavi EMC ve yeşil EA inceleme işaretleri |
+| 📘 | [01.11.2026 arşivi, notlu sürüm (PDF)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-11-01/tez_guncel_2026-11-01_notlu.pdf) | 224 sayfa · mavi "ÜMİT ABİ İÇİN NOT" kutuları açık |
 | 📄 | [İlk tez (Word)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-10-29/ilk_tez_tez_tumu_8.docx) | Jüriye sunulan önceki sürüm, `tez_tumu_8.docx` |
 | ☁️ | **[Google Drive: projenin tamamı](https://drive.google.com/drive/folders/1uk3j-oKUFFW1R9Td8em1oIregaytZBYv)** | GitHub'a girmeyen ham arşivler, `.mat` dalga kayıtları, PDF'ler dahil (11,9 GB; aşağıdaki tablo) |
 | 🏷️ | [Bütün sürümler (Releases)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases) | PDF'ler depo geçmişini şişirmesin diye sürüm eki olarak tutulur |
-| ✍️ | [Tez kaynağı: `tez-latex-v2/`](tez-latex-v2/) | Ana yazım hattı |
+| ✍️ | [Güncel tez kaynağı: `yeni_tez/`](yeni_tez/) | Ana yazım hattı, SAÜ FBE şablonu |
 | 🔁 | [İlk tez ↔ son tez karşılaştırması](tez-tamamlama/03_ILK_TEZ_YENI_TEZ_KARSILASTIRMA.md) | Bölüm bölüm ne değişti |
 | 🖼️ | [Şekil ve tablo eşlemesi](tez-tamamlama/05_SEKIL_TABLO_ESLEME.md) | İlk tezde olup son tezde olmayanlar ve tersi |
 | ✅ | [Tamamlama planı (İP-0 … İP-14)](tez-tamamlama/00_TAMAMLAMA_PLANI.md) | İş paketleri, jüri maddesi → kanıt |

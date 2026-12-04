@@ -1,5 +1,5 @@
-%% unsrtnat-tr.bst: unsrtnat.bst kopyasi (TeX Live). Tek degisiklik format.lab.names:
-%% metin ici yazar etiketi (\citet) "et al."/"and" yerine "ve ark."/"ve" basar. Kaynakca girdileri degismez.
+%% unsrtnat-tr.bst: unsrtnat.bst kopyasi (TeX Live). Turkce yazar etiketi format.lab.names:
+%% metin ici yazar etiketi (\citet) "et al."/"and" yerine "ve ark."/"ve" basar. EMC inceleme isaretleri ilgili yeni girdilere uygulanir.
 %% File: `unsrtnat.bst'
 %% A modification of `unsrt.bst' for use with natbib package 
 %%
@@ -125,10 +125,23 @@ FUNCTION {output.check}
   if$
 }
 
+% EMC review markup for references introduced with the EMC section.
+FUNCTION {emc.entry}
+{ cite$ "onsemi2019NXH" =
+  cite$ "Cittanti2022Capacitive" = +
+  cite$ "Wolfspeed2025EMI" = +
+  cite$ "Emon2021Shielding" = +
+  cite$ "Boillat2017EMIFilter" = +
+  cite$ "CISPR11_2015" = +
+  cite$ "CISPR1621_2017" = +
+  #0 >
+}
+
 FUNCTION {fin.entry}
 { add.period$
   write$
   newline$
+  emc.entry { "\end{emckaynak}" write$ newline$ } 'skip$ if$
 }
 
 FUNCTION {new.block}
@@ -387,6 +400,7 @@ FUNCTION {output.bibitem}
   cite$ write$
   "}" write$
   newline$
+  emc.entry { "\begin{emckaynak}" write$ newline$ } 'skip$ if$
   ""
   before.all 'output.state :=
 }

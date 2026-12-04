@@ -1,0 +1,273 @@
+\begin{emceklemeleri}
+\section{\emcduz{Yeni Anahtarlama Yönteminin EMC Performansına Olumlu Etkisi}}
+\label{sec:notr-susturma-emc}
+
+\emcduz{Nötr anahtar susturmanın düşük güçteki verim ve harmonik etkilerine ek olarak, elektromanyetik uyumluluk açısından katkısı da incelenmektedir. Önce yayımlanmış deney sonuçları karşılaştırılmakta, ardından bu davranışa katkı sağlayabilecek modül içi kapasitif anahtarlama mekanizması açıklanmaktadır. Deneysel karşılaştırma, nötr susturmanın uygulandığı endüstriyel cihazın EMI davranışını ortaya koymakta; kuramsal çözümleme ise katkının fiziksel dayanağını tanımlamaktadır.}
+
+% Düzenlenebilir karşılaştırma parçası; ana tez dosyası değildir.
+% Gerekli mevcut paketler: tabularx, booktabs, siunitx, natbib.
+% Kaynak anahtarları: Hizarci2021, Wolfspeed2025EMI, Emon2021Shielding.
+
+\subsection{\emcduz{İletilen emisyon ölçümünün standart çerçevesi}}
+\label{sec:emc-standart-cercevesi}
+
+\emcduz{İletilen emisyon (EMC kapsamında Conducted Emission), anahtarlama kaynaklı yüksek frekanslı bozucu işaretlerin güç iletkenleri üzerinden yayılmasını ifade etmektedir. Burada EMC genel uyumluluk çerçevesini, Conducted Emission ise bu çerçevede incelenen emisyon türünü belirtmektedir. Emisyon sınırları ve deney sınıflandırması için CISPR~11/EN~55011 standart ailesi, iletilen bozucu işaretlerin ölçüm yöntemi için ise CISPR~16-2-1 temel standardı kullanılmaktadır \citep{CISPR11_2015,CISPR1621_2017}. Karşılaştırılan yayımlanmış deneyler, her yayında belirtilen standart ve deney koşulları içinde ele alınmaktadır.}
+
+\emcduz{\citet{Hizarci2021}, \SIrange[range-phrase={--},range-units=single]{150}{30000}{\kilo\hertz} aralığındaki sonuçlarını EN~55011 Sınıf~B sınırlarıyla birlikte sunmaktadır. Aynı çalışmada LISN'in CISPR~16-1-2 ile uyumlu olduğu ve R\&S ESU alıcısında tepe (PK) dedektörü kullanıldığı bildirilmektedir. Wolfspeed uygulama notu ise IEC~61000-6-3 bağlamında toplam EMI sonuçlarını sunmaktadır \citep{Wolfspeed2025EMI}. Bu bölümde farklı standart sınır çizgileri ortaklaştırılmamakta; karşılaştırma, ek EMI filtresi bulunmayan toplam gerilim eğrileri üzerinden yapılmaktadır. Emon vd. çalışmasındaki çift darbe CM FFT'si de ayrı deney kapsamıyla değerlendirilmektedir \citep{Emon2021Shielding}.}
+
+\subsection{\emcduz{Yayımlanmış filtresiz EMI sonuçlarıyla karşılaştırma}}
+\label{sec:emc-literatur-karsilastirma}
+
+\emcduz{Nötr anahtar susturmanın elektromanyetik etkisinin değerlendirilmesinde, dönüştürücünün yayımlanmış iletilen yayınım sonuçları ile literatürdeki T-tipi uygulamalar birlikte ele alınmaktadır. Karşılaştırmanın amacı, incelenen cihazın filtre öncesi gürültü düzeyini belirlemek ve aşağıda açıklanan kapasitif komütasyon mekanizmasının bu davranışla ilişkisini tartışmaktır. Kullanılan eğriler farklı donanımlardan elde edildiğinden, bunların arasındaki fark doğrudan bir anahtarlama yönteminin kazancı olarak tanımlanmamaktadır. Bunun yerine ölçülen büyüklük, deney bağlantısı ve güç elemanlarının özellikleri her değerlendirmede belirtilmektedir.}
+
+\emcduz{\citet{Hizarci2021} tarafından incelenen cihaz, \SI{800}{\volt} DA baralı, \SI{15}{\kilo\hertz} anahtarlama frekanslı ve \SI{25}{\kilo\watt} anma gücündeki üç fazlı T-tipi güneş eviricisidir. Bu cihazda nötr anahtar susturma ve Sin\textsuperscript{3} kompanzasyonu uygulanmıştır. Bu bölümde ele alınan endüstriyel cihaz ile tezin düşük güç deneylerinde kullanılan \SI{10}{\kilo\hertz} prototip birbirinden farklıdır. Makaledeki faz A ölçümünün Şekil~22'de verilen filtresiz eğrisi, toplam iletilen yayınım gerilimini göstermektedir. Şekil~16'da benzetim ve ölçüm birlikte sunulduğundan, sayısal karşılaştırmada ölçüm eğrisinin doğrudan seçilebildiği Şekil~22 esas alınmıştır. Makaledeki \SI{25}{\kilo\watt} değeri cihazın anma gücüdür; burada yalnız eğriden hareketle her taramanın ayrı güç kaydı çıkarılmamaktadır.}
+
+\emcduz{Wolfspeed uygulama notundaki cihaz da \SI{25}{\kilo\watt} anma gücündedir; ancak kullanılan LISN'in akım sınırı nedeniyle EMI ölçümleri \SI{22}{\kilo\watt}'ta gerçekleştirilmiştir \citep{Wolfspeed2025EMI}. Bu cihazda \SI{800}{\volt} DA bara, SiC MOSFET'ler ve \SI{47}{\kilo\hertz} ile \SI{60}{\kilo\hertz} anahtarlama frekansları kullanılmaktadır. EMI deneyinin AA tarafında LISN ve üç fazlı direnç yükü bulunmaktadır. Dolayısıyla cihazın şebeke bağlantılı uygulamalar için tasarlanması ile ölçümün gerçek şebekeye enerji aktarımı sırasında yapılması aynı koşul değildir. Karşılaştırılan çalışma düzeneklerinin başlıca özellikleri Tablo~\ref{tab:emc-literatur-kosullar}'da özetlenmiştir.}
+
+\begin{table}[H]
+\emctablorengi
+\centering
+\caption{\emcduz{Yayımlanmış EMI sonuçlarının deney koşulları ve karşılaştırma kapsamı.}}
+\label{tab:emc-literatur-kosullar}
+\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{p{.18\textwidth}p{.19\textwidth}p{.18\textwidth}X}
+\toprule
+Çalışma & Güç ve PWM & Güç katı & Kullanılan sonuç \\
+\midrule
+Hızarcı vd.\ \citep{Hizarci2021} & 25 kW anma; 15 kHz; 800 V & Si IGBT; split-T; üç faz ve nötr & AA hattı toplam gerilimi, PK, dB$\mu$V; ek EMI filtresi yok. \\
+Wolfspeed\ \citep{Wolfspeed2025EMI} & 22 kW ölçüm; 47/60 kHz; 800 V & SiC MOSFET; ortak drenaj; direnç yükü & AA hattı toplam gerilimi, PK, dB$\mu$V; EMI kartı yok. \\
+Emon vd.\ \citep{Emon2021Shielding} & 160 A sınıfı modül; çift darbe deneyi & SiC/Si; geleneksel ve çift DBC paket & Modül CM gerilimi FFT'si, dB$\mu$V; AA portu alıcı taraması değil. \\
+\bottomrule
+\end{tabularx}\endgroup
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth]{sekiller/emc/hizarci2021-sekil22-olcum.pdf}
+  \caption[\emcduz{25 kW eviricinin yayımlanmış faz A EMI sonuçları}]{\emcduz{İncelenen 25 kW eviricinin yayımlanmış faz A EMI sonuçları. Mavi \emph{Bare noise} eğrisi ek EMI filtresi bulunmayan ölçümdür; diğer eğriler makaledeki filtre seçeneklerine aittir \citep[Şekil~22]{Hizarci2021}.}}
+  \label{fig:emc-hizarci-orijinal}
+\end{figure}
+
+\subsubsection{\emcduz{Toplam iletilen yayınım gerilimlerinin karşılaştırılması}}
+
+\emcduz{Wolfspeed belgesindeki ilk filtresiz durum, bobin yapısı, kapasitör yıldız noktası ve soğutucu bağlantısı incelenmeden önceki donanıma aittir. Karşılaştırmada bu ilk durum yerine, söz konusu düzenlemelerden sonra sunulan Şekil~26 ve Şekil~27'nin EMI kartı çıkarılmış eğrileri kullanılmıştır. Özgün grafiklerde kırmızı eğriler bu durumu göstermektedir. Böylece karşı cihazın ilk tasarımına özgü yüksek gürültü düzeyinin değerlendirmeyi belirlemesi önlenmiştir. Her iki çalışmadaki ``filtresiz'' tanımı ek EMI filtresinin bulunmadığı durumu ifade etmektedir; güç aktarımı için gerekli endüktansların ve temel LC elemanlarının tamamının söküldüğü anlamına gelmemektedir.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth]{sekiller/emc/wolfspeed-sekil26-47khz.pdf}
+  \caption[\emcduz{Wolfspeed T-tipi eviricinin 22 kW ve 47 kHz koşulundaki toplam EMI sonucu}]{\emcduz{Wolfspeed T-tipi eviricinin 22 kW ve 47 kHz koşulundaki yayımlanmış toplam EMI sonucu. Kırmızı eğri EMI kartı bulunmayan durumu göstermektedir \citep[Şekil~26]{Wolfspeed2025EMI}.}}
+  \label{fig:emc-wolfspeed47}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth]{sekiller/emc/wolfspeed-sekil27-60khz.pdf}
+  \caption[\emcduz{Wolfspeed T-tipi eviricinin 22 kW ve 60 kHz koşulundaki toplam EMI sonucu}]{\emcduz{Aynı cihazın 22 kW ve 60 kHz koşulundaki sonucu. Karşılaştırmada kırmızı, EMI kartı bulunmayan eğri kullanılmıştır \citep[Şekil~27]{Wolfspeed2025EMI}.}}
+  \label{fig:emc-wolfspeed60}
+\end{figure}
+
+\emcduz{Eğriler yayımlanmış grafiklerden sayısallaştırılmış, logaritmik frekans ve doğrusal desibel eksenleri üzerinden okunmuştur. Tablo~\ref{tab:emc-filtresiz-bant-tepeleri}, her frekans bandında okunan en yüksek değeri göstermektedir. Grafik çözünürlüğü ve eğri kalınlığı nedeniyle okuma yaklaşık \SIrange[range-phrase={--},range-units=single]{2}{3}{\decibel} mertebesinde değişebilir. Bu aralık ölçüm sisteminin toplam belirsizliği veya istatistiksel güven aralığı değildir. Ayrıca aynı satırdaki tepe değerleri farklı frekanslarda oluşabileceğinden, bunların farkı belirli tek bir frekanstaki zayıflatma olarak yorumlanmamalıdır.}
+
+\begin{table}[H]
+\emctablorengi
+  \centering
+  \caption{\emcduz{Yayımlanmış filtresiz toplam EMI eğrilerinden okunan yaklaşık bant tepe değerleri ($\mathrm{dB}\,\mu\mathrm{V}$).}}
+  \label{tab:emc-filtresiz-bant-tepeleri}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{lccc}
+    \toprule
+    Frekans bandı (MHz) & İncelenen cihaz & Wolfspeed & Wolfspeed \\
+      & \SI{15}{\kilo\hertz} & \SI{47}{\kilo\hertz} & \SI{60}{\kilo\hertz} \\
+    \midrule
+    $0{,}15$--$0{,}5$ & 93 & 106 & 110 \\
+    $0{,}5$--$1$     & 82 & 100 & 103 \\
+    $1$--$3$         & 85 & 97  & 101 \\
+    $3$--$5$         & 79 & 77  & 81  \\
+    $5$--$10$        & 83 & 88  & 89  \\
+    $10$--$30$       & 81 & 100 & 104 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emcduz{İncelenen cihazın bant tepe değerleri özellikle \SIrange[range-phrase={--},range-units=single]{150}{500}{\kilo\hertz}, \SIrange[range-phrase={--},range-units=single]{0.5}{1}{\mega\hertz} ve \SIrange[range-phrase={--},range-units=single]{10}{30}{\mega\hertz} bölgelerinde daha düşüktür. Son banttaki tepe değerleri arasında yaklaşık \SIrange[range-phrase={--},range-units=single]{19}{23}{\decibel} bulunmaktadır. Buna karşılık \SIrange[range-phrase={--},range-units=single]{3}{5}{\mega\hertz} bandındaki değerler yakındır ve \SI{47}{\kilo\hertz} eğrisinin bant tepesi daha düşüktür. İncelenen cihazın yaklaşık \SI{2}{\mega\hertz} çevresindeki yerel tepesi de bütün frekanslarda aynı üstünlüğün bulunmadığını göstermektedir. Dolayısıyla doğrudan gözlem, belirli bantlarda daha düşük yayımlanmış filtresiz gürültü düzeyidir.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth]{sekiller/emc/filtresiz-toplam-spektrum.pdf}
+  \caption[\emcduz{Yayımlanmış filtresiz toplam EMI gerilimlerinin karşılaştırılması}]{\emcduz{Yayımlanmış filtresiz toplam EMI gerilimlerinin ortak eksende gösterimi \citep{Hizarci2021,Wolfspeed2025EMI}. Her logaritmik aralıktaki en yüksek okunan değer çizilmiştir; grafik yeni bir ölçüm veya alıcı benzetimi değildir.}}
+  \label{fig:emc-toplam-karsilastirma}
+\end{figure}
+
+\subsubsection{\emcduz{CM ve DM bileşenlerinin yorumlanması}}
+
+\emcduz{EMI bağlamında CM, ortak modu (Common Mode); DM ise diferansiyel modu (Differential Mode) göstermektedir. \citet{Hizarci2021}'nin Şekil~11'inde bu iki moda ait gerilim eğrileri sunulmaktadır. Metin, bunların faz A ve nötr hattı gürültü ölçümlerinden elde edildiğini belirtmektedir. Bununla birlikte ayrıştırma işleminin bütün bağlantı ve aktarım bilgileri bu şekille birlikte verilmemektedir. Bu nedenle şekil, çalışma içindeki mod baskınlığını değerlendirmek için kullanılmaktadır. Yaklaşık \SIrange[range-phrase={--},range-units=single]{0.5}{5}{\mega\hertz} aralığında CM belirginken, daha yüksek frekanslarda DM'nin göreli önemi artmaktadır. Wolfspeed Şekil~9'da ise CM ve DM \emph{akımları}, $\mathrm{dB}\,\mu\mathrm{A}$ biriminde verilmiştir; bu eğriler gerilim grafiğine doğrudan eklenmemektedir. Ayrıca bu şekil ilk donanım durumuna aittir ve sonraki toplam gerilim eğrilerinin modlara göre ayrıştırılması yerine kullanılamaz.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\textwidth]{sekiller/emc/hizarci2021-sekil11-cm-dm.pdf}
+  \caption[\emcduz{İncelenen cihaz için yayımlanmış filtresiz CM ve DM gerilim eğrileri}]{\emcduz{İncelenen cihaz için yayımlanan filtresiz CM ve DM gerilim eğrileri \citep[Şekil~11]{Hizarci2021}. Eğrilerin faz A ve nötr ölçümlerinden elde edildiği belirtilmekte; ayrıştırma yönteminin kapsamı metinde açıklanmaktadır.}}
+  \label{fig:emc-hizarci-cm-dm}
+\end{figure}
+
+\emcduz{\citet{Emon2021Shielding}'nin Şekil~22'si aynı birimde CM gerilimi vermesine rağmen farklı bir deney büyüklüğüdür: çift darbe düzeneğindeki zaman kaydının FFT'si, AA hattındaki EMI alıcısı taramasıyla aynı ölçüm değildir. Özgün CM grafikleri Şekil~\ref{fig:emc-hizarci-cm-dm} ve Şekil~\ref{fig:emc-emon-cm-fft} üzerinde ayrı ayrı sunulmuştur. Karşılaştırmada ölçüm birimi aynı olmakla birlikte ölçüm portu ve işaret işleme yöntemi farklıdır. Bu nedenle eğrilerin mutlak seviyeleri birbirinden çıkarılarak bir yöntem kazancı tanımlanmamaktadır. Emon çalışmasının kendi deneyinde paket yapısı değiştirilerek yaklaşık \SI{21}{\decibel} CM azalması elde edilmesi, modül yerleşimi ve parazitik kuplajın tek başına önemli bir etken olduğunu göstermektedir.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.82\textwidth]{sekiller/emc/emon2021-sekil22b-cm-fft.pdf}
+  \caption[\emcduz{Geleneksel ve çift DBC T-tipi güç modüllerinin CM gerilim FFT sonuçları}]{\emcduz{Geleneksel ve çift DBC T-tipi güç modüllerinin CM gerilim FFT sonuçları \citep[Şekil~22(b)]{Emon2021Shielding}. Özgün grafikteki 21 dB işareti paket değişiminin kendi deneyindeki farkıdır; nötr susturma kazancı değildir.}}
+  \label{fig:emc-emon-cm-fft}
+\end{figure}
+
+
+
+\subsubsection{\emcduz{Anahtarlama mekanizmasıyla ilişki ve karşılaştırmanın kapsamı}}
+
+\emcduz{Yayımlanmış sonuçlar, nötr susturmayla çalışan cihazın filtre öncesi EMI davranışının elverişli olduğunu göstermektedir. Aşağıda açıklanan ek kapasitif boşaltım darbelerinin kaldırılması, bu gözlemle uyumlu bir fiziksel açıklamadır. Bununla birlikte toplam spektrumda hem kaynak hem yayılma yolu etkili olduğundan, cihazlar arasındaki farkın büyüklüğü yalnız kapı komutlarından belirlenemez. Bulguların dayanağı ile bunlardan çıkarılabilecek yorum Tablo~\ref{tab:emc-gozlem-kapsami}'nda ayrılmıştır.}
+
+\begin{table}[H]
+\emctablorengi
+  \centering
+  \caption{\emcduz{Nötr susturmanın EMC katkısı savını destekleyen gözlemler ve nedensel yorumu sınırlayan etkenler.}}
+  \label{tab:emc-gozlem-kapsami}
+  \begingroup
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\textwidth}{p{0.24\textwidth} p{0.17\textwidth} X}
+    \toprule
+    Bulgu & Dayanak düzeyi & Teknik kapsam \\
+    \midrule
+    Bazı bantlarda daha düşük filtresiz toplam gerilim & Savı destekleyen gözlem & Aynı gerilim birimi ve PK dedektörüyle yayımlanan eğrilerde görülmektedir; frekans boyunca sabit bir kazanç değildir. \\
+    Nötr susturmanın kapasitif darbeleri azaltması & Savı destekleyen mekanizma & Gerçek split T-tipi bağlantısı ve iç düğüm davranışıyla ilişkilidir; ideal çıkış PWM'sinin değişmesi zorunlu değildir. \\
+    \SI{25}{\kilo\watt} ve \SI{22}{\kilo\watt} güç düzeyleri & Nicel atıfta sınır & Desibel gösterimi güce göre normalizasyon sağlamaz; anma gücü ile EMI taramasındaki güç ayrı değerlendirilir. \\
+    \SI{15}{\kilo\hertz} ile \SI{47}{\kilo\hertz}/\SI{60}{\kilo\hertz} farkı & Nicel atıfta sınır & Harmoniklerin ölçüm bandındaki konumunu ve darbe tekrarını değiştirir; tek yönde bir EMI cezası veya avantajı olarak düzeltilemez. \\
+    Si IGBT/SiC ve paket farklılığı & Alternatif açıklama & Geçiş hızı, çınlama, soğutucu kuplajı ve bobin parazitleri spektrumu değiştirebilir; toplam farkın tek yönteme atanmasını sınırlar. \\
+    \bottomrule
+  \end{tabularx}
+  \endgroup
+\end{table}
+
+\emcduz{Karşılaştırılan yayınlarda nötr kapı komutlarının bu tezdeki susturma kuralıyla aynı veya karşıt olduğu bütün ayrıntılarıyla doğrulanmadığından, cihazlar arası karşılaştırma aynı donanımdaki klasik/susturmalı sürme deneyi yerine geçmemektedir. Bu çerçevede sonuç, incelenen cihazın belirli frekans bantlarında düşük filtresiz yayınım düzeyi gösterdiği ve nötr susturmanın buna katkı sağlayabilecek somut bir kapasitif komütasyon mekanizması bulunduğudur. Yöntemin tek başına sağladığı sayısal EMI kazancı ise aynı donanımda, aynı güçte ve aynı alıcı ayarlarıyla yalnız anahtarlama mantığı değiştirilerek belirlenir. Böylece yayımlanmış cihaz davranışı ile devre modelinden türetilen yöntem etkisi aynı değerlendirme içinde, dayanakları korunarak sunulmaktadır.}
+
+
+\subsection{\emcduz{Filtre güç yoğunluğu ve birim güç başına hacim}}
+\label{sec:emc-filtre-guc-yogunlugu}
+
+\emcduz{\citet{Hizarci2021} tarafından gerçekleştirilen LCL EMI filtresinin kutulanmış hacmi \SI{1189}{\centi\metre\cubed}, 25 kW cihaz gücüne göre güç yoğunluğu ise \SI[per-mode=symbol]{21.03}{\kilo\watt\per\deci\metre\cubed}'tür. Aynı makalede karşılaştırılan \citet{Boillat2017EMIFilter} çalışması, 10 kW, 48 kHz, 700 V T-tipi PWM doğrultucunun iki kademeli LCLCL filtresi için \SI{763}{\centi\metre\cubed} hacim ve \SI[per-mode=symbol]{13.1}{\kilo\watt\per\deci\metre\cubed} güç yoğunluğu bildirmektedir. Dolayısıyla olumlu sonuç güç yoğunluğunun azalması değil, artmasıdır. Mutlak filtre hacmi ile birim güç başına filtre hacmi de ayrı büyüklüklerdir.}
+
+\begin{table}[H]
+\emctablorengi
+\centering
+\caption[\emcduz{Yayımlanan filtre hacmi ve güç yoğunluğu sonuçları}]{\emcduz{Yayımlanan filtre hacmi ve güç yoğunluğu sonuçları \citep{Hizarci2021,Boillat2017EMIFilter}.}}
+\label{tab:emc-filtre-guc-yogunlugu}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+Büyüklük & Hızarcı vd. & Boillat vd. \\
+\midrule
+Cihaz gücü (kW) & 25 & 10 \\
+Anahtarlama frekansı (kHz) & 15 & 48 \\
+Kutulanmış filtre hacmi (cm$^3$) & 1189 & 763 \\
+Filtre güç yoğunluğu (kW/dm$^3$) & 21,03 & 13,1 \\
+Birim güç başına hacim (cm$^3$/kW) & 47,6 & 76,3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emcduz{Yayımlanan yuvarlatılmış değerlere göre güç yoğunluğu yaklaşık \%60,5 daha yüksek, birim güç başına hacim ise yaklaşık \%37,7 daha düşüktür. Güç yoğunluğunun artması, aynı güç için daha küçük filtre hacmi anlamına gelmektedir. Nötr susturmanın gürültü kaynaklarını azaltması, klasik tamamlayıcı anahtarlamaya göre iletilen emisyon sınırlarının daha küçük bir EMI filtresiyle sağlanabilmesine katkı sunabilir. Makalede bildirilen filtre güç yoğunluğu ve standarda uygunluk, nötr susturmanın uygulandığı endüstriyel donanımda kompakt bir EMI filtresinin gerçekleştirilebildiğini gösteren somut tasarım sonuçlarıdır. Yayımlanmış filtresiz spektrumlar ve filtre hacmi sonuçları, yöntemin EMC katkısını desteklemektedir. Aşağıdaki kuramsal çözümleme, bu katkının fiziksel dayanağını oluşturan tekrarlanan kapasitif boşaltma darbelerinin kaldırılmasını açıklamaktadır.}
+
+\emcduz{İki çalışmada güç düzeyi, anahtarlama frekansı, filtre kademeleri ve hacme dahil edilen DM/CM elemanlarının tasarım kapsamı farklıdır. Nitekim Boillat vd. ilk filtre kademesinde yükseltici güç katının DM endüktanslarını da birlikte ele almakta; Hızarcı vd. ise ortak mod bobininin kaçak endüktansını DM süzme için kullanmaktadır \citep{Boillat2017EMIFilter,Hizarci2021}. Bu nedenle yukarıdaki yüzdeler yayımlanmış filtre tasarımlarının karşılaştırmasıdır; aynı filtre üzerinde yalnız kapı mantığı değiştirilerek ölçülen yöntem kazancı değildir. Burada filtre güç yoğunluğu, düşük filtresiz gürültü gözlemi ve aşağıdaki kapasitif komütasyon açıklaması birbirini tamamlayan donanım ve kuram bulguları olarak birlikte değerlendirilmektedir.}
+
+\subsection{\emcduz{Nötr susturmanın EMC katkısının kuramsal açıklaması}}
+\label{sec:emc-kuramsal-mekanizma}
+
+\emcduz{Bu çözümleme, \citet{Hizarci2021} tarafından incelenen seri diyotlu split-T modülün üretici iç devresini esas almaktadır. Buradaki $T_2$, $T_3$ ve $D_7$ numaraları üretici veri sayfasına aittir; Bölüm~\ref{chap:sistem} içindeki ayrık elemanlı kolun $Q_1$--$Q_4$ adlandırmasıyla doğrudan eşleştirilmemektedir. Seri diyotla yük tutulması bu modülün iç bağlantısına bağlıdır \citep{onsemi2019NXH}.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.86\textwidth]{sekiller/emc/onsemi-nxh160t120l2q2-ic-devre.pdf}
+  \caption[\emcduz{NXH160T120L2Q2F2SG güç modülünün üretici iç devresi}]{\emcduz{NXH160T120L2Q2F2SG modülünün üretici tarafından verilen iç devresi \citep[Şekil~1]{onsemi2019NXH}. $T_3$ kolektörü 35 numaralı düğümdedir; $D_7$, fazdan bu düğüme doğru iletmektedir.}}
+  \label{fig:emc-nxh-ic-devre}
+\end{figure}
+
+\subsubsection{\emcduz{Nötr kolda gereksiz kapasitif komütasyonun kaldırılması}}
+
+\emcduz{Pozitif alternansta yük akımı nötr noktadan faza doğru akarken $T_2$ ile seri diyodu gerekli serbest dolaşım yolunu sağlamaktadır. Ters yöndeki nötr kolun $T_3$ anahtarı ise yük akımını taşımamaktadır. Üretici iç devresinde $T_3$ emitörü nötr noktaya bağlıdır; faz düğümü, $D_7$ seri diyodu üzerinden $T_3$ kolektöründeki x düğümüne bağlanmaktadır. Faz kutbu pozitif DA rayına yükseldiğinde $D_7$, bu iç düğümün kapasitelerini yaklaşık yarım bara gerilimine şarj etmektedir. Faz kutbu sıfır seviyesine döndüğünde $D_7$ ters kutuplanmakta ve $T_3$ kapalı kaldığı sürece depolanan yük korunabilmektedir \citep{onsemi2019NXH}.}
+
+\emcduz{Klasik tamamlayıcı sürmede sıfır durumu için verilen $T_3$ açılma komutu, iç düğümde kalan gerilimi nötr seviyesine indirerek kapasiteleri boşaltmaktadır. Böylece $T_3$ yük akımı taşımadığı halde her PWM döneminde kapasitif bir akım darbesi oluşmaktadır. Nötr susturmada bu açılma komutu kaldırıldığı için tekrarlanan zorlanmış boşaltma olayı da ortadan kalkmaktadır. Nominal güçte yük akımı sürekli olsa bile bu mekanizma geçerlidir; etkinin ortaya çıkması için endüktör akımının sıfıra inmesi gerekmemektedir. T-tipi kollarda yük akımını taşımayan elemanların da çıkış kapasiteleri üzerinden komütasyona katılması, kapasitif kayıp çözümlemelerinde deneysel olarak gösterilmiştir \citep{Cittanti2022Capacitive}. Seri diyotla yük korunmasına ilişkin aşağıdaki çözümleme ise incelenen split-T yapının devre ilişkilerinden elde edilmektedir.}
+
+\emcduz{Bir PWM geçişinde diyot düşümleri ihmal edilsin. Yarım bara gerilimi $V_h$, faz kutup gerilimi a ve $T_3$ kolektör gerilimi x ile gösterilsin. x düğümünün gerilimi bu geçişte sabit kabul edilen referanslara toplam kapasitesi $C_{x0}$, $D_7$ üzerinden faza bağlanan kapasitesi $C_d$ olsun. $C_{x0}$, $T_3$ çıkış kapasitesini ve ilgili sabit referanslı parazitik kapasiteleri içermektedir. Anahtar kapalı ve diyot ters kutuplu iken yük korunumu aşağıdaki bağıntıyı vermektedir.}
+
+\begin{equation}
+\Delta x=\frac{C_d}{C_{x0}+C_d}\,\Delta a,\qquad \alpha=\frac{C_{x0}}{C_{x0}+C_d},\quad \beta=1-\alpha.
+  \label{eq:emc-dugum-yuk}
+\end{equation}
+
+\emcduz{Aktif durumda $x$ yaklaşık $V_h$ düzeyine şarj edilmişse faz sıfıra döndüğünde $x$ yaklaşık $\alpha V_h$ düzeyinde kalmaktadır. $T_3$'ün açılması bu kalan gerilimi sıfıra indirmektedir. Susturmada ise kararlı PWM çevrimlerinde iç kolektör salınımı, tam yarım bara gerilimi yerine kapasitif bölücünün belirlediği daha küçük bir salınımla sınırlanmaktadır.}
+
+\begin{equation}
+\Delta x_{\rm kl}\simeq V_h,\qquad \Delta x_{\rm sus}\simeq\beta V_h.
+  \label{eq:emc-kolektor-salinim}
+\end{equation}
+
+\emcduz{Sabit kapasiteli yaklaşımda, faz ve referans düğümleri sıfır seviyesinde tutulurken klasik sürmenin oluşturduğu ek boşaltma olayının yükü ve enerjisi aşağıdaki biçimde elde edilmektedir. Bu yükün tamamı şebeke hattına akmamaktadır; önemli bir bölümü IGBT ile çıkış kapasitesi arasındaki yerel çevrimde dolaşmaktadır.}
+
+\begin{equation}
+Q_{\rm bos}=C_{x0}V_h,\qquad E_{\rm bos}=\frac{1}{2}\frac{C_{x0}^2}{C_{x0}+C_d}V_h^2.
+  \label{eq:emc-bosaltma-yuk-enerji}
+\end{equation}
+
+\emcduz{Gerçek yarı iletken kapasiteleri gerilime bağlıdır. Bu nedenle sayısal enerji hesabında tek bir kapasite değerinden çok, ilgili gerilim aralığındaki yük ve enerji eğrileri kullanılmalıdır. Çıkış kapasitesi için bu büyüklükler aşağıdaki şekilde tanımlanmaktadır \citep{Cittanti2022Capacitive}.}
+
+\begin{equation}
+Q_{\rm oes}(V)=\int_0^V C_{\rm oes}(v)\,dv,\qquad E_{\rm oes}(V)=\int_0^V vC_{\rm oes}(v)\,dv.
+  \label{eq:emc-oes-yuk-enerji}
+\end{equation}
+
+\subsubsection{\emcduz{Kapasitif akım darbelerinin CM ve DM gürültüsüne etkisi}}
+
+\emcduz{İç kolektör geriliminin hızlı değişimi, kolektör ile soğutucu veya koruyucu toprak arasındaki kapasite üzerinden yer değiştirme akımı oluşturmaktadır. İlgili kuplaj kapasitesi $C_{xH}$, soğutucu gerilimi $v_H$ ile gösterildiğinde bu akım aşağıdaki bağıntıyla ifade edilmektedir. $T_3$'ün her PWM döneminde zorla sıfırlanmasının kaldırılması, bu sıfırlama geçişine ait kapasitif kuplaj darbesini de kaldırmaktadır.}
+
+\begin{equation}
+i_{xH}=C_{xH}\frac{d(x-v_H)}{dt}.
+  \label{eq:emc-kolektor-kuplaj}
+\end{equation}
+
+\emcduz{Boşaltma akımının parazitik bağlantı endüktanslarını uyarması, anahtarlama frekansının çok üzerinde gerilim ve akım salınımları oluşturabilmektedir. Bu salınımlar soğutucu kuplajı üzerinden ortak mod (CM), seri diyotun kapasitesi ve güç devresi bağlantıları üzerinden diferansiyel mod (DM) yollarına aktarılabilmektedir. Dolayısıyla kutup geriliminin temel PWM yapısı korunurken iç kapasitif komütasyonun azaltılması, MHz bölgesindeki gürültü kaynaklarının azaltılmasına katkı sağlayabilmektedir. Baskın yerel salınım frekansı, ilgili çevrimin eşdeğer endüktansı $L_\sigma$ ve kapasitesi $C_{\mathrm{eq}}$ ile yaklaşık olarak aşağıdaki şekilde belirlenmektedir.}
+
+\begin{equation}
+f_r\simeq\frac{1}{2\pi\sqrt{L_\sigma C_{\rm eq}}}.
+  \label{eq:emc-yerel-rezonans}
+\end{equation}
+
+\emcduz{Susturma, her kapasitif geçişi kaldırmamaktadır. Ana güç anahtarlarının komütasyonları ve yük akımını taşıyan serbest dolaşım diyodunun geçişleri devam etmektedir. Ayrıca negatif alternansta susturulan $T_2$'nin emitörü faza bağlı olduğundan, kendi kolektör-emiter gerilimi salınımının azalması kolektörün toprağa göre bütün salınımlarının kalktığı anlamına gelmemektedir. Bu nedenle toplam CM katkısı iki nötr anahtar ve üç faz birlikte ele alınarak belirlenmektedir.}
+
+\subsubsection{\emcduz{Üç fazlı CM kaynak bileşenine ilişkin kuramsal gösterim}}
+
+\emcduz{Eş kuplajlı birinci mertebe modelde iki nötr kolektörünün soğutucuya kapasiteleri $C_p$, değişmeyen faz düğümünün kapasitesi $C_a$ olsun. Bu kapasitelerin iç gerilim bölücüsünü belirgin biçimde yüklemediği, eşdeğer bölme oranlarının aynı olduğu ve referans potansiyellerinin sabit kaldığı kabul edilsin. Her fazda $a=sV_hp$; $p$ PWM durumu, $s$ alternans işareti ve $i$ faz indisi olmak üzere, toprağa kuplajı belirleyen kapasitif yük kaynakları aşağıdaki şekilde yazılabilmektedir. Bu ifadeler her alternansta ilk şarjdan sonraki kararlı PWM çevrimleri içindir.}
+
+\begin{equation}
+S_{\rm kl}=V_h\left[C_p\sum_i p_i+(C_a+C_p)\sum_i s_ip_i\right],
+  \label{eq:emc-yuk-klasik}
+\end{equation}
+
+\begin{equation}
+S_{\rm sus}=S_0+V_h\left[\beta C_p\sum_i p_i+(C_a+C_p)\sum_i s_ip_i\right].
+  \label{eq:emc-yuk-susturma}
+\end{equation}
+
+\emcduz{$S_0$ sabit olduğundan kaynak akımına katkı vermemektedir. Akım $dS/dt$ ile elde edilmektedir. Aynı taşıyıcıların kullanıldığı 15 kHz/50 Hz=300 oranında PWM durumu yarım şebeke periyodu sonra tekrarlanırken alternans işareti ters dönmektedir. Böylece $\sum_i p_i$ terimi çift, $\sum_i s_ip_i$ terimi tek 50 Hz harmoniklerinde yer almaktadır. İlgili bantta bu iki bileşene ait harmonik RMS kaynak akımlarının kareleri toplamı sırasıyla $J_e$ ve $J_o$ ile gösterilirse aşağıdaki sonuç elde edilmektedir.}
+
+\begin{equation}
+J_{\rm kl}=J_e+J_o,\qquad J_{\rm sus}=\beta^2J_e+J_o.
+  \label{eq:emc-bant-kaynak}
+\end{equation}
+
+\emcduz{Bu koşullar altında nötr kolektörlerden doğan CM kaynak bileşenlerinden biri $\beta$ oranında azalırken diğer bileşen korunmaktadır. Bu, nötr susturmanın CM uyarımını azaltabileceğini kutup PWM'sini değiştirmeden gösteren kuramsal bir sonuçtur. Bu kararlı PWM bağıntılarında alternans geçişlerindeki kısa süreli ilk şarj ve boşaltma olayları ihmal edilmiştir. Bu geçişler, eşit olmayan kuplaj kapasiteleri ve gerilime bağlı yarı iletken kapasiteleri ayrıntılı devre çözümlemesinde ayrıca dikkate alınmalıdır.}
+
+\subsubsection{\emcduz{Mevcut donanım verileri ve değerlendirme kapsamı}}
+
+\emcduz{İncelenen 25 kW evirici için yayımlanan parazitik eşdeğer kapasiteler $C_{p+}$=79,49 pF, $C_{p-}$=80,86 pF ve $C_{po}$=182,30 pF; faz bara endüktansları ise $L_A$=126,8 nH, $L_B$=184,1 nH ve $L_C$=153,25 nH'dir \citep{Hizarci2021}. Bunlar yayımlanan eşdeğer devrede DA raylarına ve orta noktaya bağlanan büyüklüklerdir. İç kolektör düğümlerine ait ayrı kapasitelerle özdeş kabul edilmemektedir. Üretici, nötr IGBT için $C_{\mathrm{oes}}$=560 pF değerini 25 V kolektör-emiter geriliminde vermektedir \citep{onsemi2019NXH}. Bu değer de yarım bara geriliminin tamamı için değişmez kapasite olarak kullanılmamaktadır.}
+
+\emcduz{Bu alt bölümde açıklanan EMC katkısı, nötr koldaki tekrarlanan kapasitif boşaltma darbelerinin ve bunların parazitik çevrimleri uyarmasının azaltılmasına dayanmaktadır. Seri diyotla ayrılmış split-T yapıda bu mekanizma nominal akımda da etkili olabilmektedir. Önceki iletilen emisyon çalışması, ilgili donanımın gerçek çalışma koşullarındaki EMC davranışını ortaya koymaktadır \citep{Hizarci2021}; burada sunulan çözümleme ise nötr susturmanın bu davranışa katkı sağlayabilecek iç anahtarlama mekanizmasını açıklamaktadır. Böylece düşük güçte ters akımın engellenmesine ek olarak, nominal akımda da geçerli bir kapasitif gürültü kaynağı azaltma mekanizması ortaya konmuştur.
+}
+\end{emceklemeleri}

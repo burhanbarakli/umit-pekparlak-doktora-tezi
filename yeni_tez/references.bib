@@ -137,7 +137,7 @@
 @article{Hizarci2021,
   author = {Hizarci, Halime and Pekparlak, Umit and Arifoglu, Ugur},
   title = {Conducted Emission Suppression Using an {EMI} Filter for Grid-Tied Three-Phase/Level T-Type Solar Inverter},
-  journal = {IEEE Access}, volume = {9}, pages = {69881--69896}, year = {2021}, doi = {10.1109/ACCESS.2021.3077380}
+  journal = {IEEE Access}, volume = {9}, pages = {\emcduz{67417--67431}}, year = {2021}, doi = {10.1109/ACCESS.2021.3077380}
 }
 
 @article{Zhang2014Deadtime,
@@ -399,3 +399,38 @@
   note = {DS60001402H},
   url = {https://ww1.microchip.com/downloads/en/DeviceDoc/PIC32MK-GP-MC-Family-Data-Sheet-DS60001402H.pdf}
 }
+
+% EMC karşılaştırması ve kuramsal mekanizma (04.12.2026)
+% Hizarci2021 ana tezde zaten vardır; burada yinelenmemiştir.
+@manual{onsemi2019NXH,
+  author={{onsemi}}, title={NXH160T120L2Q2F2SG: Split T-Type NPC Power Module},
+  year={2019}, note={May 2019, Revision 1},
+  url={https://www.onsemi.com/pdf/datasheet/nxh160t120l2q2-d.pdf}}
+@article{Cittanti2022Capacitive,
+  author={Cittanti, Davide and Gammeter, Cristoph and Huber, Jonas and Bojoi, Radu and Kolar, Johann W.},
+  title={A Simplified Hard-Switching Loss Model for Fast-Switching Three-Level T-Type SiC Bridge-Legs},
+  journal={Electronics},year={2022},volume={11},number={11},pages={1686},doi={10.3390/electronics11111686}}
+
+@techreport{Wolfspeed2025EMI,
+ author={{Wolfspeed}},
+ title={Mitigating {EMI} with {SiC} Solutions in Renewable Energy \& Grid-Connected Power Converters},
+ institution={Wolfspeed},number={PRD-08907, Revision 2},year={2025},month={January},
+ url={https://assets.wolfspeed.com/uploads/2024/12/Wolfspeed_PRD-08907_Mitigating_EMI_with_SiC_Solutions_in_Renewable_Energy_and_Grid-Connected_Power_Converters.pdf}}
+@article{Emon2021Shielding,
+ author={Emon, Asif Imran and Yuan, Zhao and Mirza, Abdul Basit and Deshpande, Amol and Hassan, Mustafeez Ul and Luo, Fang},
+ title={1200 {V}/650 {V}/160 {A} {SiC}+{Si} {IGBT} 3L Hybrid {T}-Type {NPC} Power Module With Enhanced {EMI} Shielding},
+ journal={IEEE Transactions on Power Electronics},volume={36},number={12},pages={13660--13673},year={2021},doi={10.1109/TPEL.2021.3089578}}
+
+@article{Boillat2017EMIFilter,
+ author={Boillat, David Olivier and Krismer, Florian and Kolar, Johann Walter},
+ title={{EMI} Filter Volume Minimization of a Three-Phase, Three-Level {T}-Type {PWM} Converter System},
+ journal={IEEE Transactions on Power Electronics},volume={32},number={4},pages={2473--2480},year={2017},doi={10.1109/TPEL.2016.2617085}}
+
+@manual{CISPR11_2015,
+ author={{International Electrotechnical Commission}},
+ title={{CISPR} 11:2015: Industrial, Scientific and Medical Equipment -- Radio-Frequency Disturbance Characteristics -- Limits and Methods of Measurement},
+ organization={International Electrotechnical Commission},year={2015},edition={6.0},url={https://webstore.iec.ch/en/publication/22643}}
+@manual{CISPR1621_2017,
+ author={{International Electrotechnical Commission}},
+ title={{CISPR} 16-2-1:2014+AMD1:2017: Specification for Radio Disturbance and Immunity Measuring Apparatus and Methods -- Part 2-1: Methods of Measurement of Disturbances and Immunity -- Conducted Disturbance Measurements},
+ organization={International Electrotechnical Commission},year={2017},edition={3.1},url={https://webstore.iec.ch/en/publication/60987}}
