@@ -119,6 +119,18 @@
 \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
   \pdfstringdefDisableCommands{\def\eaduz#1#2{#2}\def\eaetiket#1{}}\fi}
 
+% HALİME HOCA DÜZELTMESİ: yorumlar_tez_U_P.pdf (03.12.2026) üzerine yapılan değişiklikler (K-46).
+% \hkduz{n}{metin}: metin açık mavi yazılır, sonuna "HH-n" etiketi gelir (n = maddenin kodu: İ1–İ5
+% içerik, Ş1–Ş11 şekilsel, tez-tamamlama/39_...md). \hketiket{n}: yalnız etiket. Teslimden önce
+% \eaisaretlerifalse ile birlikte kapanır (tek anahtar).
+\definecolor{hkmavi}{rgb}{0.05,0.55,0.90}
+\DeclareRobustCommand{\hketiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{hkmavi}{\,\textsf{\scriptsize HH-#1}}}\fi}
+\DeclareRobustCommand{\hkduz}[2]{\ifeaisaretleri{\color{hkmavi}#2}\hketiket{#1}\else#2\fi}
+% \hkrenk{metin}: etiketsiz açık mavi (aynı paragrafta tekrar eden küçük yazım düzeltmeleri)
+\DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri{\color{hkmavi}#1}\else#1\fi}
+\AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
+  \pdfstringdefDisableCommands{\def\hkduz#1#2{#2}\def\hketiket#1{}}\fi}
+
 % EKSİK ÇALIŞMA bari (tez-latex-v2 kurali; su an metinde kullanilmiyor).
 \newcommand{\eksikistek}[2]{%
   \par\medskip
@@ -144,6 +156,42 @@
 \renewcommand\bibsection{\bolumsuz{KAYNAKLAR}}
 \renewcommand\bibfont{\teksatir}
 \setlength\bibsep{6bp}
+
+% YUZER SEKIL VE TABLOLAR (proje sahibi, 03.12.2026: "sekillerden, tablolardan sonra yazi
+% devam etmeli"; K-46 N1). Sablon sekil ve tablolari [H] ile yerine sabitler, sigmayan sekil
+% sonraki sayfaya gecer ve arkasinda bos alan kalir. \yuzensekiltrue iken [H] (acik yazilmis
+% ya da sablonun varsayilani) [htbp] gibi islenir: sekil sigarsa yerinde kalir, sigmazsa
+% sonraki sayfanin basina gecer ve metin bosluga akar. \yuzensekilfalse eski davranisa doner.
+\newif\ifyuzensekil \yuzensekiltrue
+\let\tez@floatHH\@float@HH
+\def\@float@HH#1[H]{\ifyuzensekil\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\@float@Hx{#1}[htbp]}{\tez@floatHH{#1}[H]}}
+\ifyuzensekil
+  % Sayfa basi/sonu sekliyle metin arasi, metin icindeki [H] sekliyle ayni (12bp).
+  \setlength{\textfloatsep}{12bp plus 2bp minus 2bp}
+  \setlength{\floatsep}{12bp plus 2bp minus 2bp}
+  \setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+  \renewcommand{\topfraction}{0.90}\renewcommand{\bottomfraction}{0.70}
+  \renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+  % Sekil ve tablo, kaynak metindeki yerinden once (sayfanin ustune, kendisinden onceki
+  % metnin uzerine) yerlesmez.
+  \RequirePackage{flafter}
+\fi
+% Yatay (landscape) sayfadaki sekil yerinde kalir. Bolum metninde yatay sayfa \afterpage{...}
+% icinde verilir: icinde bulundugu dikey sayfa dolduktan sonra gelir, oncesinde bos alan kalmaz.
+\RequirePackage{afterpage}
+\AddToHook{env/landscape/begin}{\yuzensekilfalse}
+% \yataysayfa{\begin{landscape}...\end{landscape}}: yatay sayfayi \afterpage ile erteler. Yeni
+% dikey sayfanin basina yerlesmeyi bekleyen sekil ya da tablo varsa bir sayfa daha bekler
+% (yoksa yatay sayfanin \clearpage'i o nesneyi metinsiz bir sayfaya dokerdi).
+\newcommand\yataysayfa[1]{\afterpage{\tez@yatay{#1}}}
+\long\def\tez@yatay#1{%
+  \@tempswatrue
+  \ifx\@toplist\@empty\else\@tempswafalse\fi
+  \ifx\@botlist\@empty\else\@tempswafalse\fi
+  \ifx\@deferlist\@empty\else\@tempswafalse\fi
+  \if@tempswa\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {#1}{\afterpage{\tez@yatay{#1}}}}
 
 \makeatother
 

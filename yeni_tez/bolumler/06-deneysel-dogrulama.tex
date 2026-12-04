@@ -146,7 +146,7 @@ Faz--nötr gerilimleri ile pozitif ve negatif DA bara gerilimleri, AMC1200 taban
 
 Dört telli T-tipi yapıda nötr noktasının kayması, iki DA bara kondansatörünün gerilimlerini eşitsizleştirebilir. Dolayısıyla pozitif ve negatif bara kanalları sürekli izlenmektedir. Eşik aşımında mikrodenetleyici FAULT üretip PWM çıkışlarını kesmektedir. AMC1200 giriş beslemesi RFM-0505S izole dönüştürücü ile sağlanmıştır. Dönüştürücü çıkışındaki regülasyon zayıflığını azaltmak için TCR2EF250 düşük gerilim düşümlü regülatör kullanılmıştır.
 
-Akım ölçümünde HLSR 20-P/SP33 Hall etkili sensör kullanılmıştır. Sensör kazancı ve ölçülebilir simetrik tepe akımı Tablo~\ref{tab:sistem-parametreleri} içindedir. Tepe sınırın RMS karşılığı yaklaşık \SI{39.9}{\ampere}'dir. Faz başına akım tasarım değeri ve yüzde 20 paylı üst sınırı aynı tabloda verilmiştir. Hesaplar nominal direnç değerlerine dayanmaktadır.
+Akım ölçümünde HLSR 20-P/SP33 Hall etkili sensör kullanılmıştır. Sensör kazancı ve ölçülebilir simetrik tepe akımı Tablo~\ref{tab:sistem-parametreleri} içindedir. Tepe sınırın RMS karşılığı yaklaşık \SI{39.9}{\ampere}'dir. Faz başına akım tasarım değeri ve \hkrenk{\%20} paylı üst sınırı aynı tabloda verilmiştir. Hesaplar nominal direnç değerlerine dayanmaktadır.
 
 Ani faz ve kondansatör akımları bir pencere karşılaştırıcı devreyle sınırlandırılmaktadır (Şekil~\ref{fig:deney-pencere-karsilastirici}). Devrede üst eşik \SI{2.0}{\volt}, alt eşik \SI{0.6}{\volt} olarak, sensör referansına simetrik ayarlanmıştır. Eşiklerin referanstan uzaklığı, sensör kazancıyla Tablo~\ref{tab:sistem-parametreleri} içindeki aşırı akım eşiğine karşılık gelmektedir. Eşik dışına çıkıldığında FAULT işareti kontrol kartında harici kesme oluşturarak PWM çıkışlarını kesmektedir.
 
@@ -177,7 +177,7 @@ Ani faz ve kondansatör akımları bir pencere karşılaştırıcı devreyle sı
 
 \section{DA ve AA Güç Analizörleri}
 
-DA bara gerilimi, akımı ve gücü Accuenergy AcuDC240 analizörüyle ölçülmüştür. Üreticinin bildirdiği hata toleransı akım ve gerilim için yüzde 0,2, güç ve enerji için yüzde 0,5'tir. Şekil~\ref{fig:deney-acudc240}(a) cihazın pano üzerindeki konumunu, Şekil~\ref{fig:deney-acudc240}(b) üretici dokümanındaki şönt bağlantısını göstermektedir. Bağlantı görseli üreticinin kullanım belgesinden alınmıştır. Cihazın veri sayfası EK A'dadır.
+DA bara gerilimi, akımı ve gücü Accuenergy AcuDC240 analizörüyle ölçülmüştür. Üreticinin bildirdiği hata toleransı akım ve gerilim için \hkrenk{\%0,2}, güç ve enerji için \hkrenk{\%0,5}'tir. Şekil~\ref{fig:deney-acudc240}(a) cihazın pano üzerindeki konumunu, Şekil~\ref{fig:deney-acudc240}(b) üretici dokümanındaki şönt bağlantısını göstermektedir. Bağlantı görseli üreticinin kullanım belgesinden alınmıştır. Cihazın veri sayfası EK A'dadır.
 
 \begin{figure}[H]
   \centering
@@ -197,7 +197,7 @@ DA bara gerilimi, akımı ve gücü Accuenergy AcuDC240 analizörüyle ölçülm
   \label{fig:deney-acudc240}
 \end{figure}
 
-Prototipte şönt direnci DA baranın negatif terminaline bağlanarak alçak-taraf akım ölçümü yapılmıştır. \SI{20}{\ampere}/\SI{60}{\milli\volt} şönt direncin fiziksel bağlantısı Şekil~\ref{fig:deney-sont-baglanti}'da görülmektedir. Şöntün ölçüm uçları koaksiyel ve ekranlı kabloyla analizöre taşınmıştır. DA gerilim girişinde yüksek izolasyon dayanımlı kablo kullanılmıştır.
+Prototipte şönt direnci DA baranın negatif terminaline bağlanarak alçak-taraf akım ölçümü yapılmıştır. \SI{20}{\ampere}/\SI{60}{\milli\volt} şönt direncin fiziksel bağlantısı Şekil~\ref{fig:deney-sont-baglanti}\hkrenk{'te} görülmektedir. Şöntün ölçüm uçları koaksiyel ve ekranlı kabloyla analizöre taşınmıştır. DA gerilim girişinde yüksek izolasyon dayanımlı kablo kullanılmıştır.
 
 \begin{figure}[H]
   \centering
@@ -270,7 +270,7 @@ Tablo~\ref{tab:olcum-cihazlari}, kullanılan cihaz ve sensörlerin bildirilen ö
     Büyüklük & Cihaz / sensör & Bildirilen özellik & Doğruluk bilgisinin kaynağı \\
     \midrule
     AA güç ve THD & Entes EMK-01 ve 50/5 oranlı, \SI{5}{\voltampere} akım transformatörleri & 0,1 doğruluk sınıfı & Akım transformatörünün kalibrasyon ölçümü EK A'dadır (15.01.2025): anma akımının \%5'inde oran hatası $-$\%0,046, faz hatası 2,8~dk. \\
-    DA güç & Accuenergy AcuDC240 ve \SI{20}{\ampere}/\SI{60}{\milli\volt} şönt & Akım/gerilim yüzde 0,2; güç/enerji yüzde 0,5 & Doğruluk değerleri veri sayfasıyla (EK A) doğrulanmıştır. \\
+    DA güç & Accuenergy AcuDC240 ve \SI{20}{\ampere}/\SI{60}{\milli\volt} şönt & Akım/gerilim \hkrenk{\%0,2}; güç/enerji \hkrenk{\%0,5} & Doğruluk değerleri veri sayfasıyla (EK A) doğrulanmıştır. \\
     Hızlı akım & Tektronix TCP0150 & \SI{150}{\ampere}, \SI{20}{\mega\hertz} & Üretici veri sayfası. \\
     Hızlı gerilim & Tektronix THDP0200 & \SI{1500}{\volt}, \SI{200}{\mega\hertz} & Üretici veri sayfası. \\
     Osiloskop & Tektronix DPO3034 & \SI{300}{\mega\hertz}, 2,5~GS/s & Üretici veri sayfası. \\
@@ -280,10 +280,11 @@ Tablo~\ref{tab:olcum-cihazlari}, kullanılan cihaz ve sensörlerin bildirilen ö
   \end{tabularx}
 \end{table}
 
-Deneysel verimin belirsizliği, DA analizörünün bildirilen yüzde 0,5 güç toleransından kestirilmiştir. Birleşik belirsizliğin $u_{\eta}=\eta\sqrt{(u_{P_{\mathrm{ac}}}/P_{\mathrm{ac}})^2+(u_{P_{\mathrm{dc}}}/P_{\mathrm{dc}})^2}$ ilk yaklaşımında DA tarafı katkısı \%94 verimde yaklaşık $\pm0{,}5$ puandır. Verim, DA bara girişi ile AA çıkışı arasındaki güç akışından hesaplanmıştır.
+Deneysel verimin belirsizliği, DA analizörünün bildirilen \hkrenk{\%0,5} güç toleransından kestirilmiştir. Birleşik belirsizliğin $u_{\eta}=\eta\sqrt{(u_{P_{\mathrm{ac}}}/P_{\mathrm{ac}})^2+(u_{P_{\mathrm{dc}}}/P_{\mathrm{dc}})^2}$ ilk yaklaşımında DA tarafı katkısı \%94 verimde yaklaşık $\pm0{,}5$ puandır. Verim, DA bara girişi ile AA çıkışı arasındaki güç akışından hesaplanmıştır.
 
 
 \section{PC Ana Kumanda Yazılımı ve Veri Toplama}
+\label{sec:deney-yazilim}
 
 PC ana kumanda yazılımının amacı, EMK-01, AcuDC240 ve kontrol kartından RS485/Modbus RTU üzerinden veri almak, anlık değerleri grafikleştirmek ve verim hesabına temel oluşturmaktır. Şekil~\ref{fig:deney-pc-arayuzu}, yazılımın arayüzünü göstermektedir. Bir veri çevrimi yaklaşık \SI{1}{\second} sürmektedir. Her çevrimde önce DA analizörü, en fazla yaklaşık \SI{50}{\milli\second} sonra AA analizörü okunmaktadır. Kayıt yapısı kararlı durum eğilimlerini izlemek ve verimi hesaplamak için kullanılmıştır. Yazılımın karşılaştırma seti verim, THD, güç faktörü, faz akımı, faz--nötr gerilimi ve DA bara geriliminden oluşmaktadır.
 
@@ -294,11 +295,11 @@ PC ana kumanda yazılımının amacı, EMK-01, AcuDC240 ve kontrol kartından RS
   \label{fig:deney-pc-arayuzu}
 \end{figure}
 
-Ortak hedef çalışma koşulu olarak DA bara gerilimi yaklaşık \SI{400}{\volt}, faz--nötr gerilimi yaklaşık \SI{130}{\volt}, faz akımı yaklaşık \SI{2.3}{\ampere} ve birim güç faktörüne yakın işletim tanımlanmıştır. S1, S2 ve S3 deneylerinde DA bara gerilimleri sırasıyla \num{431.5}, \num{395.0} ve \SI{427.5}{\volt}, şebeke gerilimleri ise \num{119.8}, \num{121.0} ve \SI{124.3}{\volt} olarak kaydedilmiştir (Tablo~\ref{tab:gelen-excel-senaryolar}). Her benzetim kendi deneyinin DA bara ve şebeke gerilimiyle yapılmıştır. Benzetimde verim ve THD, Eşitlik~\eqref{eq:verim-tanimi} ve Eşitlik~\eqref{eq:thd-rmse-tanimlari} ile hesaplanmıştır. Deney verimi ve THD'si deney özetinde bildirilen değerlerdir.
+Ortak hedef çalışma koşulu olarak DA bara gerilimi yaklaşık \SI{400}{\volt}, faz--nötr gerilimi yaklaşık \SI{130}{\volt}, faz akımı yaklaşık \SI{2.3}{\ampere} ve birim güç faktörüne yakın işletim tanımlanmıştır. S1, S2 ve S3 deneylerinde DA bara gerilimleri sırasıyla \num{431.5}, \num{395.0} ve \SI{427.5}{\volt}, şebeke gerilimleri ise \num{119.8}, \num{121.0} ve \SI{124.3}{\volt} olarak kaydedilmiştir (Tablo~\ref{tab:gelen-excel-senaryolar}). \hkduz{İ1}{Değerler, laboratuvar DA kaynağının her deney sırasında ölçülen gerilimleridir ve ortak hedefin çevresinde kalmaktadır.} Her benzetim kendi deneyinin DA bara ve şebeke gerilimiyle yapılmıştır. \hkduz{İ1}{Deney verimlerinin karşılaştırmasında DA bara gerilimleri arasında yalnız \SI{4}{\volt} (\%0,9) fark bulunan S1 ve S3 deneyleri esas alınmaktadır (Alt Bölüm~\ref{sec:deney-degerlendirme}).} Benzetimde verim ve THD, Eşitlik~\eqref{eq:verim-tanimi} ve Eşitlik~\eqref{eq:thd-rmse-tanimlari} ile hesaplanmıştır. Deney verimi ve THD'si deney özetinde bildirilen değerlerdir.
 
 \section{Klasik Anahtarlama Deney Kayıtları}
 
-Klasik yöntemde bütün anahtarlar tamamlayıcı sürülmekte ve düşük akımda senkron alçaltıcı benzeri ters akım yolu açık kalmaktadır. Deney özeti yüzde 92,5 verim, yüzde 15 faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{120}{\volt} faz--nötr gerilimi ve \SI{430}{\volt} DA bara gerilimi bildirmektedir.
+Klasik yöntemde bütün anahtarlar tamamlayıcı sürülmekte ve düşük akımda senkron alçaltıcı benzeri ters akım yolu açık kalmaktadır. Deney özeti \hkrenk{\%92,5} verim, \hkrenk{\%15} faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{120}{\volt} faz--nötr gerilimi ve \SI{430}{\volt} DA bara gerilimi bildirmektedir.
 
 Klasik anahtarlama sırasında PC yazılımında elde edilen grafikler Şekil~\ref{fig:deney-klasik-pc}'de toplanmıştır. AA/DA analizör değerleri ile güç ve THD eğilimleri aynı arayüzde izlenmektedir. THD$_i$ eğrisi yaklaşık 100 saniyelik kayıt boyunca \%5--22 arasında dalgalanmaktadır.
 
@@ -314,7 +315,7 @@ Klasik anahtarlama sırasında PC yazılımında elde edilen grafikler Şekil~\r
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_17_klasik_l1.png}
-  \caption{Klasik yöntemde $L_1$ akımının osiloskop kaydı.}
+  \caption[Klasik yöntemde $L_1$ akımının osiloskop kaydı]{Klasik yöntemde $L_1$ akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{2}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{200}{\milli\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen $L_1$ akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-klasik-l1}
 \end{figure}
 
@@ -323,14 +324,14 @@ Klasik anahtarlama sırasında PC yazılımında elde edilen grafikler Şekil~\r
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_18_klasik_faz.png}
-  \caption{Klasik yöntemde faz akımının osiloskop kaydı.}
+  \caption[Klasik yöntemde faz akımının osiloskop kaydı]{Klasik yöntemde faz akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{2}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{200}{\milli\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen faz akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-klasik-faz}
 \end{figure}
 
 \sekilsonrabaslik
 \section{Nötr Anahtar Susturma Deney Kayıtları}
 
-Nötr anahtar susturma yönteminde ilgili yarım periyotta ters akım yolu kesilmekte, düşük görev oranında süreksiz iletim ve üçüncü harmonik ağırlıklı akım zarfı ortaya çıkmaktadır. Deney özeti yüzde 94,2 verim, yüzde 47 faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{120}{\volt} faz--nötr gerilimi ve \SI{395}{\volt} DA bara gerilimi vermektedir.
+Nötr anahtar susturma yönteminde ilgili yarım periyotta ters akım yolu kesilmekte, düşük görev oranında süreksiz iletim ve üçüncü harmonik ağırlıklı akım zarfı ortaya çıkmaktadır. Deney özeti \hkrenk{\%94,2} verim, \hkrenk{\%47} faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{120}{\volt} faz--nötr gerilimi ve \SI{395}{\volt} DA bara gerilimi vermektedir.
 
 Şekil~\ref{fig:deney-susturma-pc}, PC yazılımında nötr anahtar susturma sırasında elde edilen grafiklerin tamamını göstermektedir. THD$_i$ eğrisi kayıt boyunca \%45--50 arasındadır.
 
@@ -346,7 +347,7 @@ Nötr anahtar susturma yönteminde ilgili yarım periyotta ters akım yolu kesil
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_20_susturma_l1.png}
-  \caption{Susturma yönteminde $L_1$ akımının osiloskop kaydı.}
+  \caption[Susturma yönteminde $L_1$ akımının osiloskop kaydı]{Susturma yönteminde $L_1$ akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{2}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{200}{\milli\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen $L_1$ akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-susturma-l1}
 \end{figure}
 
@@ -355,14 +356,14 @@ Nötr anahtar susturma yönteminde ilgili yarım periyotta ters akım yolu kesil
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_21_susturma_faz.png}
-  \caption{Susturma yönteminde faz akımının osiloskop kaydı.}
+  \caption[Susturma yönteminde faz akımının osiloskop kaydı]{Susturma yönteminde faz akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{2}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{200}{\milli\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen faz akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-susturma-faz}
 \end{figure}
 
 \sekilsonrabaslik
 \section{Susturma ve Sin\texorpdfstring{\textsuperscript{3}}{3} Kompanzasyonu Deney Kayıtları}
 
-Üçüncü yöntemde nötr anahtar susturma korunmuş ve akım zarfındaki harmonik bozulmayı azaltmak amacıyla Sin\textsuperscript{3} tabanlı terim eklenmiştir. Deney özeti yüzde 94,5 verim, yüzde 14 faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{124}{\volt} faz--nötr gerilimi ve \SI{427}{\volt} DA bara gerilimi bildirmektedir. Benzetim modelinde terim, deneydeki uygulamaya karşılık gelecek biçimde $K_{33}\sin^3\theta$ olarak tanımlanmıştır (Bölüm~\ref{chap:sin3}).
+Üçüncü yöntemde nötr anahtar susturma korunmuş ve akım zarfındaki harmonik bozulmayı azaltmak amacıyla Sin\textsuperscript{3} tabanlı terim eklenmiştir. Deney özeti \hkrenk{\%94,5} verim, \hkrenk{\%14} faz akımı THD'si, yaklaşık \SI{2.3}{\ampere} faz akımı, \SI{124}{\volt} faz--nötr gerilimi ve \SI{427}{\volt} DA bara gerilimi bildirmektedir. Benzetim modelinde terim, deneydeki uygulamaya karşılık gelecek biçimde $K_{33}\sin^3\theta$ olarak tanımlanmıştır (Bölüm~\ref{chap:sin3}).
 
 Sin\textsuperscript{3} uygulanmış susturma sırasında PC yazılımında elde edilen grafiklerin tamamı Şekil~\ref{fig:deney-sin3-pc} üzerinde verilmiştir. THD$_i$ eğrisi kaydın büyük bölümünde \%14--18 arasındadır.
 
@@ -378,7 +379,7 @@ Sin\textsuperscript{3} uygulanmış susturma sırasında PC yazılımında elde 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_23_sin3_l1.png}
-  \caption{Sin\textsuperscript{3} uygulanmış yöntemde $L_1$ akımının osiloskop kaydı.}
+  \caption[Sin\textsuperscript{3} uygulanmış yöntemde $L_1$ akımının osiloskop kaydı]{Sin\textsuperscript{3} uygulanmış yöntemde $L_1$ akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{1}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{1}{\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen $L_1$ akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-sin3-l1}
 \end{figure}
 
@@ -387,12 +388,13 @@ Faz akımındaki zarf da susturma yöntemine göre düzelmiştir (Şekil~\ref{fi
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.94\textwidth]{deneysel/onceki_tez_sekil_5_24_sin3_faz.png}
-  \caption{Sin\textsuperscript{3} uygulanmış yöntemde faz akımının osiloskop kaydı.}
+  \caption[Sin\textsuperscript{3} uygulanmış yöntemde faz akımının osiloskop kaydı]{Sin\textsuperscript{3} uygulanmış yöntemde faz akımının osiloskop kaydı. \hkduz{İ2}{Kanal~1 (lacivert, \SI{1}{\volt}/böl.): modülasyon komutu, Kanal~2 (turkuaz, \SI{250}{\volt}/böl.): şebeke gerilimi, Kanal~3 (mor, \SI{1}{\volt}/böl.): işlemciden alınan ortalama endüktör akımı, Kanal~4 (yeşil, \SI{5}{\ampere}/böl.): akım probuyla ölçülen faz akımı. Yatay eksen \SI{10}{\milli\second}/böl.}}
   \label{fig:deney-sin3-faz}
 \end{figure}
 
 \sekilsonrabaslik
 \section{Deney Sonuçlarının Değerlendirilmesi}
+\label{sec:deney-degerlendirme}
 
 Üç yöntemin deneyde ve kalibre edilmiş benzetimde (Alt Bölüm~\ref{sec:kalibrasyon}) elde edilen verim ve faz akımı THD değerleri Tablo~\ref{tab:deney-dusuk-guc-ozeti} üzerindedir. AA analizörü şebeke tarafındaki faz akımını ölçtüğünden tabloda yalnız faz akımı THD'si yer almaktadır.
 
@@ -485,7 +487,7 @@ Orta ve anma akımında aynı denetim yapısının davranışı S4 benzetim tara
 
 \subsection{Deney özetindeki güç ve verim değerleri}
 
-Deney özet tablosunun kaynağı olan çalışma kitabı, Senaryo~1--3 deneylerinin özet değerlerini içermektedir. Tablo~\ref{tab:gelen-excel-senaryolar}, kayıtların elektriksel büyüklüklerini ve DA giriş gücü $V_{\mathrm{dc}}I_{\mathrm{dc}}$ üzerinden $\eta_{\mathrm{VI}}=100P_{\mathrm{ac}}/(V_{\mathrm{dc}}I_{\mathrm{dc}})$ ile hesaplanan verimi vermektedir.
+\hkduz{Ş10}{Deney özet tablosu, Senaryo~1--3 deneylerinin özet değerlerini içeren Excel dosyasından alınmıştır.} Tablo~\ref{tab:gelen-excel-senaryolar}, kayıtların elektriksel büyüklüklerini ve DA giriş gücü $V_{\mathrm{dc}}I_{\mathrm{dc}}$ üzerinden $\eta_{\mathrm{VI}}=100P_{\mathrm{ac}}/(V_{\mathrm{dc}}I_{\mathrm{dc}})$ ile hesaplanan verimi vermektedir.
 
 \begin{table}[H]
   \centering

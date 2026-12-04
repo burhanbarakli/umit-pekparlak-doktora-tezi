@@ -1,4 +1,4 @@
-\chapter{SİSTEM MİMARİSİ, MODEL VE METODOLOJİ}
+\chapter{SİSTEM MİMARİSİ, MODEL VE \hkduz{Ş4}{YÖNTEM}}
 \label{chap:sistem}
 \input{sekiller/t_tipi_vektor_cizimler}
 
@@ -28,23 +28,6 @@ Fiziksel katmanın sınırı, deney düzeneğinin Proteus ile çizilen üç fazl
 
 Ortak DA baraya bağlı üç T-tipi faz hücresinde dış kol modülleri, çift yönlü nötr kollar, PFC yükseltici diyotları, kapasitörler ve kip değişim röleleri yer almaktadır. Şemada nötr kolun DA bara orta noktası tarafındaki anahtar $Q_4$, faz tarafındaki anahtar $Q_3$ olarak gösterilmiş; anahtar etiketlerindeki \texttt{\_L1}, \texttt{\_L2} ve \texttt{\_L3} ekleri ise ilgili fazı belirtmektedir. Şekil~\ref{fig:t-tipi-faz-kolu} üzerindeki faz kolu gösteriminde olduğu gibi tümleyen çiftler $Q_1$--$Q_3$ ve $Q_2$--$Q_4$'tür. Şemanın altındaki $TR1$--$TR3$ şarj yönünde kullanılan BYS transformatörleridir; faz hücrelerindeki röleler ile doğrultucu ve yükseltici diyotlar da şarj ve deşarj kipleri arasındaki geçişe hizmet etmektedir. Güç şeması, sistem sınırını belirlemek ve analizlerde kullanılan faz başına modeli fiziksel devreyle eşlemek amacıyla verilmiş; anahtarlama denklemleri ve akım yolları ise Şekil~\ref{fig:t-tipi-akim-yollari} üzerindeki tek faz eşdeğeriyle açıklanmıştır.
 
-\begin{landscape}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio,trim=154bp 800bp 434bp 478bp,clip]{sekiller/guc_yapi_10.pdf}
-  \caption{GT-tipi deney düzeneğinin üç fazlı güç devresi.}
-  \label{fig:gelen-tam-topoloji}
-\end{figure}
-\end{landscape}
-
-\begin{landscape}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio,trim=642bp 1166bp 1826bp 646bp,clip]{sekiller/guc_yapi_10.pdf}
-  \caption{Şekil~\ref{fig:gelen-tam-topoloji} üzerindeki \texttt{L3} faz hücresinin ayrıntısı. Bölünmüş DA bara kapasitörleri $C_{10}$--$C_{11}$, PFC diyotları $D_1$--$D_2$, dış kol anahtarları $Q_1$--$Q_2$, nötr kol anahtarları $Q_4$ ve $Q_3$, snubber kapasitörü $C_{12}$ ve kip değişim röleleri $RL1$--$RL2$ gösterilmiştir.}
-  \label{fig:gelen-faz1-hucresi}
-\end{figure}
-\end{landscape}
 
 Bölümde kullanılan model katmanları, kapsadıkları etkiler, sınadıkları konu ve tamamlayıcı katmanlarıyla Tablo~\ref{tab:model-katmanlari} içinde verilmiştir. Kararlılık sonuçları ortalama değerli denetim modelinden, anahtarlama kaybı ve verim ise anahtarlamalı benzetimden ve deneyden elde edilmektedir.
 
@@ -64,6 +47,23 @@ Bölümde kullanılan model katmanları, kapsadıkları etkiler, sınadıkları 
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\yataysayfa{\begin{landscape}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio,trim=154bp 800bp 434bp 478bp,clip]{sekiller/guc_yapi_10.pdf}
+  \caption{GT-tipi deney düzeneğinin üç fazlı güç devresi.}
+  \label{fig:gelen-tam-topoloji}
+\end{figure}
+\end{landscape}}
+\yataysayfa{\begin{landscape}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio,trim=642bp 1166bp 1826bp 646bp,clip]{sekiller/guc_yapi_10.pdf}
+  \caption{Şekil~\ref{fig:gelen-tam-topoloji} üzerindeki \texttt{L3} faz hücresinin ayrıntısı. Bölünmüş DA bara kapasitörleri $C_{10}$--$C_{11}$, PFC diyotları $D_1$--$D_2$, dış kol anahtarları $Q_1$--$Q_2$, nötr kol anahtarları $Q_4$ ve $Q_3$, snubber kapasitörü $C_{12}$ ve kip değişim röleleri $RL1$--$RL2$ gösterilmiştir.}
+  \label{fig:gelen-faz1-hucresi}
+\end{figure}
+\end{landscape}}
 
 \section{T-Tipi Faz Kolu ve Anahtarlama Durumları}
 
@@ -242,7 +242,7 @@ Sürekli iletimde akım bir anahtarlama periyodu içinde işaret değiştirmedi�
 
 Faz başına ortalama modelde evirici tarafı endüktansı $L_1$, filtre kapasitörü $C_f$, şebeke tarafı endüktansı $L_2$, seri kayıplar $R_1$ ve $R_2$ ile gösterilmiştir. Şebeke eşdeğer endüktansı gerektiğinde $L_2$ içine eklenmektedir.
 
-Durum denklemlerindeki işaretler fiziksel ölçüm noktalarıyla Şekil~\ref{fig:faz-basina-lcl-modeli}'nde eşleştirilmiştir. $i_1$ evirici tarafı endüktör akımı, $i_2$ ortak bağlantı noktasına aktarılan şebeke akımı, $v_c$ ise filtre kapasitörü gerilimidir. Ölçülen akımın $i_1$ veya $i_2$ olması, denetlenen sistemin modelini ve aktif sönümleme yolunu değiştirmektedir. Benzetim modelinde güç, RMS ve THD ölçümleri EMC süzgecinden sonra, $L_2$'den önce, evirici çıkış uçlarında (C noktası) alınmaktadır. Ölçülen akım, filtre kapasitörü ile X kapasitörünün akımını içeren şebeke akımıdır. S4 akım denetimi ise $i_1=i_{L1}$ akımını geri beslemektedir (Tablo~\ref{tab:sistem-parametreleri}).
+Durum denklemlerindeki işaretler fiziksel ölçüm noktalarıyla Şekil~\ref{fig:faz-basina-lcl-modeli}\hkrenk{'de} eşleştirilmiştir. $i_1$ evirici tarafı endüktör akımı, $i_2$ ortak bağlantı noktasına aktarılan şebeke akımı, $v_c$ ise filtre kapasitörü gerilimidir. Ölçülen akımın $i_1$ veya $i_2$ olması, denetlenen sistemin modelini ve aktif sönümleme yolunu değiştirmektedir. Benzetim modelinde güç, RMS ve THD ölçümleri EMC süzgecinden sonra, $L_2$'den önce, evirici çıkış uçlarında (C noktası) alınmaktadır. Ölçülen akım, filtre kapasitörü ile X kapasitörünün akımını içeren şebeke akımıdır. S4 akım denetimi ise $i_1=i_{L1}$ akımını geri beslemektedir (Tablo~\ref{tab:sistem-parametreleri}).
 
 \begin{figure}[H]
   \centering
@@ -439,13 +439,12 @@ Denetim ve kapı mantığının tanımı, deney senaryolarını yeniden üretmek
 \end{equation}
 ile yazılmaktadır. Eşitlik~\eqref{eq:kapi-mantigi} içinde $g_{Qj}\in\{0,1\}$, $Q_j$ anahtarının kapı komutudur. $\mathrm{H}(\xi)$, $\xi>0$ için 1, diğer durumlarda 0 değerini alan Heaviside basamak işlevidir. $\kappa$ ise $u\geq0$ için 1, $u<0$ için 0 olan yarım periyot göstergesidir (Eşitlik~\eqref{eq:susturma-etkinlestirme}). $Q_3$ faz tarafı, $Q_4$ orta nokta tarafı nötr anahtar olmak üzere $Q_1$--$Q_3$ ve $Q_2$--$Q_4$ tümleyen çiftlerdir. Üçüncü satır, her kapı komutunun yalnız yükselen kenarını $t_d=\SI{1}{\micro\second}$ geciktiren ölü zamandır ve $g_{Qj}$ yerine klasik ya da susturmalı komut konmaktadır. Klasik anahtarlamada (S1) nötr komutlar doğrudan ikinci satırdan alınmakta ve Eşitlik~\eqref{eq:kapi-mantigi}, Tablo~\ref{tab:t-tipi-durumlar} içindeki üç durumu vermektedir. Susturmalı anahtarlamada (S2--S4) ikinci satır Eşitlik~\eqref{eq:notr-susturma-kurali} ile maskelenmekte, $g_{Q3,\mathrm{yeni}}=(1-g_{Q1})(1-\kappa)$ ve $g_{Q4,\mathrm{yeni}}=(1-g_{Q2})\kappa$ olmaktadır. Kapı mantığının senaryo başına doğruluk tablosu Alt Bölüm~\ref{sec:model-kapi-mantigi} içinde verilmiştir.
 
-Donanımın PWM zamanlayıcı yazmaçlarından periyot ve ölü zaman değerleri okunmuş ve modele aktarılmıştır (Tablo~\ref{tab:sistem-parametreleri}). S4 akım denetimi analog eşdeğer olarak modellenmiştir. Susturma ve Sin\textsuperscript{3} terimi, modellerde senaryo boyunca sürekli etkindir.
+Donanımın PWM zamanlayıcı yazmaçlarından periyot ve ölü zaman değerleri okunmuş ve modele aktarılmıştır (Tablo~\ref{tab:sistem-parametreleri}). \hkduz{İ4}{Periyot yazmacının \SI{10}{\kilo\hertz} için \num{12000} sayım olması, PWM sayacının \SI{120}{\mega\hertz} ile saydığını göstermektedir. Ölü zaman yazmaçlarındaki 120 sayım da aynı saatte \SI{1}{\micro\second}'ye karşılık gelmektedir. Benzetimdeki ölü zaman dolayısıyla deney yazılımındaki değerle aynıdır. S1 deneyinde ölçülen iç empedans da \SI{1}{\micro\second} ölü zamanla yapılan kestirimle tutarlıdır (Alt Bölüm~\ref{sec:kalibrasyon}).} S4 akım denetimi analog eşdeğer olarak modellenmiştir. Susturma ve Sin\textsuperscript{3} terimi, modellerde senaryo boyunca sürekli etkindir.
 
 \section{Elektriksel ve Denetim Parametreleri}
 
 Benzetim modellerinin ve deney düzeneğinin elektriksel, yarı iletken, modülasyon, denetim ve değerlendirme parametreleri Tablo~\ref{tab:sistem-parametreleri} altında tek yerde toplanmıştır. Diğer bölümlerde parametre değerleri için tabloya başvurulmaktadır. Kaynak sütunundaki kısaltmalar tablo notunda açıklanmıştır. Tür sütunu her değerin dayanağını yedi sınıftan birine bağlamaktadır. \emph{Ölçülmüş} değer, deney düzeneğinin güç analizörü ya da ölçüm ekranından okunan çalışma noktasıdır. \emph{Veri sayfası} değeri, üretici veri sayfasından okunan ya da veri sayfası eğrisine oturtulan cihaz büyüklüğüdür. \emph{Tasarım} değeri, parametre dosyasında ya da donanım tasarım belgelerinde tanımlanan büyüklüktür. \emph{Deneysel kestirim} değeri, deney sonuçları esas alınarak kestirilen eşdeğer büyüklüktür (Alt Bölüm~\ref{sec:kalibrasyon}). \emph{Kalibre edilmiş} değer, benzetim modelini deney özetinin aktif ve reaktif gücüne oturtmak için ayarlanmıştır. \emph{Benzetim seçimi} yalnız benzetime ait modelleme ya da denetim kararını göstermektedir. \emph{Model düzeltmesi} değeri, benzetim modelinin devre şemasıyla karşılaştırılmasında düzeltilen büyüklüktür (Tablo~\ref{tab:model-duzeltme-ozeti}).
 
-\newpage
 \begingroup
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{>{\footnotesize\raggedright\arraybackslash}p{0.21\textwidth} >{\footnotesize\raggedright\arraybackslash}p{0.225\textwidth} >{\footnotesize\raggedright\arraybackslash}p{0.08\textwidth} >{\footnotesize\raggedright\arraybackslash}p{0.25\textwidth} >{\footnotesize\raggedright\arraybackslash}p{0.135\textwidth}}
@@ -454,7 +453,7 @@ Benzetim modellerinin ve deney düzeneğinin elektriksel, yarı iletken, modüla
 Parametre & Değer & Birim & Kaynak & Tür \\
 \midrule
 \endfirsthead
-\caption[]{Elektriksel, yarı iletken, modülasyon, denetim ve değerlendirme parametrelerinin birleşik tablosu (devamı).}\\
+\caption[]{\devami{} Elektriksel, yarı iletken, modülasyon, denetim ve değerlendirme parametrelerinin birleşik tablosu.\hketiket{Ş3}}\\
 \toprule
 Parametre & Değer & Birim & Kaynak & Tür \\
 \midrule
@@ -507,7 +506,7 @@ $S_1$--$S_2$ iletim karakteristiği & $V_{CE}=\SI{0.9}{\volt}+\SI{11.5}{\milli\o
 $S_1$--$S_2$ anahtarlama enerjisi (1--\SI{50}{\ampere}) & $E_{\mathrm{on}}$ 0,02--1,00; $E_{\mathrm{off}}$ 0,03--1,50 & \si{\milli\joule} & PD; VS eğilimine dayalı düşük akım ara değerlemesi (VS noktası \SI{600}{\volt}, \SI{100}{\ampere}, \SI{150}{\celsius}) & Tasarım \\
 $S_1$--$S_2$ gecikme ve geçiş süreleri $t_{d(\mathrm{on})}$/$t_{d(\mathrm{off})}$/$t_r$/$t_f$ & 200/600/60/110 & \si{\nano\second} & PD (2--\SI{3}{\ampere} bölgesi) & Tasarım \\
 Nötr anahtarlar $S_3$--$S_4$ & IXYN100N65C3H1 & -- & ŞM; VS & Veri sayfası \\
-$S_3$--$S_4$ iletim karakteristiği & $V_{CE}$: \SI{0.80}{\volt} (\SI{1}{\ampere}) ile \SI{1.68}{\volt} (\SI{50}{\ampere}) arası tablo & -- & VS çıkış eğrisi (\SI{25}{\celsius}, $V_{GE}=\SI{15}{\volt}$) & Veri sayfası \\ \pagebreak
+$S_3$--$S_4$ iletim karakteristiği & $V_{CE}$: \SI{0.80}{\volt} (\SI{1}{\ampere}) ile \SI{1.68}{\volt} (\SI{50}{\ampere}) arası tablo & -- & VS çıkış eğrisi (\SI{25}{\celsius}, $V_{GE}=\SI{15}{\volt}$) & Veri sayfası \\
 $S_3$--$S_4$ anahtarlama enerjisi (1--\SI{50}{\ampere}) & $E_{\mathrm{on}}$ 0,05--1,30; $E_{\mathrm{off}}$ 0,07--0,83 & \si{\milli\joule} & PD; \SI{50}{\ampere} noktası VS, düşük akım bölgesi ara değerleme & Tasarım \\
 $S_3$--$S_4$ gecikme ve geçiş süreleri $t_{d(\mathrm{on})}$/$t_{d(\mathrm{off})}$/$t_r$/$t_f$ & 200/50/100/1000 & \si{\nano\second} & PD & Tasarım \\
 Dış anahtar ters paralel diyotları $DS_1$--$DS_2$ & $V_f=\SI{1.50}{\volt}$; $r_F=\SI{10.2}{\milli\ohm}$; $Q_{rr}=\SI{15.7}{\micro\coulomb}$; $I_{RM}=\SI{54}{\ampere}$ & -- & VS (en büyük değerler; \SI{100}{\ampere} toparlanma testi) & Veri sayfası \\
@@ -524,7 +523,7 @@ Modülasyon referansı örnekleme adımı & \num{1} & \si{\micro\second} & PD & 
 Temel modülasyon genliği $K_{1x}$ & S1 \num{0.7865}; S2 \num{0.76796}; S3 \num{0.44343} & -- & KL & Kalibre edilmiş \\
 Sin\textsuperscript{3} kazancı $K_{3x}$ & S3 \num{0.38431}; S1--S2 \num{0} & -- & KL, $K_{33}/K_{13}$ oranı sabit & Kalibre edilmiş \\
 Referans fazı $\varphi_x$ & S1 \num{-0.3661}; S2 \num{0.1121}; S3 \num{0.6575} & \si{\degree} & KL & Kalibre edilmiş \\
-S4 ileri besleme $K_{14}$, $K_{34}$, $\varphi_4$ & Kalibre edilmiş S3 değerleri & -- & KL & Kalibre edilmiş \\ \pagebreak
+S4 ileri besleme $K_{14}$, $K_{34}$, $\varphi_4$ & Kalibre edilmiş S3 değerleri & -- & KL & Kalibre edilmiş \\
 Sin\textsuperscript{3} teriminin biçimi & $K_{3x}\sin^3\theta$ (birim genlikli referansın küpü, pozitif işaretli) & -- & BM, modülasyon toplamı & Tasarım \\
 Susturma ve Sin\textsuperscript{3} etkinleşme ölçütü & Senaryo boyunca sürekli etkin & -- & BM & Benzetim seçimi \\
 \midrule
@@ -546,9 +545,11 @@ Güç ölçüm noktası ve işaret kuralı & Evirici çıkış uçları (EMC sü
 \end{longtable}
 \endgroup
 
+\hkduz{İ1}{Tablodaki DA bara gerilimi üç deneyde farklı değerler almaktadır. Deneylerde ortak hedef yaklaşık \SI{400}{\volt} DA bara gerilimidir. Tabloda verilen \num{431.5}, \num{395.0} ve \SI{427.5}{\volt} değerleri, laboratuvar DA kaynağının her deney sırasında ölçülen gerilimleridir (Alt Bölüm~\ref{sec:deney-yazilim}). Gerilim farkının yöntem karşılaştırmasına karışmaması için her benzetim kendi deneyinin DA bara ve şebeke gerilimiyle yürütülmüştür. Deney verimlerinin karşılaştırmasında ise DA bara gerilimleri birbirine en yakın olan S1 ve S3 deneyleri esas alınmaktadır. İki deney arasındaki gerilim farkı \SI{4}{\volt}, yani yaklaşık \%0,9'dur (Alt Bölüm~\ref{sec:deney-degerlendirme}).}
+
 Tablodaki yarı iletkenlerden $D_1$--$D_2$ diyotları faz kolunda faz--DA rayı konumundadır ve GT-tipi mimarinin şarj kipinde Vienna PFC yükseltici diyotu olarak çalışmaktadır. Diyotlar kesim durumunda toplam $V_{\mathrm{dc}}$ gerilimini taşıdığından \SI{1200}{\volt} sınıfında harici diyot gerekmektedir. Nötr kol diyotları ise en çok $V_{\mathrm{dc}}/2$ gerilimini kestiğinden \SI{650}{\volt} sınıfındaki nötr IGBT'nin iç diyotu yeterlidir. Faz gerilimi DA raylarını aşmadığından kararlı çalışmada $D_1$--$D_2$ iletime girmemektedir. Sıfır durumunun serbest dolaşım akımının yolu $DS_3$--$DS_4$ diyotlarıdır. Bütün anahtarlamalı benzetimler, iletim karakteristiğini ve anahtarlama enerjisini akıma bağlı tablolarla veren veri sayfası tabanlı cihaz modelleriyle yapılmıştır. Benzetimler \SI{25}{\celsius} sabit jonksiyon sıcaklığında yürütülmüştür.
 
-\section{Benzetim ve Deneysel Doğrulama Metodolojisi}
+\section{Benzetim ve Deneysel Doğrulama \hkduz{Ş4}{Yöntemi}}
 \label{sec:dogrulama-metodolojisi}
 
 Önerilen anahtarlama ve kompanzasyon yöntemleri aynı model, çalışma noktası ve ölçüm tanımları altında karşılaştırılmıştır. Karşılaştırma kolları S1--S4, Alt Bölüm~\ref{sec:denetim-modulasyon} başında tanımlanmıştır. Deneylerde her kol için ayrı bir DA bara ve şebeke gerilimi ölçülmüştür. Her senaryonun benzetimi, ölçülen çalışma noktasında yapılmıştır.
@@ -589,7 +590,7 @@ olarak hesaplanmaktadır. Eşitlik~\eqref{eq:guc-ortalama-tanimlari} içinde $i_
 \end{equation}
 biçiminde raporlanmaktadır. Eşitlik~\eqref{eq:verim-tanimi}, yalnızca aynı zaman penceresinden elde edilen giriş ve çıkış güçlerine uygulanmakta, şebeke ve varyak eşdeğeri olan $L_2$ ise verim hesabının dışında kalmaktadır. Reaktif güç, C noktasındaki gerilim ve akımın temel bileşen fazörlerinden $Q_{g,1}=\operatorname{Im}\{V_{g,1}I_{g,1}^{\ast}\}$ olarak hesaplanmaktadır. $Q_{g,1}>0$, akımın gerilimin gerisinde kaldığı ve evirici ile filtrenin şebekeye reaktif güç verdiği durumdur. Temel bileşen güç faktörü ($\cos\varphi_1$) ile toplam güç faktörü $\mathrm{PF}=P_{\mathrm{ac}}/(V_gI_g)$ ayrı büyüklüklerdir. İkisi arasındaki farkın kaynağı akım bozulmasıdır.
 
-Akımın $h$'inci harmonik RMS bileşeni $I_h$, temel bileşen RMS değeri $I_1$ ve hesaba katılan en büyük harmonik mertebesi $H$ ile gösterilsin. Akım toplam harmonik bozunumu
+Akımın $h$'inci harmonik RMS bileşeni $I_h$, temel bileşen RMS değeri $I_1$ ve hesaba katılan en büyük harmonik mertebesi $H$ ile gösterilsin. Akım toplam harmonik \hkduz{Ş6}{bozulması}
 \begin{equation}
   \mathrm{THD}_i=100\frac{\sqrt{\sum_{h=2}^{H}I_h^2}}{I_1}
   \label{eq:thd-rmse-tanimlari}
@@ -605,14 +606,6 @@ Benzetim sonuçları, kullanılan parametreler, hesaplama betikleri ve çıktı 
 
 Benzetim modelleri, deney senaryolarını yeniden üretmek amacıyla senaryo başına hazırlanmıştır. S1 ile S2 ortak bir model dosyasında iki bağımsız devre olarak, S3 ise ayrı bir dosyada yer almaktadır. Dört senaryo ortak bir parametre dosyasını okumaktadır. Dört modelde ortak olan güç katı, filtre, şebeke eşdeğeri ve ölçüm blokları, S3 modelinin üst düzey çizimi üzerinde verilmiştir (Şekil~\ref{fig:s3-simulink-modeli}). Modeller tezde kullanılmadan önce üç yönden denetlenmiştir. Benzetim sonuçları deney özet tablosuyla karşılaştırılmış, güç devresinin bağlantı grafiği bloklar arası çizgilerden yeniden kurulmuştur. Her IGBT ve diyot bloğunun devre rolü, parametre kümesi ve kapı etiketi tam topoloji şemasıyla ve senaryo tanımlarıyla karşılaştırılmıştır. Ölçüm zinciri ve güç işaret kuralı ise ham dalga biçiminden doğrulanmıştır.
 
-\begin{landscape}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{umit_2026-11-09/s3_model_sematik.pdf}
-  \caption[S3 benzetim modelinin üst düzey çizimi]{S3 benzetim modelinin üst düzey çizimi. Çizimde DA kaynak ve bölünmüş bara, T-tipi güç katı, $L_1$ ve çekirdek kaybı, iki kademeli EMC süzgeci ile şebeke eşdeğeri ($L_2$) yer almaktadır. Şekildeki S1--S4 etiketli anahtarlar sırasıyla $Q_1$--$Q_4$'tür.}
-  \label{fig:s3-simulink-modeli}
-\end{figure}
-\end{landscape}
 
 Denetimler sonucunda modelde uygulanan doğrulama adımları Tablo~\ref{tab:model-duzeltme-ozeti} içinde özetlenmiştir. Deney değerlerine uyum, Alt Bölüm~\ref{sec:kalibrasyon} içinde anlatılan iki serbest değişkenli kalibrasyonla sağlanmıştır. Doğrulamada belirlenen parametreler Tablo~\ref{tab:sistem-parametreleri} içinde ``Model düzeltmesi'' türüyle işaretlidir.
 
@@ -624,7 +617,7 @@ Denetimler sonucunda modelde uygulanan doğrulama adımları Tablo~\ref{tab:mode
 Denetlenen özellik & Hedef durum & Model uygulaması & Sonuç \\
 \midrule
 \endfirsthead
-\caption[]{Benzetim modelinin doğrulama adımları: denetlenen özellik, hedef durum, model uygulaması ve sonuç (devamı).}\\
+\caption[]{\devami{} Benzetim modelinin doğrulama adımları: denetlenen özellik, hedef durum, model uygulaması ve sonuç.\hketiket{Ş3}}\\
 \toprule
 Denetlenen özellik & Hedef durum & Model uygulaması & Sonuç \\
 \midrule
@@ -636,6 +629,15 @@ Denetlenen özellik & Hedef durum & Model uygulaması & Sonuç \\
 \textbf{X kapasitörü eşdeğeri.} İki seri X kapasitörü kolunun tek faz eşdeğeri & İki seri \SI{1}{\micro\farad} kolun eşdeğeri \SI{0.5}{\micro\farad}/\SI{0.2}{\ohm} & İki X kapasitörü bloğu eşdeğer değerleri kullanmaktadır & Tek faz eşdeğeri, iki seri kolun hesaplanan kapasite ve seri direnç değerleriyle oluşturulmuştur \\
 \end{longtable}
 \endgroup
+
+\afterpage{\begin{landscape}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{umit_2026-11-09/s3_model_sematik.pdf}
+  \caption[S3 benzetim modelinin üst düzey çizimi]{S3 benzetim modelinin üst düzey çizimi. Çizimde DA kaynak ve bölünmüş bara, T-tipi güç katı, $L_1$ ve çekirdek kaybı, iki kademeli EMC süzgeci ile şebeke eşdeğeri ($L_2$) yer almaktadır. Şekildeki S1--S4 etiketli anahtarlar sırasıyla $Q_1$--$Q_4$'tür.}
+  \label{fig:s3-simulink-modeli}
+\end{figure}
+\end{landscape}}
 
 \section{Düşük Akımda Benzetim Modellemesi}
 \label{sec:dusuk-akim-modelleme}
