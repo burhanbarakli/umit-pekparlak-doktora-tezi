@@ -1,0 +1,25 @@
+{
+  "method": "Yayımlanmış grafiklerin seçilen filtresiz ölçüm eğrilerinden yaklaşık üst kenar sayısallaştırması; 125 logaritmik aralıkta tepe gösterimi.",
+  "reading_resolution_dB": [
+    2,
+    3
+  ],
+  "reading_resolution_is_measurement_uncertainty": false,
+  "power_or_switching_frequency_normalisation": false,
+  "sources": [
+    {
+      "key": "Hizarci2021",
+      "figure": "22",
+      "curve": "Bare noise"
+    },
+    {
+      "key": "Wolfspeed2025EMI",
+      "figures": [
+        "26",
+        "27"
+      ],
+      "curve": "without EMI filter board"
+    }
+  ],
+  "warning": "Bant tepeleri farklı frekanslarda oluşabilir; değerlerin farkı tek frekans zayıflatması değildir."
+}

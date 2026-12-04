@@ -116,8 +116,19 @@
 \newif\ifeaisaretleri \eaisaretleritrue
 \DeclareRobustCommand{\eaetiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{eayesil}{\,\textsf{\scriptsize EA-#1}}}\fi}
 \DeclareRobustCommand{\eaduz}[2]{\ifeaisaretleri{\color{eayesil}#2}\eaetiket{#1}\else#2\fi}
+% EMC eklemeleri: EA isaretlerinden bagimsiz inceleme rengi ve kucuk etiket.
+% Teslim ciktisinda \emcisaretlerifalse metni siyah yapar, EMC etiketini kaldirir.
+\definecolor{emcmavi}{HTML}{007AB8}
+\newif\ifemcisaretleri \emcisaretleritrue
+\DeclareRobustCommand{\emcrenk}[1]{\ifemcisaretleri{\color{emcmavi}#1}\else#1\fi}
+\DeclareRobustCommand{\emcetiket}{\ifemcisaretleri\textsuperscript{\textcolor{emcmavi}{\,\textsf{\scriptsize\bfseries EMC}}}\fi}
+\DeclareRobustCommand{\emcduz}[1]{\emcrenk{#1}\emcetiket}
+\newcommand{\emctablorengi}{\ifemcisaretleri\color{emcmavi}\fi}
+\newenvironment{emceklemeleri}{\begingroup\ifemcisaretleri\color{emcmavi}\fi}{\par\endgroup}
+\newenvironment{emckaynak}{\begingroup\ifemcisaretleri\color{emcmavi}\fi}{\emcetiket\par\endgroup}
 \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
-  \pdfstringdefDisableCommands{\def\eaduz#1#2{#2}\def\eaetiket#1{}}\fi}
+  \pdfstringdefDisableCommands{\def\eaduz#1#2{#2}\def\eaetiket#1{}%
+    \def\emcduz#1{#1}\def\emcrenk#1{#1}\def\emcetiket{}}\fi}
 
 % HALİME HOCA DÜZELTMESİ: yorumlar_tez_U_P.pdf (03.12.2026) üzerine yapılan değişiklikler (K-46).
 % \hkduz{n}{metin}: metin açık mavi yazılır, sonuna "HH-n" etiketi gelir (n = maddenin kodu: İ1–İ5

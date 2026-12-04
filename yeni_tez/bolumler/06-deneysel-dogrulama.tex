@@ -7,6 +7,8 @@ Bölüm~\ref{chap:anahtarlama} ve Bölüm~\ref{chap:sin3} içinde benzetim düze
 
 \textbf{Deneysel veri kümesi.} Karşılaştırmada kullanılan veriler, üç yöntemin PC yazılımı ekranlarından, osiloskop kayıtlarından ve deney özet tablosundan oluşmaktadır (Tablo~\ref{tab:gelen-excel-senaryolar}). Bölümdeki sayısal karşılaştırmalar özet tabloya dayanmaktadır. Ölçüm belirsizliği, üretici toleranslarından ve okuma çözünürlüğünden kestirilmiştir. Osiloskop kayıtlarındaki faz akımı izleri de Alt Bölüm~\ref{sec:thd-kaynaklar} içindeki Fourier analizi için sayısallaştırılmıştır.
 
+\emcduz{EMC değerlendirmesinin deneysel dayanağı ise Hizarci ve arkadaşlarının \SI{25}{\kilo\watt}, \SI{15}{\kilo\hertz} endüstriyel T-tipi evirici üzerinde yayımladığı emisyon ve filtre kayıtlarıdır \citep{Hizarci2021}. Bu endüstriyel uygulama için bildirilen \SI[per-mode=symbol]{21.03}{\kilo\watt\per\deci\metre\cubed} EMI filtre güç yoğunluğu, karşılaştırılan literatür tasarımındaki \SI[per-mode=symbol]{13.1}{\kilo\watt\per\deci\metre\cubed} değerine göre birim güç başına daha küçük filtre hacmini göstermektedir \citep{Hizarci2021,Boillat2017EMIFilter}. Bu yayın, Alt Bölüm~\ref{sec:notr-susturma-emc}'de diğer T-tipi sistemlerle karşılaştırılmakta ve nötr susturmanın iç kapasitif geçişler üzerindeki etkisiyle ilişkilendirilmektedir. Buradaki düşük güç verim ve THD deneyleri ise \SI{10}{\kilo\hertz} laboratuvar prototipine aittir; iki uygulamanın sonuçları kendi donanım ve çalışma koşullarıyla değerlendirilmiştir.}
+
 \section{Deney Düzeneği ve Güç Donanımı}
 
 Deney düzeneği, yaklaşık 20--25~kW güç dönüştürme kapasitesi hedeflenerek düşey bir pano üzerine bakır baralarla modüler biçimde kurulmuştur. Prototipin \SI{20}{\kilo\voltampere} anma görünür gücü akım sensörü boyutlandırma hesabından gelmektedir (Tablo~\ref{tab:sistem-parametreleri}).
@@ -618,3 +620,5 @@ S1'de model AA akımını $-$\%1,8, verimi $-1{,}35$ puan, DA gücünü $+$\%0,7
 \section{Genel Değerlendirme}
 
 Nötr susturma düşük güçte verimi artırırken harmonik bozulmayı büyütmekte, Sin\textsuperscript{3} terimi ise susturma kaynaklı bozulmayı azaltmaktadır. Analizör ve osiloskop kayıtlarının faz akımı THD değerleri birbiriyle uyumludur. Aktif ve reaktif güce kalibre edilen benzetim modeli, S3'te deneyin AA akımını \%1,4, verimini 0,25 puan ve kalibrasyonun dışında kalan akım THD'sini 0,8 puan içinde yeniden üretmektedir. Model, deneyin verim ve THD sıralamasını da korumaktadır.
+
+\emcduz{Bu düşük güç sonuçlarını tamamlayan EMC değerlendirmesi, nötr susturmanın ek yararını yüksek frekanslı iç kapasitif komütasyonlar üzerinden açıklamaktadır (Alt Bölüm~\ref{sec:notr-susturma-emc}). Böylece yöntemin akım kalitesi ve verim üzerindeki etkileri ile daha küçük özgül filtre hacmine katkı sağlama olanağı, ilgili çalışma koşulları altında birlikte değerlendirilmektedir.}
