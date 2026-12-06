@@ -25,7 +25,7 @@ dailyPowerPct(dailyPowerPct < 0) = 0;
 month = (1:12)';
 monthlyIrradiation = [35; 50; 80; 120; 160; 190; 205; 190; 145; 95; 55; 35];
 
-% Şekil 2.4'teki 144 noktanın 5 puanlık güç sınıflarına dağılımı.
+% Şekil 2.4'teki 144 noktanın %5 genişliğindeki güç sınıflarına dağılımı.
 powerEdges = (0:5:100)';
 powerCounts = [12; 22; 16; 12; 10; 4; 10; 6; 9; 5; 2; 8; 2; 5; 5; 2; 4; 3; 5; 2];
 assert(sum(powerCounts) == 144, 'Eski tezdeki 144 nokta dağılımı korunamadı.');
@@ -64,7 +64,7 @@ nexttile;
 bar(powerShare, 0.8, 'FaceColor', [0.12 0.47 0.71]); grid on;
 xticks(1:20); xticklabels(powerLabels); xtickangle(90);
 xlabel('Normalize güç aralığı (%)'); ylabel('Zaman oranı (%)');
-title('(c) 144 noktanın 5 puanlık dağılımı');
+title('(c) 144 noktanın %5 genişliğindeki sınıflara dağılımı');
 nexttile;
 bar(coarseShare, 0.7, 'FaceColor', [0.20 0.63 0.17]); grid on;
 xticks(1:6); xticklabels(coarseLabels);
