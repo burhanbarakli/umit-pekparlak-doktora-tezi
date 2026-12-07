@@ -634,8 +634,29 @@ Denetlenen özellik & Hedef durum & Model uygulaması & Sonuç \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{sekiller/b3/s3_model_sematik_tr.pdf}
-  \caption[S3 benzetim modelinin üst düzey çizimi]{S3 benzetim modelinin üst düzey çizimi. Çizimde DA kaynak ve bölünmüş bara, T-tipi güç katı, $L_1$ ve çekirdek kaybı, iki kademeli EMC süzgeci ile şebeke eşdeğeri ($L_2$) yer almaktadır.\hketiket{Ş5}}
+  \caption[S3 benzetim modelinin üst düzey çizimi]{S3 benzetim modelinin üst düzey çizimi. Çizimde DA kaynak ve bölünmüş bara, T-tipi güç katı, $L_1$ ve çekirdek kaybı, iki kademeli EMC süzgeci ile şebeke eşdeğeri ($L_2$) yer almaktadır. \hkduz{Ş5}{Modelin bölümleri Şekil~\ref{fig:s3-model-olcum}, Şekil~\ref{fig:s3-model-guc-kati} ve Şekil~\ref{fig:s3-model-aa-tarafi} üzerinde büyütülmüş olarak verilmiştir.}}
   \label{fig:s3-simulink-modeli}
+\end{figure}
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{sekiller/b3/s3_bolum_olcum.pdf}
+  \caption[S3 benzetim modelinin ölçüm ve hesaplama blokları]{\hkduz{Ş5}{Şekil~\ref{fig:s3-simulink-modeli} üzerindeki S3 modelinin ölçüm ve hesaplama blokları. AA akımının RMS ve THD değerleri, aktif ve reaktif güç, DA güç, verim ve güç katsayısı (cos~$\varphi$) ölçüm bloklarında hesaplanmaktadır.}}
+  \label{fig:s3-model-olcum}
+\end{figure}
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.95\textheight,keepaspectratio]{sekiller/b3/s3_bolum_guc_kati.pdf}
+  \caption[S3 benzetim modelinin güç katı]{\hkduz{Ş5}{S3 modelinin güç katı. Çizimde DA kaynak, bölünmüş bara kapasitörleri, $D_1$--$D_2$ diyotları, $Q_1$--$Q_4$ anahtarları ve sabit jonksiyon sıcaklığını tanımlayan turuncu ısıl kaynak blokları yer almaktadır.}}
+  \label{fig:s3-model-guc-kati}
+\end{figure}
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.95\textheight,keepaspectratio]{sekiller/b3/s3_bolum_suzgec_anahtarlama.pdf}
+  \caption[S3 benzetim modelinin anahtarlama alt sistemi ve AA tarafı]{\hkduz{Ş5}{S3 modelinin anahtarlama alt sistemi ve AA tarafı. Anahtarlama alt sistemi $K_{13}$ ve $K_{33}$ kazançlarıyla g13--g43 kapı işaretlerini üretmektedir. AA tarafında $L_1$ ve çekirdek kaybı, iki kademeli EMC süzgeci ve $L_2$ üzerinden şebeke eşdeğeri yer almaktadır.}}
+  \label{fig:s3-model-aa-tarafi}
 \end{figure}
 \end{landscape}}
 
