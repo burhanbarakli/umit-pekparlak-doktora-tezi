@@ -1,0 +1,129 @@
+\makeatletter
+
+\newcommand{\emceketiketi}[1]{\phantomsection\protected@edef\@currentlabel{\Alph{chapter}}\label{#1}}
+
+\makeatother
+
+\clearpage
+
+\ek{\emcduz{Anma Akımında Sabit Sin\textsuperscript{3} Oranına Duyarlılık}}
+
+\emceketiketi{ek:emc-sin3-duyarlilik}
+
+\emcduz{2,3~A’da kalibre edilen $-$0,131 üçüncü harmonik/temel modülasyon oranı, duyarlılık amacıyla 25~A’ya da aynı biçimde uygulanmıştır. Bu açık çevrim koşusunda kapalı çevrim akım denetleyicisi kullanılmamıştır. Ortak emetörlü modelde 80~ms’lik Sin\textsuperscript{3} başlangıç çözümünün ardından azami 10~ns adımla çözüm alınmış, karşılaştırılan periyotlarda $L_1$ akımı RMS farkı 2,4 mA kalmıştır.}
+
+\begin{table}[H]
+  \centering
+  \small\teksatir
+  \caption{\emcduz{25~A’da sabit Sin\textsuperscript{3} oranıyla şebeke akımı THD’si ve ilk LISN bandı.}}
+  \label{tab:emc-sin3-anma-duyarlilik}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\hsize=0.67\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.25\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \emcrenk{\textbf{Model}} & \emcrenk{\textbf{THD (\%) Klasik / susturma / susturma + Sin\textsuperscript{3}}} & \emcrenk{\textbf{150–500~kHz hat RMS farkı (dB) Klasik / susturma referansına göre}} \\
+    \midrule
+    \emcrenk{Ortak emetörlü} & \emcrenk{3,6 / 4,1 / 32,1} & \emcrenk{+0,76 / +0,76} \\
+    \emcrenk{Split-T} & \emcrenk{3,6 / 4,1 / 32,2} & \emcrenk{+0,94 / +1,11} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emcduz{Sabit düşük akım oranı 25~A’da da kullanıldığında 150~Hz akım bileşeni ve THD artmıştır. Bu ek koşu PWM referansının duyarlılığını gösterir. Tezin geri beslemeli S4 denetiminde iletilen emisyonu değerlendirmek için kapalı çevrimli LISN benzetimi veya aynı cihazda ölçüm gerekir.}
+
+\clearpage
+
+\ek{\emcduz{Düşük Akım Salınımının RC ile İncelenmesi}}
+
+\emceketiketi{ek:emc-rc-kontrol}
+
+\noindent\textbf{\emcduz{Seri RC kolunun devreye bağlantısı}}
+
+\emcduz{2,3~A ortak emetörlü ngspice modelinde 820 $\Omega$ ve 2,2~nF’lik seri RC kolu, a faz kutbu ile $L_1$’in filtre tarafındaki b düğümü arasına bağlanmıştır. Aynı kol klasik, yalnız nötr susturmalı ve susturma + Sin\textsuperscript{3} sürmelerinde denenmiştir. Klasik ve yalnız susturmalı koşullarda 50~Hz akım vektörünün kendi RC’siz referansından sapması en fazla 0,012~A’dır.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{sekiller/emc_v13/ek_b_rc_ngspice.png}
+  \caption[\emcduz{Seri RC kontrol kolunun bağlantısı}]{\emcduz{Ngspice kontrol koşusunda seri RC kolunun $L_1$ ve seri sargı direncine paralel bağlantısı.}}
+  \label{fig:emc-rc-kontrol-kolu}
+\end{figure}
+
+\emcduz{Susturmalı kayıtta 22,089–22,100~ms aralığında faz kutbunun referansa göre geriliminin tepe-tepe değeri 212,9~V’tan 159,7~V’a düşmüştür. Temel modelde 208~kHz’e karşılık gelen iki belirgin tepe, RC eklendiğinde yerini daha düşük tek bir belirgin tepeye bırakmıştır.}
+
+\par\medskip\noindent\textbf{\emcduz{Bant düzeyleri ve RC kolundaki kayıp}}
+
+\begin{table}[H]
+  \centering
+  \small\teksatir
+  \caption{\emcduz{150–500~kHz bant RMS düzeyleri ve susturmalı–klasik farkı.}}
+  \label{tab:emc-rc-lisn-dusus}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\hsize=1\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.98\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.98\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.2\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \emcrenk{\textbf{Bileşen}} & \emcrenk{\textbf{RC’siz klasik (dB\textmu{}V)}} & \emcrenk{\textbf{RC’siz susturma (dB\textmu{}V)}} & \emcrenk{\textbf{RC’li klasik (dB\textmu{}V)}} & \emcrenk{\textbf{RC’li susturma (dB\textmu{}V)}} & \emcrenk{\textbf{Susturma $-$ klasik RC’siz / RC’li (dB)}} \\
+    \midrule
+    \emcrenk{Toplam hat} & \emcrenk{94,73} & \emcrenk{96,77} & \emcrenk{94,76} & \emcrenk{93,73} & \emcrenk{+2,05 / $-$1,03} \\
+    \emcrenk{CM} & \emcrenk{94,76} & \emcrenk{96,84} & \emcrenk{94,70} & \emcrenk{93,68} & \emcrenk{+2,08 / $-$1,03} \\
+    \emcrenk{DM} & \emcrenk{58,98} & \emcrenk{63,78} & \emcrenk{59,02} & \emcrenk{58,58} & \emcrenk{+4,80 / $-$0,44} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emcduz{RC ile 150–500~kHz’deki susturma–klasik farkı toplam hatta 3,08~dB, DM’de 5,24~dB azalmıştır. Buna karşılık 0,5–1~MHz’de DM düzeyi klasik ve susturmalı sürmenin ikisinde de yaklaşık 13~dB artmıştır. RC kolu, faz kutbu salınımını ve LISN’e aktarımı birlikte değiştirir. Bu nedenle değişimlerin salınıma ait payı ayrı hesaplanamamıştır.}
+
+\begin{table}[H]
+  \centering
+  \small\teksatir
+  \caption{\emcduz{Susturma + Sin\textsuperscript{3} koşulunda seri RC’nin toplam hat düzeyine etkisi.}}
+  \label{tab:emc-rc-sin3-lisn-bant}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\hsize=0.8\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.1\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \emcrenk{\textbf{Bant (MHz)}} & \emcrenk{\textbf{Sin\textsuperscript{3}, RC’siz (dB\textmu{}V)}} & \emcrenk{\textbf{Sin\textsuperscript{3}, RC’li (dB\textmu{}V)}} & \emcrenk{\textbf{RC’li klasiğe göre (dB)}} \\
+    \midrule
+    \emcrenk{0,15–0,5} & \emcrenk{97,51} & \emcrenk{93,65} & \emcrenk{$-$1,12} \\
+    \emcrenk{0,5–1} & \emcrenk{95,77} & \emcrenk{95,43} & \emcrenk{$-$1,26} \\
+    \emcrenk{1–3} & \emcrenk{101,64} & \emcrenk{101,41} & \emcrenk{$-$0,84} \\
+    \emcrenk{3–5} & \emcrenk{101,34} & \emcrenk{101,09} & \emcrenk{$-$0,21} \\
+    \emcrenk{5–10} & \emcrenk{104,56} & \emcrenk{104,28} & \emcrenk{+0,38} \\
+    \emcrenk{10–30} & \emcrenk{106,09} & \emcrenk{105,90} & \emcrenk{+1,25} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emcduz{Sin\textsuperscript{3} oranı $-$0,131’de tutulmuş ve 50~Hz akım vektörünün hedefe sapması 0,024~A olmuştur. RC ile ilk banttaki hat düzeyi 3,87~dB düşmüştür. RC’li klasik sürmeye göre ilk dört bantta düşüş, 5–30~MHz’de ise artış görülmüştür.}
+
+\emcduz{Tek faz benzetiminde RC direnç kaybı klasik sürmede 0,98~W, yalnız susturmada 0,88~W, susturma + Sin\textsuperscript{3} koşulunda 0,86~W’tır. Literatürde tek direncin $L_1$’e paralel bağlanması \citep[Şekil~4 ve 5(b)]{Huang2014LLCLDamping} ile seri RC’nin filtre kondansatörüne paralel bağlanması \citep[Şekil~6(a)]{Huang2014LLCLDamping} ayrı düzenler olarak incelenmiştir. Bu benzetimdeki seri kol salınımın rolünü sınar. Uygulama değerlendirmesi LCL aktarımını, kararlılığı ve direnç kaybını birlikte ele almalıdır.}
+
+\clearpage
+
+\ek{\emcduz{Ngspice Benzetim Parametreleri ve Elektronik Ek}}
+
+\emceketiketi{ek:emc-benzetim-ayarlari}
+
+\emcduz{Tablo~\ref{tab:emc-yeniden-uretim-parametreleri}’de Şekil~\ref{fig:emc-parazitik-kuplaj}, \ref{fig:emc-lisn-tek-faz}, \ref{fig:emc-split-t-notr-kolu} ve \ref{fig:emc-rc-kontrol-kolu}’in karşılık geldiği ana ngspice koşuları verilmiştir. Benzetimde kullanılan bağlantı listeleri, koşu eşleştirmesi, çalıştırma yönergeleri ve sayısal sonuçlar, tezin elektronik eki olarak teslim edilen CD’de \texttt{EMC\_ngspice\_yeniden\_uretim} klasöründe sunulmaktadır.}
+
+\begin{table}[H]
+  \centering
+  \small\teksatir
+  \caption{\emcduz{Devre, sürme ve sayısal çözüm ayarları.}}
+  \label{tab:emc-yeniden-uretim-parametreleri}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\hsize=0.63\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.37\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \emcrenk{\textbf{Parametre}} & \emcrenk{\textbf{Ana benzetimde kullanılan değer veya model}} \\
+    \midrule
+    \emcrenk{Besleme ve çalışma noktası} & \emcrenk{427,5~V DA bara ($\pm$213,75~V), 120~V RMS şebeke, 50~Hz. Ortak emetörlü modelde 2,3 ve 25~A, split-T modelinde 25~A temel aktif akım.} \\
+    \emcrenk{PWM ve kapı sürme} & \emcrenk{10~kHz, 1 \textmu{}s ölü zaman. Kapı komutu 0/15~V, kenar 100~ns, açma/kapama direnci 10/2 $\Omega$.} \\
+    \emcrenk{Güç yolu ve şebeke eşdeğeri} & \emcrenk{$L_1$ = 600 \textmu{}H, seri 0,03 $\Omega$. Filtre kondansatörü 8 \textmu{}F, seri 0,01 $\Omega$. Şebeke yolu 1 mH ve 0,01 $\Omega$.} \\
+    \emcrenk{IGBT ve diyot modeli} & \emcrenk{Parçalı doğrusal IGBT, eşik 5~V ve geçiş iletkenliği 10 S. $C_{\mathrm{CE}}$ = 200~pF, $C_{\mathrm{GE}}$ = 4,7~nF, $C_{\mathrm{GC}}$ = 100~pF. Split-T seri diyotlarında 100~pF. Diyot ters toparlanma süresi 0~ns.} \\
+    \emcrenk{Soğutucu kuplajı ve PE} & \emcrenk{Her IGBT güç ucu için 25~pF, ortak düğümde toplanarak modellenmiştir. H–PE kolunda 100 nH ve 0,05 $\Omega$ seri.} \\
+    \emcrenk{LISN faz ve nötr kolları} & \emcrenk{250 \textmu{}H ön ve 50 \textmu{}H ana indüktör, 4 \textmu{}F kaynak tarafı ve 8 \textmu{}F + 5 $\Omega$ ara şönt. RF kuplajı 0,2 \textmu{}F, sonlandırma 50 $\Omega$, boşaltma direnci 1 k$\Omega$.} \\
+    \emcrenk{Sin\textsuperscript{3} ve RC kontrolü} & \emcrenk{2,3~A için üçüncü harmonik/temel modülasyon oranı $-$0,131. Ek~\ref{ek:emc-rc-kontrol}’de 820 $\Omega$ + 2,2~nF, a–b arasına ve $L_1$ koluna paralel.} \\
+    \emcrenk{Çözücü ve toleranslar} & \emcrenk{Gear, azami mertebe 2. RELTOL = 2$\times$10$^{-4}$, ABSTOL = 1 nA, VNTOL = 1 \textmu{}V ve TRTOL = 1.} \\
+    \emcrenk{Zaman alanı çözümü} & \emcrenk{Ana koşulda 40~ms ve azami 10~ns çözüm adımı. Başlangıç koşulları netlistte kayıtlıdır. Adım duyarlılığı için 5~ns koşuları ayrıdır.} \\
+    \emcrenk{FFT ve bant düzeyi} & \emcrenk{19,9–39,9~ms aralığına 5~ns aralıkla yeniden örnekleme, 50~Hz frekans çözünürlüğü. 150~kHz–30~MHz’de altı bant için FFT bileşenlerinden RMS toplamı.} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emcduz{Her netlistin .option, .tran ve .ic satırları ilgili koşunun kesin ayarlarını gösterir. Model parametrelerine duyarlılık taramalarında yalnız ilgili netlistte belirtilen değerler değiştirilmiştir.}
