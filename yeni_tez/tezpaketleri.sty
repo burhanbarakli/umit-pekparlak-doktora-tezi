@@ -63,6 +63,12 @@
 \renewcommand\scriptsize{\fontsize{8bp}{5.73bp}\selectfont\sau@asc{7.48bp}\sau@setline{9.2bp}}
 \makeatother
 
+% SAÜ kılavuzu 3.6: şekil başlığında önce 6 bp, sonra 12 bp. Şablonun Word
+% satır kutusu telafisi korunduğunda alt aralık -6.9 bp ile elde edilir.
+\captionsetup[figure]{aboveskip=6bp,belowskip=-6.9bp}
+% Uzun tablodan sonraki paragrafın 6 bp'lik \parskip'iyle toplam 12 bp.
+\setlength{\LTpost}{6bp}
+
 %------------------------------------------------------------------ ÜMİT ABİ İÇİN NOT kutusu
 % Tez sahibine bilgi notu; tez metninin parcasi degildir (K-28).
 % tez.tex notsuz derlenir; tez_notlu.tex \UMITNOTLARI tanimlayip tez.tex'i okur.
@@ -112,15 +118,20 @@
 % PDF'indeki not numarası, tez-tamamlama/35a_...txt). \eaetiket{n}: yalnız etiket (metin
 % değişmeden yapılan dizgi düzeltmeleri için). Teslimden önce \eaisaretlerifalse yapılır:
 % metin siyah kalır, etiketler kalkar.
+% Renk düğümü paragraf başlamadan eklenirse başlık ile metin arasına sayfa
+% kırılması girebilir. Başlık sonrası paragrafı önce başlat, ardından rengi uygula.
+\makeatletter
+\newcommand*{\tezrenkliparagrafbaslat}{\ifvmode\if@nobreak\leavevmode\fi\fi}
+\makeatother
 \definecolor{eayesil}{rgb}{0,0.50,0.10}
 \newif\ifeaisaretleri \eaisaretleritrue
 \DeclareRobustCommand{\eaetiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{eayesil}{\,\textsf{\scriptsize EA-#1}}}\fi}
-\DeclareRobustCommand{\eaduz}[2]{\ifeaisaretleri{\color{eayesil}#2}\eaetiket{#1}\else#2\fi}
+\DeclareRobustCommand{\eaduz}[2]{\ifeaisaretleri\tezrenkliparagrafbaslat{\color{eayesil}#2}\eaetiket{#1}\else#2\fi}
 % EMC eklemeleri: EA isaretlerinden bagimsiz inceleme rengi ve kucuk etiket.
 % Teslim ciktisinda \emcisaretlerifalse metni siyah yapar, EMC etiketini kaldirir.
 \definecolor{emcmavi}{HTML}{007AB8}
 \newif\ifemcisaretleri \emcisaretleritrue
-\DeclareRobustCommand{\emcrenk}[1]{\ifemcisaretleri{\color{emcmavi}#1}\else#1\fi}
+\DeclareRobustCommand{\emcrenk}[1]{\ifemcisaretleri\tezrenkliparagrafbaslat{\color{emcmavi}#1}\else#1\fi}
 \DeclareRobustCommand{\emcetiket}{\ifemcisaretleri\textsuperscript{\textcolor{emcmavi}{\,\textsf{\scriptsize\bfseries EMC}}}\fi}
 \DeclareRobustCommand{\emcduz}[1]{\emcrenk{#1}\emcetiket}
 \newcommand{\emctablorengi}{\ifemcisaretleri\color{emcmavi}\fi}
@@ -136,9 +147,9 @@
 % \eaisaretlerifalse ile birlikte kapanır (tek anahtar).
 \definecolor{hkpembe}{rgb}{0.86,0.08,0.52}
 \DeclareRobustCommand{\hketiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{hkpembe}{\,\textsf{\scriptsize HH-#1}}}\fi}
-\DeclareRobustCommand{\hkduz}[2]{\ifeaisaretleri{\color{hkpembe}#2}\hketiket{#1}\else#2\fi}
+\DeclareRobustCommand{\hkduz}[2]{\ifeaisaretleri\tezrenkliparagrafbaslat{\color{hkpembe}#2}\hketiket{#1}\else#2\fi}
 % \hkrenk{metin}: etiketsiz pembe (aynı paragrafta tekrar eden küçük yazım düzeltmeleri)
-\DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri{\color{hkpembe}#1}\else#1\fi}
+\DeclareRobustCommand{\hkrenk}[1]{\ifeaisaretleri\tezrenkliparagrafbaslat{\color{hkpembe}#1}\else#1\fi}
 \AtBeginDocument{\ifdefined\pdfstringdefDisableCommands
   \pdfstringdefDisableCommands{\def\hkduz#1#2{#2}\def\hketiket#1{}\def\hkrenk#1{#1}}\fi}
 
@@ -187,6 +198,14 @@
   % Sekil ve tablo, kaynak metindeki yerinden once (sayfanin ustune, kendisinden onceki
   % metnin uzerine) yerlesmez.
   \RequirePackage{flafter}
+
+  % Yüzen tablonun ardından 12 bp: Word satır modelinde tabularx'in son
+  % satır kutusu tabular'dan farklıdır. Telafiyi tablo kutusuna ekle.
+  \AtBeginEnvironment{table}{\def\tez@tablosonaraligi{5.5bp}}
+  \AfterEndEnvironment{tabularx}{%
+    \ifdefstring{\@currenvir}{table}{\def\tez@tablosonaraligi{-6bp}}{}}
+  \AtEndEnvironment{table}{%
+    \ifyuzensekil\vspace{\tez@tablosonaraligi}\fi}
 \fi
 % Yatay (landscape) sayfadaki sekil yerinde kalir. Bolum metninde yatay sayfa \afterpage{...}
 % icinde verilir: icinde bulundugu dikey sayfa dolduktan sonra gelir, oncesinde bos alan kalmaz.
