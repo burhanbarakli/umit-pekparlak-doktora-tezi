@@ -4,7 +4,7 @@
 
 \subsection{\emcduz{EMC standardı ve iletilen emisyon ölçümü}}
 
-\emcduz{Elektromanyetik uyumluluk (EMC), bir eviricinin çalıştığı ortamda kabul edilebilir bozucu emisyon üretmesini ve dış bozucular altında işlevini sürdürebilmesini kapsar. İletilen emisyon (conducted emission) testinde, anahtarlama kenarlarının ve komütasyon akımlarının güç kablolarına taşıdığı yüksek frekanslı bozucu gerilim ölçülür. Güç katındaki hızlı gerilim ve akım geçişleri, çıkış filtresi ve parazitik kuplaj üzerinden şebeke bağlantısına ulaşabildiği için iletilen emisyon şebekeye bağlı eviricilerde başlıca EMC tasarım güçlüklerindendir. Ölçülen düzeyler, EMI filtresinin gereken zayıflatmasını ve hacmini doğrudan etkiler.}
+\emcduz{Elektromanyetik uyumluluk (EMC), bir eviricinin çalıştığı ortamda kabul edilebilir bozucu emisyon üretmesini ve dış bozucular altında işlevini sürdürebilmesini kapsar. İletilen emisyon (conducted emission) testinde, anahtarlama kenarlarının ve komütasyon akımlarının güç kablolarına taşıdığı yüksek frekanslı bozucu gerilim ölçülür. Güç katındaki hızlı gerilim ve akım geçişleri, çıkış filtresi ve parazitik kuplaj üzerinden şebeke bağlantısına ulaşabildiği için iletilen emisyon şebekeye bağlı eviricilerde başlıca EMC tasarım güçlüklerindendir. Ölçülen düzeyler, EMI filtresinin gereken zayıflatmasını ve hacmini doğrudan etkiler. Tablo~\ref{tab:emc-standartlar} ölçüm düzenini ve limitleri tanımlayan standartların işlevlerini özetlemektedir.}
 
 \begin{table}[H]
   \centering
@@ -191,7 +191,7 @@
 
 \emcduz{İki tek faz devresi, düğüm bağlantıları ve eleman değerleri SPICE dosyasına yazılarak ngspice ile zaman alanında çözülmüştür \citep{NgspiceManual}. İlk devre tez prototipinin ortak emetörlü nötr kolunu, ikincisi Hızarcı vd.’nin seri diyotlu split-T kolunu temsil eder (Şekil~\ref{fig:emc-parazitik-kuplaj}, \ref{fig:emc-lisn-tek-faz} ve \ref{fig:emc-split-t-notr-kolu}). Her modelde güç devresi, parazitler ve LISN sabit tutulmuştur. Klasik sürmede sıfır durumunda iki nötr anahtar iletim komutu alır. Susturmada pozitif alternansta $Q_3$, negatif alternansta $Q_4$ kapı komutu kaldırılır.}
 
-\emcduz{Kapı komutları açık çevrim PWM’den üretilmiştir. Klasik ve yalnız susturmalı koşulda referans sinüzoidaldir. Düşük akımdaki üçüncü koşulda susturma ile Sin\textsuperscript{3} birlikte kullanılmıştır. Referansın genliği ve fazı temel akımı eşlemek için ayarlanmıştır. Faz ve nötr LISN kolları 50 $\Omega$ ile sonlandırılmıştır \citep{TekboxTBL5016LISN}. Ortak N–PE referansı kaynak tarafındadır.}
+\emcduz{Kapı komutları açık çevrim PWM’den üretilmiştir. Klasik ve yalnız susturmalı koşulda referans sinüzoidaldir. Düşük akımdaki üçüncü koşulda susturma ile Sin\textsuperscript{3} birlikte kullanılmıştır. Referansın genliği ve fazı temel akımı eşlemek için ayarlanmıştır. Faz ve nötr LISN kolları 50 $\Omega$ ile sonlandırılmıştır \citep{TekboxTBL5016LISN}. Ortak N–PE referansı kaynak tarafındadır. Benzetimlerin çalışma noktaları ve ortak koşulları Tablo~\ref{tab:emc-benzetim-noktalari} içinde verilmiştir.}
 
 \begin{table}[H]
   \centering
@@ -329,7 +329,9 @@
 
 \subsection{\emcduz{Yayımlanmış ek EMI filtresiz emisyon düzeyleri}}
 
-\emcduz{Hızarcı vd. \citep{Hizarci2021}, 25 kW anma güçlü, şebekeye senkron çalışan split-T fotovoltaik eviricinin A fazında ek EMI filtreli ve filtresiz ölçümleri yayımlamıştır (Şekil~22). Testte eviricinin AC çıkışı üç fazlı şebekeye bağlıdır. Tez yazarının cihaz geliştirme bilgisine göre numunede nötr anahtar susturma ve Sin\textsuperscript{3} ileri beslemesi birlikte kullanılmıştır. Filtreli ölçümler EN 55011 Sınıf B sınırlarıyla uyumludur. Şekil~22 için şebekeye aktarılan aktif güç, faz akımı ve aynı cihazın klasik sürme eğrisi verilmemiştir.}
+\emcduz{Bu tezde ele alınan nötr anahtar susturma ve Sin\textsuperscript{3} tabanlı ileri besleme yöntemleri, ilk kez tez yazarının geliştirdiği \SI{25}{\kilo\watt} anma güçlü, şebekeye bağlı split-T fotovoltaik eviricide birlikte uygulanmıştır. Tez yazarı, ürün geliştirme kapsamında Sakarya Üniversitesi EMC Laboratuvarında yapılan Ar-Ge amaçlı emisyon ölçümlerini yürütmüştür. Bu ölçümlerde elde edilen veriler, Hızarcı, Pekparlak ve Arifoğlu'nun birlikte hazırladığı EMI filtre tasarımı ve iletilen emisyon çalışmasının deneysel temelini oluşturmuştur \citep{Hizarci2021}. Cihazın sürme düzenine ilişkin bilgi, tez yazarının ürün geliştirme sürecindeki uygulamasına dayanmaktadır.}
+
+\emcduz{Makalede üç fazlı şebekeye bağlı eviricinin A fazı için ek EMI filtreli ve filtresiz ölçümler sunulmuştur \citep[Şekil~22]{Hizarci2021}. Bölmeli sargılı ortak mod indüktörü kullanılan LCL EMI filtresiyle EN 55011 Sınıf B sınırları sağlanmıştır. Şekil~22 için şebekeye aktarılan aktif güç, faz akımı ve aynı cihazın klasik sürme eğrisi verilmemiştir. Bu ölçümlerin Wolfspeed raporundaki ölçümlerle karşılaştırılmasında kullanılan deney koşulları Tablo~\ref{tab:emc-literatur-kosullar} içinde verilmiştir.}
 
 \begin{table}[H]
   \centering
@@ -419,7 +421,7 @@
   \end{tabularx}
 \end{table}
 
-\emcduz{İç düğüm ve kuplaj mekanizmasına dayanak sağlayan çalışmalar bu bölümün CM modelini destekler. Pan vd. \citep{Pan2019ANPCEMI} genel bir iyileşme iddiasını sınırlayan örnektir. Ters dolaşımın gerçekten ne yönde değiştiğine ilişkin dayanak, tezdeki akım yolu çözümlemesi ve Şekil~\ref{fig:emc-l1-ters-akim}’deki aynı devre benzetimidir.}
+\emcduz{Tablo~\ref{tab:emc-literatur-mekanizma}, her yayının dayanak sağladığı mekanizmayı ve bu tezdeki karşılaştırmayla ilişkisini özetlemektedir. İç düğüm ve kuplaj mekanizmasına dayanak sağlayan çalışmalar bu bölümün CM modelini destekler. Pan vd. \citep{Pan2019ANPCEMI} genel bir iyileşme iddiasını sınırlayan örnektir. Ters dolaşımın gerçekten ne yönde değiştiğine ilişkin dayanak, tezdeki akım yolu çözümlemesi ve Şekil~\ref{fig:emc-l1-ters-akim}’deki aynı devre benzetimidir.}
 
 \subsection{\emcduz{Sonuç ve deneysel devam çalışması}}
 
