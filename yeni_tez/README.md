@@ -80,5 +80,5 @@ derleme ~3 dk; kullanıcının derleme zaman sınırı 600 sn'ye çıkarıldı).
 
 - Tez başlığı kapakta 4 satıra yayılıyor; şablon notu "üç satıra sığdırınız" diyor.
   Başlık değiştirilmedi.
-- `\kapaktarihi{EKİM 2026}` ve `\savunmatarihi` güncellenecek; jüri başkanı ve
-  üniversiteler bekleniyor.
+- Kapak tarihi ARALIK 2026, savunma tarihi 30.12.2026 (29.12.2026). İnceleme işaretleri
+  `tezpaketleri.sty` içinde kapalı (`\eaisaretlerifalse`, `\emcisaretlerifalse`).

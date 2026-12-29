@@ -124,13 +124,13 @@
 \newcommand*{\tezrenkliparagrafbaslat}{\ifvmode\if@nobreak\leavevmode\fi\fi}
 \makeatother
 \definecolor{eayesil}{rgb}{0,0.50,0.10}
-\newif\ifeaisaretleri \eaisaretleritrue
+\newif\ifeaisaretleri \eaisaretlerifalse
 \DeclareRobustCommand{\eaetiket}[1]{\ifeaisaretleri\textsuperscript{\textcolor{eayesil}{\,\textsf{\scriptsize EA-#1}}}\fi}
 \DeclareRobustCommand{\eaduz}[2]{\ifeaisaretleri\tezrenkliparagrafbaslat{\color{eayesil}#2}\eaetiket{#1}\else#2\fi}
 % EMC eklemeleri: EA isaretlerinden bagimsiz inceleme rengi ve kucuk etiket.
 % Teslim ciktisinda \emcisaretlerifalse metni siyah yapar, EMC etiketini kaldirir.
 \definecolor{emcmavi}{HTML}{007AB8}
-\newif\ifemcisaretleri \emcisaretleritrue
+\newif\ifemcisaretleri \emcisaretlerifalse
 \DeclareRobustCommand{\emcrenk}[1]{\ifemcisaretleri\tezrenkliparagrafbaslat{\color{emcmavi}#1}\else#1\fi}
 \DeclareRobustCommand{\emcetiket}{\ifemcisaretleri\textsuperscript{\textcolor{emcmavi}{\,\textsf{\scriptsize\bfseries EMC}}}\fi}
 \DeclareRobustCommand{\emcduz}[1]{\emcrenk{#1}\emcetiket}

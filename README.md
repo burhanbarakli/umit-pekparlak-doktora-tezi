@@ -14,7 +14,8 @@ tamamlama planını ve karar kayıtlarını bir arada tutar.
 
 | | Belge | Not |
 |---|---|---|
-| 📕 | **[Güncel tez, sınav öncesi jüriye gönderilen PDF](yeni_tez/tez_juriye_gonderilen_2026-12-09.pdf)** | 09.12.2026 · 241 sayfa · mavi EMC, yeşil EA ve pembe HH inceleme işaretleri · etiket `sinav-oncesi-juriye-gonderilen-2026-12-09` |
+| 📕 | **[Son tez (PDF)](yeni_tez/tez_son_2026-12-29.pdf)** | 29.12.2026 · 239 sayfa · tez sınavı öncesi son değişiklikler: jüri sayfası düzeni, savunma tarihi 30.12.2026, kapak ARALIK 2026, inceleme işaretleri kapalı |
+| 📨 | [Sınav öncesi jüriye gönderilen PDF](yeni_tez/tez_juriye_gonderilen_2026-12-09.pdf) | 09.12.2026 · 241 sayfa · mavi EMC, yeşil EA ve pembe HH inceleme işaretleri · etiket `sinav-oncesi-juriye-gonderilen-2026-12-09` |
 | 📘 | [01.11.2026 arşivi, notlu sürüm (PDF)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-11-01/tez_guncel_2026-11-01_notlu.pdf) | 224 sayfa · mavi "ÜMİT ABİ İÇİN NOT" kutuları açık |
 | 📄 | [İlk tez (Word)](https://github.com/burhanbarakli/umit-pekparlak-doktora-tezi/releases/download/tez-2026-10-29/ilk_tez_tez_tumu_8.docx) | Jüriye sunulan önceki sürüm, `tez_tumu_8.docx` |
 | ☁️ | **[Google Drive: projenin tamamı](https://drive.google.com/drive/folders/1uk3j-oKUFFW1R9Td8em1oIregaytZBYv)** | GitHub'a girmeyen ham arşivler, `.mat` dalga kayıtları, PDF'ler dahil (11,9 GB; aşağıdaki tablo) |
